@@ -2,6 +2,8 @@
 
 Dasbor peta statis untuk studi penempatan sirine dan sensor peringatan dini di Provinsi Sumatera Utara. Antarmuka berbahasa Indonesia. Situs yang diterbitkan tidak memakai peladen aplikasi: semua berkas dibangun lalu diunggah ke GitHub Pages.
 
+Versi 1 tetap di [halaman utama](https://rixaga.github.io/studi-ews-sumut/). Versi 2 menampilkan lapisan **Titik Hasil Survei** (titik ditetapkan) di [ /v2/ ](https://rixaga.github.io/studi-ews-sumut/v2/), dengan lapisan v1 sebagai acuan.
+
 Ini bahan studi, bukan siaran langsung dan bukan sistem resmi BNPB, BMKG, atau BPBD.
 
 Tampilan mengikuti bahasa visual [Pantau Bencana v0.3](https://pantau-bencana.github.io/karhutla-dashboard/v3/#/) (folder `src/v3` pada repositori `pantau-bencana/karhutla-dashboard`). Tidak ada tag git bernama v03; edisi itu bertuliskan v0.3 pada antarmukanya. Yang diikuti di sini adalah tata letak, warna, tipografi, kartu, dan bilah sisi, bukan fitur bahaya lain pada dasbor itu.
@@ -27,6 +29,9 @@ Tampilan mengikuti bahasa visual [Pantau Bencana v0.3](https://pantau-bencana.gi
 | `data/risk_proxy_sumut_class_cog.tif`, `data/risk_proxy_sumut_f32_cog.tif` | Raster sumber proksi (tidak diminta browser). |
 | `public/data/risk_proxy_tiles/` | 1.118 petak PNG, z5–z12, sampai lintang −0,8°. Snapshot 4 November 2026. |
 | `public/icons/` | Pin sirine dan sensor, termasuk tiga warna status. |
+| `data/v2/titik_hasil_survei.geojson` | Titik hasil survei (kolom ditetapkan) untuk dasbor v2. Dibangun ulang dengan `python scripts/build_titik_hasil_survei.py`. |
+| `data/v2/titik_hasil_survei_buffer_1km.geojson` | Lingkaran radius 1 km tiap titik hasil survei. |
+| `data/v2/sumber/` | Salinan spreadsheet sumber koordinat v2. Tidak diubah oleh skrip. |
 
 ### Asal koordinat titik
 

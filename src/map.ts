@@ -58,6 +58,8 @@ export type StudyMap = {
   setDanauRtrw(nyala: boolean): Promise<void>;
   setPosHidro(nyala: boolean): Promise<void>;
   setKantorBpbd(nyala: boolean): Promise<void>;
+  setTitikHasilSurvei(nyala: boolean): Promise<void>;
+  setRadiusHasilSurvei(nyala: boolean): Promise<void>;
   setLabelEsri(nyala: boolean): void;
   setPoi(nyala: boolean): void;
   setUsulan(fitur: GeoJSON.Feature[], tampil: boolean): void;
@@ -791,6 +793,7 @@ export async function createStudyMap(
     const lapisanKlik = ["titik-sirine", "titik-sensor", "titik-clusters", "titik-label", "usulan-titik", "usulan-label"];
     if (map.getLayer("pos-hidro")) lapisanKlik.push("pos-hidro");
     if (map.getLayer("kantor-bpbd")) lapisanKlik.push("kantor-bpbd");
+    if (map.getLayer("titik-hasil-survei")) lapisanKlik.push("titik-hasil-survei");
     const kena = map.queryRenderedFeatures(event.point, { layers: lapisanKlik });
     if (kena.length) return;
     onKlikKosong(event.lngLat.lng, event.lngLat.lat);
@@ -1449,6 +1452,115 @@ export async function createStudyMap(
     }
   };
 
+  let genHasil = 0;
+  let genRadiusHasil = 0;
+  let klikHasil = false;
+  const pasangTitikHasilSurvei = async (nyala: boolean) => {
+    if (!nyala) {
+      genHasil += 1;
+      if (map.getLayer("titik-hasil-survei")) map.setLayoutProperty("titik-hasil-survei", "visibility", "none");
+      return;
+    }
+    const gen = ++genHasil;
+    if (map.getSource("titik-hasil-survei")) {
+      if (map.getLayer("titik-hasil-survei")) map.setLayoutProperty("titik-hasil-survei", "visibility", "visible");
+      return;
+    }
+    let data: GeoJSON.FeatureCollection;
+    try {
+      data = await ambilVektor("data/v2/titik_hasil_survei.geojson");
+    } catch {
+      return;
+    }
+    if (gen !== genHasil) return;
+    map.addSource("titik-hasil-survei", { type: "geojson", data });
+    map.addLayer(
+      {
+        id: "titik-hasil-survei",
+        type: "symbol",
+        source: "titik-hasil-survei",
+        layout: {
+          "icon-image": "sirene-hasil-survei",
+          "icon-anchor": "bottom",
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+        },
+      },
+      "titik-clusters",
+    );
+    if (!klikHasil) {
+      klikHasil = true;
+      map.on("click", "titik-hasil-survei", (event) => {
+        const feature = event.features?.[0];
+        if (!feature || feature.geometry.type !== "Point") return;
+        const props = (feature.properties ?? {}) as Record<string, unknown>;
+        const [lon, lat] = feature.geometry.coordinates as [number, number];
+        const nama = String(props.nama ?? "Titik Hasil Survei");
+        const kab = String(props.kab_kota ?? "—");
+        const kec = String(props.kecamatan ?? "—");
+        const desa = String(props.desa ?? "—");
+        const tahap = String(props.tahap ?? "—");
+        const ket = String(props.keterangan ?? "—");
+        const identitas = String(props.id ?? "—");
+        const tautan = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+        popupKantor?.remove();
+        popupTitik?.remove();
+        popupTitik = new maplibregl.Popup({ maxWidth: "320px", className: "ews-popup" })
+          .setLngLat(event.lngLat)
+          .setHTML(
+            `<h3>${escapeHtml(nama)}</h3><p class="popup-catatan">Titik yang ditetapkan untuk rencana penempatan sirine (hasil survei).</p><table><tr><th>ID</th><td>${escapeHtml(identitas)}</td></tr><tr><th>Kabupaten/kota</th><td>${escapeHtml(kab)}</td></tr><tr><th>Kecamatan</th><td>${escapeHtml(kec)}</td></tr><tr><th>Desa</th><td>${escapeHtml(desa || "—")}</td></tr><tr><th>Tahap</th><td>${escapeHtml(tahap)}</td></tr><tr><th>Keterangan</th><td>${escapeHtml(ket)}</td></tr></table><p><a href="${escapeHtml(tautan)}" target="_blank" rel="noopener noreferrer">Google Maps</a></p>`,
+          )
+          .addTo(map);
+      });
+      map.on("mouseenter", "titik-hasil-survei", () => {
+        map.getCanvas().style.cursor = "pointer";
+      });
+      map.on("mouseleave", "titik-hasil-survei", () => {
+        map.getCanvas().style.cursor = "";
+      });
+    }
+  };
+
+  const pasangRadiusHasilSurvei = async (nyala: boolean) => {
+    if (!nyala) {
+      genRadiusHasil += 1;
+      if (map.getLayer("buffer-hasil-survei-garis")) {
+        map.setLayoutProperty("buffer-hasil-survei-garis", "visibility", "none");
+      }
+      return;
+    }
+    const gen = ++genRadiusHasil;
+    if (map.getSource("buffer-hasil-survei")) {
+      if (map.getLayer("buffer-hasil-survei-garis")) {
+        map.setLayoutProperty("buffer-hasil-survei-garis", "visibility", "visible");
+      }
+      return;
+    }
+    let data: GeoJSON.FeatureCollection;
+    try {
+      data = await ambilVektor("data/v2/titik_hasil_survei_buffer_1km.geojson");
+    } catch {
+      return;
+    }
+    if (gen !== genRadiusHasil) return;
+    map.addSource("buffer-hasil-survei", { type: "geojson", data });
+    const sebelum = map.getLayer("titik-sirine") ? "titik-sirine" : "titik-clusters";
+    map.addLayer(
+      {
+        id: "buffer-hasil-survei-garis",
+        type: "line",
+        source: "buffer-hasil-survei",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": "#2E7D32",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 14, 2.6],
+          "line-dasharray": [2, 1.4],
+        },
+      },
+      sebelum,
+    );
+  };
+
   const sebelumOverlayRisiko = () => {
     const bawah = [
       "danau-rtrw-isi",
@@ -1681,6 +1793,8 @@ export async function createStudyMap(
     setDanauRtrw: pasangDanauRtrw,
     setPosHidro: pasangPosHidro,
     setKantorBpbd: pasangKantorBpbd,
+    setTitikHasilSurvei: pasangTitikHasilSurvei,
+    setRadiusHasilSurvei: pasangRadiusHasilSurvei,
     setLabelEsri(nyala) {
       lihatLabelEsri = nyala;
       segarLabelEsri();

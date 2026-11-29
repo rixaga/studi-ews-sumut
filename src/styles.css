@@ -262,6 +262,10 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
 .v3-judul-bar { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
 .v3-judul-bar h1 { margin: 0; font-size: 32px; letter-spacing: -0.04em; }
 .v3-judul-bar p { margin: 4px 0 0; color: var(--v3-samar); }
+.tautan-versi { margin-top: 8px; font-size: 13px; }
+.tautan-versi a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+.tautan-versi a:hover { text-decoration: underline; }
+.garis-radius-hasil { border-top: 2.5px dashed #2e7d32 !important; }
 .v3-diperbarui {
   margin: 0;
   background: #fff;

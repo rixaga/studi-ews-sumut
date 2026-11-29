@@ -1,0 +1,842 @@
+{
+  "sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+  "lembar": [
+    "Lokasi Tahap I",
+    "Lokasi Tahap II"
+  ],
+  "ditetapkan_sah": 29,
+  "ditetapkan_per_lembar": {
+    "Lokasi Tahap I": 29
+  },
+  "ditetapkan_per_kabupaten": {
+    "Kota Medan": 10,
+    "Deli Serdang": 19
+  },
+  "ditetapkan_dilewati": [
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_sumber": 116,
+      "kab_kota": "Langkat",
+      "kecamatan": "Hinai",
+      "desa": "Batu Malenggang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "nama": "Kantor Desa Batu Melenggang",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    }
+  ],
+  "lokasi_tanpa_titik_ditetapkan": [
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 32,
+      "kab_kota": "Deli Serdang",
+      "kecamatan": "Percut Sei Tuan",
+      "desa": "Kenangan Baru",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 92,
+      "kab_kota": "Kota Binjai",
+      "kecamatan": "Binjai Kota",
+      "desa": "Berngam",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 95,
+      "kab_kota": "Kota Binjai",
+      "kecamatan": "Binjai Kota",
+      "desa": "Setia",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 98,
+      "kab_kota": "Kota Binjai",
+      "kecamatan": "Binjai Barat",
+      "desa": "Paya Roba",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 101,
+      "kab_kota": "Kota Binjai",
+      "kecamatan": "Binjai Selatan",
+      "desa": "Rambung Timur",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 104,
+      "kab_kota": "Kota Binjai",
+      "kecamatan": "Binjai Selatan",
+      "desa": "Rambung Barat",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 107,
+      "kab_kota": "Langkat",
+      "kecamatan": "Babalan",
+      "desa": "Pelawi Utara",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 110,
+      "kab_kota": "Langkat",
+      "kecamatan": "Babalan",
+      "desa": "Securai Utara",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 113,
+      "kab_kota": "Langkat",
+      "kecamatan": "Gebang",
+      "desa": "Air Hitam",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 119,
+      "kab_kota": "Langkat",
+      "kecamatan": "Sei Lepan",
+      "desa": "Harapan Maju",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 122,
+      "kab_kota": "Langkat",
+      "kecamatan": "Sei Lepan",
+      "desa": "Harapan Baru",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 125,
+      "kab_kota": "Langkat",
+      "kecamatan": "Sei Lepan",
+      "desa": "Lama Baru",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 128,
+      "kab_kota": "Langkat",
+      "kecamatan": "Tanjung Pura",
+      "desa": "Kwala Serapuh",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 131,
+      "kab_kota": "Langkat",
+      "kecamatan": "Tanjung Pura",
+      "desa": "Pekan Tanjung Pura",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 134,
+      "kab_kota": "Langkat",
+      "kecamatan": "Batang Serangan",
+      "desa": "Sei Bamban",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 137,
+      "kab_kota": "Langkat",
+      "kecamatan": "Padang Tualang",
+      "desa": "Tebing Tanjung Selamat",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 140,
+      "kab_kota": "Langkat",
+      "kecamatan": "Padang Tualang",
+      "desa": "Buluh Telang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 143,
+      "kab_kota": "Langkat",
+      "kecamatan": "Padang Tualang",
+      "desa": "Tanjung putus",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 146,
+      "kab_kota": "Langkat",
+      "kecamatan": "Sawit Seberang",
+      "desa": "Mekar Sawit",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 149,
+      "kab_kota": "Langkat",
+      "kecamatan": "Sawit Seberang",
+      "desa": "Alur Gadung",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 152,
+      "kab_kota": "Langkat",
+      "kecamatan": "Sawit Seberang",
+      "desa": "Seliitur Tasik",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 155,
+      "kab_kota": "Langkat",
+      "kecamatan": "Besitang",
+      "desa": "Sekoci",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 158,
+      "kab_kota": "Langkat",
+      "kecamatan": "Besitang",
+      "desa": "Bukit Mas",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 161,
+      "kab_kota": "Langkat",
+      "kecamatan": "Kuala",
+      "desa": "Pekan Kuala",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 164,
+      "kab_kota": "Langkat",
+      "kecamatan": "Bahorok",
+      "desa": "Perkebunan",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 167,
+      "kab_kota": "Kota Tebing Tinggi",
+      "kecamatan": "Tebing Tinggi Kota",
+      "desa": "Mandailing",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 170,
+      "kab_kota": "Kota Tebing Tinggi",
+      "kecamatan": "Tebing Tinggi Kota",
+      "desa": "Badak Bejuang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 173,
+      "kab_kota": "Kota Tebing Tinggi",
+      "kecamatan": "Tebing Tinggi",
+      "desa": "Bandar Utama",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 176,
+      "kab_kota": "Kota Tebing Tinggi",
+      "kecamatan": "Bajenis",
+      "desa": "Pinang Mancung",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 179,
+      "kab_kota": "Kota Tebing Tinggi",
+      "kecamatan": "Padang Hulu",
+      "desa": "Kelurahan Tualang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 182,
+      "kab_kota": "Serdang Bedagai",
+      "kecamatan": "Perbaungan",
+      "desa": "Melati II",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 185,
+      "kab_kota": "Serdang Bedagai",
+      "kecamatan": "Teluk Mengkudu",
+      "desa": "Sei Buluh",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 188,
+      "kab_kota": "Serdang Bedagai",
+      "kecamatan": "Sei Rampah",
+      "desa": "Sei Rampah",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 191,
+      "kab_kota": "Serdang Bedagai",
+      "kecamatan": "Dolok Masihul",
+      "desa": "Tegal Sari",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 194,
+      "kab_kota": "Serdang Bedagai",
+      "kecamatan": "Bandar Khalipah",
+      "desa": "Pekan Bandar Khalipah",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap I",
+      "tahap": "Tahap I",
+      "baris_awal": 197,
+      "kab_kota": "Serdang Bedagai",
+      "kecamatan": "Tanjung Beringin",
+      "desa": "Pekan Tanjung Beringin",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 2,
+      "kab_kota": "Kota Padang Sidempuan",
+      "kecamatan": "Padang Sidempuan Batunadua",
+      "desa": "Batunadua Julu",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 5,
+      "kab_kota": "Kota Padang Sidempuan",
+      "kecamatan": "Padang Sidempuan Tenggara",
+      "desa": "Huta Lombang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 8,
+      "kab_kota": "Kota Padang Sidempuan",
+      "kecamatan": "Padang Sidempuan Tenggara",
+      "desa": "Manunggang Jae",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 11,
+      "kab_kota": "Kota Padang Sidempuan",
+      "kecamatan": "Padang Sidempuan Tenggara",
+      "desa": "Goti",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 14,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Angkola Sangkunur",
+      "desa": "Bandar Tarutung",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 17,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Angkola Selatan",
+      "desa": "Pardomuan",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 20,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Angkola Selatan",
+      "desa": "Gunung Baringin",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 23,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Batang Toru",
+      "desa": "Hapesong Baru",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 26,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Muara Batang Toru",
+      "desa": "Muara Huta Raja",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 29,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Muara Batang Toru",
+      "desa": "Hutaraja",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 32,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Sayur Matinggi",
+      "desa": "Aek Libung",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 35,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Sayur Matinggi",
+      "desa": "Sayur Matinggi",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 38,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Sayur Matinggi",
+      "desa": "Silaiya",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 41,
+      "kab_kota": "Tapanuli Selatan",
+      "kecamatan": "Sayur Matinggi",
+      "desa": "Tolang Jae",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 44,
+      "kab_kota": "Humbang Hasundutan",
+      "kecamatan": "Baktiraja",
+      "desa": "Marbun Toruan",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 47,
+      "kab_kota": "Humbang Hasundutan",
+      "kecamatan": "Baktiraja",
+      "desa": "Marbun Tonga Marbun Dolok",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 50,
+      "kab_kota": "Humbang Hasundutan",
+      "kecamatan": "Lintong Nihuta",
+      "desa": "Pargaulan",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 53,
+      "kab_kota": "Humbang Hasundutan",
+      "kecamatan": "Baktiraja",
+      "desa": "Sinambela",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 56,
+      "kab_kota": "Humbang Hasundutan",
+      "kecamatan": "Dolok Sanggul",
+      "desa": "Janji",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 59,
+      "kab_kota": "Humbang Hasundutan",
+      "kecamatan": "Baktiraja",
+      "desa": "Tipang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 62,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Pahae Jae",
+      "desa": "Setia",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 65,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Pahae Jae",
+      "desa": "Sarulla",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 68,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Purbatua",
+      "desa": "Robean",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 71,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Simangumban",
+      "desa": "Aek Nabara",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 74,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Sipoholon",
+      "desa": "Hutauruk",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 77,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Tarutung",
+      "desa": "Hutatoruan VI",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 80,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Tarutung",
+      "desa": "Aek Ristop Hutatoruan VII",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 83,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Tarutung",
+      "desa": "Aek Siansimun",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 86,
+      "kab_kota": "Tapanuli Utara",
+      "kecamatan": "Siatas Barita",
+      "desa": "Simorangkir Julu",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 89,
+      "kab_kota": "Kota Sibolga",
+      "kecamatan": "Sibolga Selatan",
+      "desa": "Aek Muara Pinang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 92,
+      "kab_kota": "Kota Sibolga",
+      "kecamatan": "Sibolga Utara",
+      "desa": "Sibolga Ilir",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 94,
+      "kab_kota": "Kota Sibolga",
+      "kecamatan": "Sibolga Selatan",
+      "desa": "Aek Habil",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 97,
+      "kab_kota": "Kota Sibolga",
+      "kecamatan": "Sibolga Utara",
+      "desa": "Simare-Mare",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 100,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Tukka",
+      "desa": "Bonalumban",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 103,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Tukka",
+      "desa": "Sipange",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 106,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Tukka",
+      "desa": "Hutanabolon",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 109,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Pandan",
+      "desa": "Sibuluan Nauli",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 112,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Kolang",
+      "desa": "Kolang Nauli",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 115,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Sarudik",
+      "desa": "",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 118,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Sibabangun",
+      "desa": "",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 121,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Badiri",
+      "desa": "",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 124,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Badiri",
+      "desa": "Hutabalang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 127,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Badiri",
+      "desa": "",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 130,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Barus",
+      "desa": "",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    },
+    {
+      "lembar": "Lokasi Tahap II",
+      "tahap": "Tahap II",
+      "baris_awal": 133,
+      "kab_kota": "Tapanuli Tengah",
+      "kecamatan": "Barus",
+      "desa": "",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "punya_ditetapkan": false
+    }
+  ]
+}

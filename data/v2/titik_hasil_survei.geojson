@@ -1,0 +1,733 @@
+{
+  "type": "FeatureCollection",
+  "name": "Titik Hasil Survei",
+  "sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+  "catatan": "Titik dari kolom 'Titik yang Ditetapkan untuk Rencana Penempatan Sirine' (I/J/K). Koordinat diubah dari DMS ke WGS84. Baris tanpa koordinat sah tidak disertakan.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "THS-001",
+      "properties": {
+        "id": "THS-001",
+        "nama": "SMPN 32 Medan",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Marelan",
+        "desa": "Rengas Pulau",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 38' 40.848\" E",
+        "y_dms": "3° 41' 47.148\" N",
+        "baris_sumber": 2,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.64468,
+          3.69643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-002",
+      "properties": {
+        "id": "THS-002",
+        "nama": "Kantor Lurah Terjun",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Marelan",
+        "desa": "Terjun",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 38' 29.904\" E",
+        "y_dms": "3° 42' 39.312\" N",
+        "baris_sumber": 5,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.64164,
+          3.71092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-003",
+      "properties": {
+        "id": "THS-003",
+        "nama": "Pos Jaga Kolam Retensi",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Labuhan",
+        "desa": "Besar",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 41' 30.372\" E",
+        "y_dms": "3° 41' 46.428\" N",
+        "baris_sumber": 8,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.69177,
+          3.69623
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-004",
+      "properties": {
+        "id": "THS-004",
+        "nama": "Kantor Lurah Tangkahan",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Labuhan",
+        "desa": "Tangkahan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 42' 11.700\" E",
+        "y_dms": "3° 41' 21.480\" N",
+        "baris_sumber": 11,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.70325,
+          3.6893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-005",
+      "properties": {
+        "id": "THS-005",
+        "nama": "Kantor Lurah pekan Labuhan",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Labuhan",
+        "desa": "Pekan Labuhan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 40' 29.568\" E",
+        "y_dms": "3° 44' 28.284\" N",
+        "baris_sumber": 14,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67488,
+          3.74119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-006",
+      "properties": {
+        "id": "THS-006",
+        "nama": "Eks Kantor Dinas Pertamanan",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Labuhan",
+        "desa": "Martubung",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 40' 46.668\" E",
+        "y_dms": "3° 42' 52.524\" N",
+        "baris_sumber": 17,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67963,
+          3.71459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-007",
+      "properties": {
+        "id": "THS-007",
+        "nama": "SMPN 40 Medan",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Helvetia",
+        "desa": "Tanjung Gusta",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 36' 11.520\" E",
+        "y_dms": "3° 36' 44.172\" N",
+        "baris_sumber": 20,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6032,
+          3.61227
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-008",
+      "properties": {
+        "id": "THS-008",
+        "nama": "SDN 060836",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Barat",
+        "desa": "Sei Agul",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 39' 33.048\" E",
+        "y_dms": "3° 36' 14.364\" N",
+        "baris_sumber": 23,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.65918,
+          3.60399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-009",
+      "properties": {
+        "id": "THS-009",
+        "nama": "Bank Sampah Sejahtera",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Deli",
+        "desa": "Titipapan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 40' 9.228\" E",
+        "y_dms": "3° 40' 56.964\" N",
+        "baris_sumber": 26,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66923,
+          3.68249
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-010",
+      "properties": {
+        "id": "THS-010",
+        "nama": "Kantor Dinas PU (SDA/BMBK)",
+        "kab_kota": "Kota Medan",
+        "kecamatan": "Medan Sunggal",
+        "desa": "Lalang",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 36' 22.140\" E",
+        "y_dms": "3° 35' 13.956\" N",
+        "baris_sumber": 29,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.60615,
+          3.58721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-011",
+      "properties": {
+        "id": "THS-011",
+        "nama": "Kantor Kepala Desa Sei Rotan",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Sei Rotan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 46' 43.680\" E",
+        "y_dms": "3° 36' 14.796\" N",
+        "baris_sumber": 35,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.7788,
+          3.60411
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-012",
+      "properties": {
+        "id": "THS-012",
+        "nama": "Halaman Masjid Yahya Kalfut Salim",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Sambirejo Timur",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 47' 21.120\" E",
+        "y_dms": "3° 35' 27.672\" N",
+        "baris_sumber": 38,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.7892,
+          3.59102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-013",
+      "properties": {
+        "id": "THS-013",
+        "nama": "Kantor Kepala Desa Sampali",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Sampali",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 42' 56.196\" E",
+        "y_dms": "3° 37' 58.080\" N",
+        "baris_sumber": 41,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71561,
+          3.6328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-014",
+      "properties": {
+        "id": "THS-014",
+        "nama": "Kantor Camat Percut Sei Tuan",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Saentis",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 44' 57.012\" E",
+        "y_dms": "3° 39' 38.772\" N",
+        "baris_sumber": 44,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.74917,
+          3.66077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-015",
+      "properties": {
+        "id": "THS-015",
+        "nama": "Lahan Desa Samping Masjid dekat Kantor Desa Percut",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Percut",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 45' 53.784\" E",
+        "y_dms": "3° 41' 15.432\" N",
+        "baris_sumber": 47,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.76494,
+          3.68762
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-016",
+      "properties": {
+        "id": "THS-016",
+        "nama": "Kantor Desa Tembung",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Tembung",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 44' 48.336\" E",
+        "y_dms": "3° 35' 42.684\" N",
+        "baris_sumber": 50,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.74676,
+          3.59519
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-017",
+      "properties": {
+        "id": "THS-017",
+        "nama": "Masjid Syahrawani A'mal",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Bandar Khalipah",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 44' 41.000\" E",
+        "y_dms": "3° 36' 51.200\" N",
+        "baris_sumber": 53,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.7447222,
+          3.6142222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-018",
+      "properties": {
+        "id": "THS-018",
+        "nama": "Kantor Kepala Desa Kolam",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Kolam",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 46' 36.444\" E",
+        "y_dms": "3° 37' 54.048\" N",
+        "baris_sumber": 56,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.77679,
+          3.63168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-019",
+      "properties": {
+        "id": "THS-019",
+        "nama": "Kantor Desa Cinta Rakyat",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Cinta Rakyat",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 45' 10.152\" E",
+        "y_dms": "3° 40' 45.156\" N",
+        "baris_sumber": 59,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.75282,
+          3.67921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-020",
+      "properties": {
+        "id": "THS-020",
+        "nama": "Kantor Kepala Desa Hamparan Perak",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Hamparan Perak",
+        "desa": "Hamparan Perak",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 36' 58.176\" E",
+        "y_dms": "3° 43' 4.152\" N",
+        "baris_sumber": 62,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.61616,
+          3.71782
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-021",
+      "properties": {
+        "id": "THS-021",
+        "nama": "Kantor Kepala Desa Klambir Lima Kebun",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Hamparan Perak",
+        "desa": "Klambir Lima Kebun",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 35' 36.240\" E",
+        "y_dms": "3° 38' 8.520\" N",
+        "baris_sumber": 65,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.5934,
+          3.6357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-022",
+      "properties": {
+        "id": "THS-022",
+        "nama": "Lapangan desa samping Menara Air Jl. KUD Lama",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Labuhan Deli",
+        "desa": "Pematang Johar",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 43' 3.216\" E",
+        "y_dms": "3° 40' 5.952\" N",
+        "baris_sumber": 68,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.71756,
+          3.66832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-023",
+      "properties": {
+        "id": "THS-023",
+        "nama": "Kantor Camat Batang Kuis",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Batang Kuis",
+        "desa": "Tanjung Sari",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 48' 12.132\" E",
+        "y_dms": "3° 36' 41.364\" N",
+        "baris_sumber": 71,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.80337,
+          3.61149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-024",
+      "properties": {
+        "id": "THS-024",
+        "nama": "BLK Lubuk Pakam",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Lubuk Pakam",
+        "desa": "Bakaran Batu",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 51' 26.748\" E",
+        "y_dms": "3° 34' 23.448\" N",
+        "baris_sumber": 74,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.85743,
+          3.57318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-025",
+      "properties": {
+        "id": "THS-025",
+        "nama": "Lapangan samping Kantor BPBD Deli Serdang",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Lubuk Pakam",
+        "desa": "Tanjung Garbus I",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 52' 8.652\" E",
+        "y_dms": "3° 32' 44.412\" N",
+        "baris_sumber": 77,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.86907,
+          3.54567
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-026",
+      "properties": {
+        "id": "THS-026",
+        "nama": "SDN 105274",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Sunggal",
+        "desa": "Tanjung Gusta",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 36' 0.072\" E",
+        "y_dms": "3° 37' 0.948\" N",
+        "baris_sumber": 80,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.60002,
+          3.61693
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-027",
+      "properties": {
+        "id": "THS-027",
+        "nama": "MTs NU (Yayasan NU)",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Tanjung Morawa",
+        "desa": "Tanjung Mulia",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 50' 30.552\" E",
+        "y_dms": "3° 32' 35.340\" N",
+        "baris_sumber": 83,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.84182,
+          3.54315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-028",
+      "properties": {
+        "id": "THS-028",
+        "nama": "Kantor Kepala Desa Dalu X-A",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Tanjung Morawa",
+        "desa": "Dalu X-A",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 47' 48.552\" E",
+        "y_dms": "3° 33' 12.132\" N",
+        "baris_sumber": 86,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.79682,
+          3.55337
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-029",
+      "properties": {
+        "id": "THS-029",
+        "nama": "Kantor Kepala Desa Punden Rejo",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Tanjung Morawa",
+        "desa": "Punden Rejo",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 50' 6.972\" E",
+        "y_dms": "3° 32' 44.052\" N",
+        "baris_sumber": 89,
+        "jenis": "titik_hasil_survei"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.83527,
+          3.54557
+        ]
+      }
+    }
+  ]
+}
