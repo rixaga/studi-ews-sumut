@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studi EWS Sumut v2</title>
+    <meta
+      name="description"
+      content="Dasbor statis penempatan sirine dan sensor peringatan dini di Sumatera Utara. Bukan siaran langsung."
+    />
+    <link rel="icon" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-dashboard="v2">
+    <div class="v3-app" id="app">
+      <button type="button" class="v3-menu" id="menu-btn" aria-expanded="false" aria-controls="sidebar">Menu</button>
+      <aside class="v3-sidebar" id="sidebar" aria-label="Panel studi">
+        <div class="v3-merek">
+          <span class="v3-tanda" aria-hidden="true">ES</span>
+          <span>
+            <strong>Studi EWS</strong>
+            <small>Sumatera Utara</small>
+          </span>
+        </div>
+        <section class="panel-blok akun" id="akun">
+          <p class="label-grup">Akun</p>
+          <form id="form-masuk">
+            <label class="field">Email <input name="email" type="email" autocomplete="username" required /></label>
+            <label class="field">Kata sandi <input name="password" type="password" autocomplete="current-password" required /></label>
+            <div class="akun-aksi">
+              <button type="submit" class="v3-muat">Masuk</button>
+              <button type="button" id="akun-lupa" class="tautan">Lupa password</button>
+            </div>
+          </form>
+          <form id="form-lupa" hidden>
+            <label class="field">Email pemulihan <input name="email" type="email" required /></label>
+            <button type="submit" class="v3-muat">Kirim tautan</button>
+          </form>
+          <form id="form-pulih" hidden>
+            <p class="hint">Tautan pemulihan diterima. Buat kata sandi baru (minimal 8 karakter).</p>
+            <label class="field">Kata sandi baru <input name="password" type="password" minlength="8" autocomplete="new-password" required /></label>
+            <button type="submit" class="v3-muat">Simpan kata sandi</button>
+          </form>
+          <div id="akun-masuk" hidden>
+            <p class="v3-baris-judul" id="akun-nama"></p>
+            <p class="hint" id="akun-peran"></p>
+            <button type="button" id="akun-keluar" class="v3-muat">Keluar</button>
+          </div>
+          <p id="akun-pesan" class="hint" hidden></p>
+        </section>
+        <section class="panel-blok" id="panel-admin" hidden>
+          <form id="form-usulan" hidden>
+            <p class="v3-baris-judul">Titik usulan</p>
+            <p id="usulan-wilayah" class="hint"></p>
+            <label class="field">Nama <input name="nama" required maxlength="255" /></label>
+            <label class="field">Jenis
+              <select name="jenis">
+                <option value="sirine">Sirine</option>
+                <option value="sensor">Sensor</option>
+              </select>
+            </label>
+            <label class="field" id="usulan-status-field">Status
+              <select name="status">
+                <option value="usulan_studi">Usulan studi</option>
+                <option value="usulan_bpbd">Usulan BPBD</option>
+              </select>
+            </label>
+            <label class="field">Catatan <textarea name="catatan" maxlength="2000" rows="3"></textarea></label>
+            <div class="akun-aksi">
+              <button type="submit" class="v3-muat">Simpan</button>
+              <button type="button" id="usulan-batal" class="tautan">Batal</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel-blok">
+          <p class="label-grup">Saring</p>
+          <label class="field">
+            Kabupaten/kota
+            <select id="kab-select">
+              <option value="semua">Semua kabupaten/kota</option>
+            </select>
+          </label>
+          <label class="field">
+            Status titik
+            <select id="status-select">
+              <option value="semua">Semua status</option>
+              <option value="usulan_studi">Usulan studi</option>
+              <option value="usulan_bpbd">Usulan BPBD</option>
+              <option value="hasil_survei">Hasil survei</option>
+              <option value="belum_ditentukan">Belum ditentukan</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="panel-blok">
+          <div class="v3-kartu-kepala">
+            <h2>Ringkasan</h2>
+          </div>
+          <div class="angka-grid">
+            <div><p class="v3-angka v3-angka-kecil" id="n-sirine">—</p><p class="v3-angka-catatan">Sirine</p><p class="hint" id="n-sirine-alt"></p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-sensor">—</p><p class="v3-angka-catatan">Sensor</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-pda">—</p><p class="v3-angka-catatan">PDA duga air (existing)</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-pch">—</p><p class="v3-angka-catatan">PCH curah hujan (existing)</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-pkl">—</p><p class="v3-angka-catatan">PKL klimatologi (existing)</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-desa">—</p><p class="v3-angka-catatan">Desa terpapar</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-pop">—</p><p class="v3-angka-catatan">Penduduk, dibulatkan</p></div>
+          </div>
+        </section>
+
+        <section class="panel-blok">
+          <div class="v3-kartu-kepala">
+            <h2>Desa terpapar tertinggi</h2>
+          </div>
+          <p id="desa-meta" class="hint"></p>
+          <div id="desa-list"></div>
+        </section>
+
+        <section class="panel-blok">
+          <div class="v3-kartu-kepala">
+            <h2>Alternatif lokasi</h2>
+          </div>
+          <div id="alt-body"></div>
+        </section>
+
+        <div class="v3-kaki">
+          <p>
+            Data statis untuk studi penempatan. Bukan siaran langsung, bukan produk BNPB atau BMKG.
+            Tampilan mengikuti bahasa visual Pantau Bencana v0.3.
+          </p>
+          <p>Peta dasar OpenFreeMap © OpenMapTiles © OpenStreetMap contributors.</p>
+        </div>
+      </aside>
+      <button type="button" class="v3-scrim" id="scrim" hidden aria-label="Tutup menu"></button>
+      <div class="v3-kolom">
+        <header class="v3-judul-bar">
+          <div>
+            <h1>Studi EWS Sumut v2</h1>
+            <p>Titik hasil survei (ditetapkan) beserta lapisan acuan dari v1. Angka penduduk dibulatkan untuk tampilan.</p>
+            <p class="tautan-versi"><a href="../">Lihat v1</a></p>
+          </div>
+          <div class="tab-peta" role="tablist" aria-label="Tampilan utama">
+            <button type="button" id="tab-peta" role="tab" aria-selected="true" aria-controls="panel-peta">Peta</button>
+            <button type="button" id="tab-info" role="tab" aria-selected="false" aria-controls="panel-info">Info</button>
+          </div>
+        </header>
+        <p id="load-error" class="banner" hidden></p>
+        <div id="panel-peta" role="tabpanel">
+        <section class="v3-kartu v3-peta-kartu">
+          <div id="map" role="region" aria-label="Peta Sumatera Utara"></div>
+          <label class="peta-dasar">
+            <span class="sr-only">Peta dasar</span>
+            <select id="peta-dasar">
+              <option value="jalan">Peta jalan</option>
+              <option value="satelit">Satelit</option>
+              <option value="satelit-label">Satelit + label</option>
+            </select>
+          </label>
+          <div id="alat-admin" class="alat-admin" role="toolbar" aria-label="Alat admin" hidden>
+            <button type="button" id="alat-tambah" aria-pressed="false" aria-label="Tambah lokasi" title="Tambah lokasi">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+              </svg>
+            </button>
+            <button type="button" id="alat-hapus" aria-pressed="false" aria-label="Hapus lokasi" title="Hapus lokasi">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M8 8v9" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 20.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <p id="alat-petunjuk" class="sr-only" role="status"></p>
+          </div>
+          <div class="lapisan-peta" id="lapisan-peta">
+            <button type="button" id="lapisan-tombol" class="lapisan-tombol" aria-expanded="true" aria-controls="lapisan-isi">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor" d="M12 3 3 8l9 5 9-5-9-5Zm0 8.2L5.2 8 12 4.2 18.8 8 12 11.2ZM3 12l9 5 9-5v2l-9 5-9-5v-2Zm0 4 9 5 9-5v2l-9 5-9-5v-2Z"/>
+              </svg>
+              <span class="sr-only">Lapisan</span>
+            </button>
+            <div id="lapisan-isi" class="lapisan-isi">
+              <section>
+                <p class="label-grup">Titik</p>
+                <label class="switch"><input id="tog-hasil-survei" type="checkbox" checked /> Titik Hasil Survei</label>
+                <div id="hasil-survei-detail" class="layer-detail">
+                  <ul class="kelas">
+                    <li><svg class="ikon-sirine" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 78 C32 78 6 50 6 30 A26 26 0 0 1 58 30 C58 50 32 78 32 78Z" fill="#2E7D32" stroke="#fff" stroke-width="4"/><circle cx="32" cy="30" r="19" fill="#fff"/><path d="M22 40 V30 A10 10 0 0 1 42 30 V40Z" fill="#2E7D32"/><rect x="19" y="40" width="26" height="5" rx="1.5" fill="#1B5E20"/><path d="M27 30 A5 5 0 0 1 32 25" stroke="#fff" stroke-width="2.5" fill="none"/><g stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round"><line x1="32" y1="13" x2="32" y2="17"/><line x1="18" y1="18" x2="21" y2="21"/><line x1="46" y1="18" x2="43" y2="21"/></g></svg> Titik Hasil Survei</li>
+                  </ul>
+                  <p class="hint">Titik yang ditetapkan untuk rencana penempatan sirine, dari hasil survei. Ikon hijau.</p>
+                </div>
+                <label class="switch"><input id="tog-radius-hasil-survei" type="checkbox" checked /> Radius Titik Hasil Survei 1 km</label>
+                <ul class="kelas">
+                  <li><i class="garis garis-radius-hasil"></i> Radius Titik Hasil Survei 1 km</li>
+                </ul>
+                <label class="switch"><input id="tog-studi" type="checkbox" checked /> Usulan Studi</label>
+                <ul class="kelas">
+                  <li><svg class="ikon-sirine" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 78 C32 78 6 50 6 30 A26 26 0 0 1 58 30 C58 50 32 78 32 78Z" fill="#E53935" stroke="#fff" stroke-width="4"/><circle cx="32" cy="30" r="19" fill="#fff"/><path d="M22 40 V30 A10 10 0 0 1 42 30 V40Z" fill="#E53935"/><rect x="19" y="40" width="26" height="5" rx="1.5" fill="#8E231F"/><path d="M27 30 A5 5 0 0 1 32 25" stroke="#fff" stroke-width="2.5" fill="none"/><g stroke="#E53935" stroke-width="2.5" stroke-linecap="round"><line x1="32" y1="13" x2="32" y2="17"/><line x1="18" y1="18" x2="21" y2="21"/><line x1="46" y1="18" x2="43" y2="21"/></g></svg> Usulan studi</li>
+                  <li><svg class="ikon-sirine" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 78 C32 78 6 50 6 30 A26 26 0 0 1 58 30 C58 50 32 78 32 78Z" fill="#8E24AA" stroke="#fff" stroke-width="4"/><circle cx="32" cy="30" r="19" fill="#fff"/><path d="M22 40 V30 A10 10 0 0 1 42 30 V40Z" fill="#8E24AA"/><rect x="19" y="40" width="26" height="5" rx="1.5" fill="#581669"/><path d="M27 30 A5 5 0 0 1 32 25" stroke="#fff" stroke-width="2.5" fill="none"/><g stroke="#8E24AA" stroke-width="2.5" stroke-linecap="round"><line x1="32" y1="13" x2="32" y2="17"/><line x1="18" y1="18" x2="21" y2="21"/><line x1="46" y1="18" x2="43" y2="21"/></g></svg> Usulan alternatif</li>
+                </ul>
+                <p class="hint">Usulan studi adalah Alternatif 1. Usulan alternatif adalah Alternatif 2 dan 3. Satu sirine tanpa Alternatif memakai ikon abu.</p>
+                <label class="switch"><input id="tog-radius-studi" type="checkbox" checked /> Radius Usulan Studi 1 km</label>
+                <ul class="kelas">
+                  <li><i class="garis garis-radius"></i> Radius Usulan Studi 1 km</li>
+                </ul>
+                <label class="switch"><input id="tog-bpbd" type="checkbox" checked /> Usulan BPBD</label>
+                <ul class="kelas">
+                  <li><svg class="ikon-sirine" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 78 C32 78 6 50 6 30 A26 26 0 0 1 58 30 C58 50 32 78 32 78Z" fill="#EF6C00" stroke="#fff" stroke-width="4"/><circle cx="32" cy="30" r="19" fill="#fff"/><path d="M22 40 V30 A10 10 0 0 1 42 30 V40Z" fill="#EF6C00"/><rect x="19" y="40" width="26" height="5" rx="1.5" fill="#E65100"/><path d="M27 30 A5 5 0 0 1 32 25" stroke="#fff" stroke-width="2.5" fill="none"/><g stroke="#EF6C00" stroke-width="2.5" stroke-linecap="round"><line x1="32" y1="13" x2="32" y2="17"/><line x1="18" y1="18" x2="21" y2="21"/><line x1="46" y1="18" x2="43" y2="21"/></g></svg> Usulan BPBD</li>
+                </ul>
+                <label class="switch"><input id="tog-radius-bpbd" type="checkbox" checked /> Radius Usulan BPBD 1 km</label>
+                <ul class="kelas">
+                  <li><i class="garis garis-radius"></i> Radius Usulan BPBD 1 km</li>
+                </ul>
+                <label class="switch"><input id="tog-kantor-bpbd" type="checkbox" checked /> Kantor BPBD</label>
+                <div id="kantor-bpbd-detail" class="layer-detail">
+                  <ul class="kelas">
+                    <li><svg class="ikon-kantor" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#0D47A1" stroke="#fff" stroke-width="2"/><path d="M16 7 L24 13 H8 Z" fill="#fff"/><rect x="9" y="13" width="14" height="11" fill="#fff"/><rect x="10.5" y="15" width="3" height="2.5" fill="#0D47A1"/><rect x="18.5" y="15" width="3" height="2.5" fill="#0D47A1"/><rect x="14" y="18" width="4" height="6" fill="#0D47A1"/></svg> Kantor BPBD, biru tua</li>
+                  </ul>
+                  <p class="hint">12 kantor BPBD pada kabupaten/kota lokasi survei. Tanpa radius.</p>
+                </div>
+                <label class="switch"><input id="tog-sensor" type="checkbox" checked /> Sensor</label>
+                <ul class="kelas">
+                  <li><i class="titik-sensor-rencana"></i> Sensor rencana</li>
+                </ul>
+                <div id="ikon-legenda" class="matriks" aria-label="Legenda jenis dan status"></div>
+                <p class="hint">Warna sirine pada peta mengikuti alternatif, bukan matriks status. Sensor rencana tetap segitiga oranye.</p>
+                <label class="switch"><input id="tog-usulan" type="checkbox" checked /> Titik usulan</label>
+                <label class="switch"><input id="tog-survei" type="checkbox" checked /> Hasil Survei</label>
+                <ul class="kelas">
+                  <li><i class="titik-survei titik-layak"></i> Layak</li>
+                  <li><i class="titik-survei titik-catatan"></i> Layak dengan catatan</li>
+                  <li><i class="titik-survei titik-tidak"></i> Tidak layak</li>
+                </ul>
+                <ul class="kelas legenda-usulan">
+                  <li><img src="../icons/usulan_baru_sirine.png" alt="" /> Usulan baru, sirine</li>
+                  <li><img src="../icons/usulan_baru_sensor.png" alt="" /> Usulan baru, sensor</li>
+                  <li><img src="../icons/tanda_hapus.png" alt="" /> Dihapus (ditandai)</li>
+                </ul>
+                <p id="usulan-status" class="hint">Memuat titik usulan…</p>
+              </section>
+              <section>
+                <p class="label-grup">Batas wilayah &amp; infrastruktur</p>
+                <label class="switch"><input id="tog-batas-das" type="checkbox" /> Batas DAS</label>
+                <div id="batas-das-detail" class="layer-detail" hidden>
+                  <ul class="kelas"><li><i class="garis garis-das"></i> Garis DAS, jingga putus-putus</li></ul>
+                  <p class="hint">218 poligon. Cermin ArcGIS Online pklpengeo 2023, skema KLHK. Bukan pernyataan resmi KLHK. Lisensi tidak dinyatakan.</p>
+                  <p id="batas-das-status" class="hint"></p>
+                </div>
+                <p class="tetap">Batas Kab/Kota</p>
+                <ul class="kelas">
+                  <li><i class="garis garis-kab"></i> Kabupaten/kota, hitam tebal utuh</li>
+                  <li><i class="kotak-air"></i> Danau Toba, air, bukan kabupaten</li>
+                </ul>
+                <p class="hint">Selalu tampil. HDX COD-AB Indonesia v01 (2020), CC BY-IGO.</p>
+                <p id="batas-kab-status" class="hint"></p>
+                <label class="switch"><input id="tog-batas-kec" type="checkbox" /> Batas Kecamatan</label>
+                <div id="batas-kec-detail" class="layer-detail" hidden>
+                  <ul class="kelas"><li><i class="garis garis-kec"></i> Kecamatan, abu tua putus-putus. Pada satelit ada selubung putih.</li></ul>
+                  <p id="batas-kec-status" class="hint"></p>
+                </div>
+                <label class="switch"><input id="tog-batas-desa" type="checkbox" /> Batas Desa</label>
+                <div id="batas-desa-detail" class="layer-detail" hidden>
+                  <ul class="kelas"><li><i class="garis garis-desa"></i> Desa/kelurahan, abu #757575, mulai zoom 10. Nama desa mulai zoom 12. Pada satelit ada selubung putih.</li></ul>
+                  <p id="batas-desa-status" class="hint"></p>
+                </div>
+                <label class="switch"><input id="tog-jalan-rtrw" type="checkbox" /> Jalan (RTRW Sumut)</label>
+                <div id="jalan-rtrw-detail" class="layer-detail" hidden>
+                  <ul class="kelas">
+                    <li><i class="garis garis-arteri"></i> Jalan arteri</li>
+                    <li><i class="garis garis-kolektor"></i> Jalan kolektor</li>
+                    <li><i class="garis garis-ka"></i> Kereta api</li>
+                    <li><i class="garis garis-lokal"></i> Jalan lokal, mulai zoom 11</li>
+                    <li><i class="garis garis-lain"></i> Jalan lain, mulai zoom 11</li>
+                  </ul>
+                  <p class="hint">SiPintar Sumut – Perda No. 2/2017 RTRW Provinsi Sumatera Utara. Jalan lokal dimuat saat lapisan dinyalakan dan zoom 11 atau lebih dekat.</p>
+                  <p id="jalan-rtrw-status" class="hint"></p>
+                </div>
+              </section>
+              <section>
+                <p class="label-grup">Hidrologi</p>
+                <label class="switch"><input id="tog-sungai-osm" type="checkbox" checked /> Sungai dan anak sungai</label>
+                <div id="sungai-osm-detail" class="layer-detail">
+                  <ul class="kelas">
+                    <li><i class="garis garis-sungai"></i> Sungai dan kanal, biru terang</li>
+                    <li><i class="garis garis-anak"></i> Anak sungai, biru terang, mulai zoom 9</li>
+                  </ul>
+                  <p class="hint">OpenStreetMap, waterway sungai, kanal, dan anak sungai, dipotong ke Sumatera Utara. Bukan HydroRIVERS dan bukan nilai waktu nyata.</p>
+                  <p id="sungai-osm-status" class="hint"></p>
+                </div>
+                <label class="switch"><input id="tog-sungai-rtrw" type="checkbox" /> Sungai Induk (RTRW Sumut)</label>
+                <div id="sungai-rtrw-detail" class="layer-detail" hidden>
+                  <ul class="kelas"><li><i class="kotak-sungai"></i> Area sungai induk, biru terang</li></ul>
+                  <p class="hint">SiPintar Sumut – Perda No. 2/2017 RTRW Provinsi Sumatera Utara. Nama muncul bila diisi.</p>
+                  <p id="sungai-rtrw-status" class="hint"></p>
+                </div>
+                <label class="switch"><input id="tog-danau-rtrw" type="checkbox" /> Danau (RTRW Sumut)</label>
+                <div id="danau-rtrw-detail" class="layer-detail" hidden>
+                  <ul class="kelas"><li><i class="kotak-danau"></i> Danau</li></ul>
+                  <p class="hint">SiPintar Sumut – Perda No. 2/2017 RTRW Provinsi Sumatera Utara. Nama muncul bila diisi.</p>
+                  <p id="danau-rtrw-status" class="hint"></p>
+                </div>
+                <label class="switch"><input id="tog-pos-hidro" type="checkbox" /> Pos Hidrologi BBWS II</label>
+                <div id="pos-hidro-detail" class="layer-detail" hidden>
+                  <ul class="kelas">
+                    <li><i class="titik-pos titik-pkl"></i> PKL Klimatologi</li>
+                    <li><i class="titik-pos titik-pch"></i> PCH Curah Hujan</li>
+                    <li><i class="titik-pos titik-pda"></i> PDA Duga Air</li>
+                  </ul>
+                  <p class="hint">101 pos statis: 7 klimatologi, 34 curah hujan, 60 duga air. Tanpa nilai waktu nyata. BBWS Sumatera II (Google My Maps).</p>
+                  <p id="pos-hidro-status" class="hint"></p>
+                </div>
+              </section>
+              <section>
+                <p class="label-grup">Label &amp; Tempat</p>
+                <label class="switch"><input id="tog-label-esri" type="checkbox" /> Nama tempat (Esri)</label>
+                <p class="hint">World Boundaries and Places di atas citra satelit. Mati sampai dinyalakan. Boundaries and places © Esri.</p>
+                <label class="switch"><input id="tog-poi" type="checkbox" /> POI OpenStreetMap</label>
+                <p class="hint">Sekolah, tempat ibadah, kantor, puskesmas, dan pasar. Nama mulai zoom 14. © OpenStreetMap contributors.</p>
+              </section>
+              <section>
+                <p class="label-grup">Bahaya &amp; proksi</p>
+                <label class="switch"><input id="tog-bahaya" type="checkbox" /> Indeks Bahaya Banjir (BNPB InaRISK)</label>
+                <div id="bahaya-detail" class="layer-detail" hidden>
+                  <label class="field">Opasitas <input id="bahaya-opacity" type="range" min="0" max="100" value="75" /></label>
+                  <label class="switch"><input id="bahaya-kelas" type="checkbox" checked /> Klasifikasi tampilan (bukan kelas resmi BNPB)</label>
+                  <div id="bahaya-legend"></div>
+                  <p id="bahaya-status" class="hint"></p>
+                </div>
+                <label class="switch"><input id="tog-proxy" type="checkbox" /> Proksi risiko banjir</label>
+                <p class="hint">Proksi, bukan indeks risiko resmi BNPB (tanpa komponen kapasitas).</p>
+                <div id="proxy-detail" class="layer-detail" hidden>
+                  <label class="field">Opasitas <input id="proxy-opacity" type="range" min="0" max="100" value="75" /></label>
+                  <div id="proxy-legend"></div>
+                  <p id="proxy-status" class="hint"></p>
+                </div>
+                <div class="layer-block is-disabled">
+                  <label class="switch"><input type="checkbox" disabled /> Indeks Risiko Banjir (InaRISK)</label>
+                  <p class="hint">butuh token BNPB</p>
+                </div>
+              </section>
+            </div>
+          </div>
+          <form class="cari-peta" id="form-geocode" role="search" onsubmit="return false">
+            <label class="field">Cari tempat
+              <input id="geocode-q" type="search" placeholder="Nama tempat di Sumatera Utara" autocomplete="off" />
+            </label>
+            <ul id="geocode-hasil" hidden></ul>
+          </form>
+          <div id="map-status" class="map-status" hidden></div>
+        </section>
+        <section class="v3-kartu tabel-kartu" aria-labelledby="judul-tabel">
+          <div class="tabel-alat">
+            <div>
+              <h2 id="judul-tabel">Daftar titik</h2>
+              <p id="tabel-meta" class="hint"></p>
+              <p id="tabel-cakupan" class="hint"></p>
+            </div>
+            <label class="field cari">
+              Cari
+              <input id="tabel-cari" type="search" placeholder="ID, desa, lokasi, kabupaten…" />
+            </label>
+            <div class="kelompok" role="group" aria-label="Kelompokkan berdasarkan">
+              <span>Kelompokkan berdasarkan</span>
+              <button type="button" id="grup-kab" aria-pressed="true">Kab/Kota</button>
+              <button type="button" id="grup-das" aria-pressed="false">DAS</button>
+            </div>
+          </div>
+          <div class="tabel-bungkus">
+            <table id="tabel-titik">
+              <thead>
+                <tr id="tabel-kepala"></tr>
+              </thead>
+              <tbody id="tabel-isi"></tbody>
+            </table>
+          </div>
+        </section>
+        </div>
+        <section id="panel-info" class="v3-kartu info-kartu" role="tabpanel" hidden aria-labelledby="tab-info">
+          <div class="info-kepala">
+            <div>
+              <h2>Sumber data</h2>
+              <p class="hint">Hanya sumber yang dipakai dasbor. Sel yang tidak diketahui dari berkas ditulis apa adanya.</p>
+            </div>
+            <button type="button" id="info-muat" class="v3-muat">Periksa ulang</button>
+          </div>
+          <div class="tabel-bungkus">
+            <table class="info-tabel">
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Penerbit</th>
+                  <th>Tahun</th>
+                  <th>Lisensi</th>
+                  <th>URL</th>
+                  <th>Catatan</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sebaran sirine dan sensor</td>
+                  <td>Tidak tercantum pada berkas</td>
+                  <td>Tidak tercantum</td>
+                  <td>Tidak tercantum</td>
+                  <td>—</td>
+                  <td>Excel terbaru: sirine berwarna menurut Alternatif (1 merah, 2 dan 3 ungu) dan sensor Rencana. Koordinat teks DMS, WGS84. Tiap sirine punya radius 1 km (garis hijau putus-putus). Sensor tidak punya radius. Baris Eksisting, bila ada, tidak digambar karena sama dengan pos PDA BBWS II.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Tidak disurvei</td>
+                  <td>Tidak tercantum pada berkas</td>
+                  <td>5 November 2026</td>
+                  <td>Tidak tercantum</td>
+                  <td>—</td>
+                  <td>28 desa di luar set survei: Asahan, Batu Bara, Mandailing Natal, Nias, Nias Selatan, Nias Utara, dan Pakpak Bharat. Lembar Tidak disurvei.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Penduduk terpapar</td>
+                  <td>Tidak tercantum pada berkas</td>
+                  <td>Tidak tercantum</td>
+                  <td>Tidak tercantum</td>
+                  <td>—</td>
+                  <td>Excel studi, lembar Terpapar, Terdampak, Sumut, dan Alternatif Lokasi. Metode penduduk tidak tertulis.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>InaRISK — Indeks Bahaya Banjir</td>
+                  <td>BNPB</td>
+                  <td>Layanan berjalan</td>
+                  <td>Tidak dinyatakan pada layanan yang dicek</td>
+                  <td><a href="https://gis.bnpb.go.id/server/rest/services/inarisk/INDEKS_BAHAYA_BANJIR/ImageServer">ImageServer</a></td>
+                  <td>Petak langsung, tanpa token. Bukan indeks risiko.</td>
+                  <td id="status-inarisk"><span class="pil pil-tunggu">Memeriksa…</span></td>
+                </tr>
+                <tr>
+                  <td>Proksi risiko banjir</td>
+                  <td>Olahan dari BNPB InaRISK, bukan produk resmi</td>
+                  <td>Snapshot 4 November 2026</td>
+                  <td>Tidak dinyatakan</td>
+                  <td>—</td>
+                  <td>√(bahaya × kerentanan), 100 m, tanpa komponen kapasitas. 1.118 petak, bounds [97, −0,8, 100,5, 4,5]. Danau Toba dapat tampil tinggi.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>SiPintar Sumut — RTRW</td>
+                  <td>SiPintar Sumut</td>
+                  <td>Perda No. 2/2017</td>
+                  <td>Tidak dinyatakan pada berkas</td>
+                  <td>—</td>
+                  <td>Jalan utama (arteri, kolektor, tol, kereta api), jalan lokal, area sungai induk, dan danau. EPSG:4326. Jalan lokal mulai zoom 11. Sungai induk memakai garis biru terang. Atribusi: SiPintar Sumut – Perda No. 2/2017 RTRW Provinsi Sumatera Utara.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Sungai dan anak sungai</td>
+                  <td>OpenStreetMap contributors</td>
+                  <td>Unduhan November 2026</td>
+                  <td>ODbL</td>
+                  <td><a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a></td>
+                  <td>Way waterway=river, stream, dan canal, dipotong ke batas provinsi. Sungai dan kanal lebih tebal daripada anak sungai. Bukan HydroRIVERS dan tanpa nilai debit.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Kantor BPBD</td>
+                  <td>Tidak tercantum</td>
+                  <td>Tidak tercantum</td>
+                  <td>Tidak tercantum</td>
+                  <td>—</td>
+                  <td>12 kantor BPBD pada kabupaten/kota lokasi survei. Tanpa radius. Deli Serdang berkeyakinan sedang dan masih perlu verifikasi lapangan.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Pos Hidrologi BBWS II</td>
+                  <td>BBWS Sumatera II</td>
+                  <td>Tidak tercantum</td>
+                  <td>Google My Maps, tidak dinyatakan lain</td>
+                  <td>—</td>
+                  <td>101 titik statis: 7 PKL Klimatologi, 34 PCH Curah Hujan, 60 PDA Duga Air. Tanpa nilai waktu nyata.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Batas DAS</td>
+                  <td>pklpengeo, cermin pihak ketiga</td>
+                  <td>2023</td>
+                  <td>Tidak dinyatakan</td>
+                  <td>—</td>
+                  <td>ArcGIS Online “Batas DAS KLHK se_Indonesia”. 218 poligon pada berkas ini. Skema KLHK, bukan unggahan resmi KLHK di dasbor ini. luas_ha adalah luas DAS utuh.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Batas kabupaten, kecamatan, dan desa</td>
+                  <td>HDX, COD-AB Indonesia</td>
+                  <td>2020 (v01)</td>
+                  <td>CC BY-IGO</td>
+                  <td><a href="https://data.humdata.org/dataset/cod-ab-idn">data.humdata.org/dataset/cod-ab-idn</a></td>
+                  <td>adm2, adm3, dan adm4. Fitur Danau Toba pada adm2 tidak digambar sebagai kabupaten.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Batas provinsi Sumatera Utara</td>
+                  <td>geoBoundaries, dari OpenStreetMap dan Wambacher</td>
+                  <td>Representasi 2017, bangun Desember 2023</td>
+                  <td>ODbL 1.0</td>
+                  <td><a href="https://www.geoboundaries.org/">geoboundaries.org</a></td>
+                  <td>ADM1, shapeName North Sumatra, shapeISO ID-SU. Koordinat tidak disederhanakan.</td>
+                  <td><span class="pil">statis</span></td>
+                </tr>
+                <tr>
+                  <td>Appwrite — titik usulan</td>
+                  <td>Appwrite Cloud, wilayah Singapore</td>
+                  <td>Layanan berjalan</td>
+                  <td>Proyek studi-ews-sumut. Baca: siapa saja. Tulis: tim admin. Tanpa kunci API di peramban.</td>
+                  <td><a href="https://sgp.cloud.appwrite.io/v1">sgp.cloud.appwrite.io</a></td>
+                  <td>Database ews, tabel titik_usulan. Pemeriksaan memakai /v1/ping.</td>
+                  <td id="status-appwrite"><span class="pil pil-tunggu">Memeriksa…</span></td>
+                </tr>
+                <tr>
+                  <td>KoboToolbox — hasil survei</td>
+                  <td>KoboToolbox</td>
+                  <td>Layanan berjalan</td>
+                  <td>Formulir Survei Lokasi EWS Sumatera Utara. Token hanya di GitHub Actions, tidak di peramban.</td>
+                  <td><a href="https://kf.kobotoolbox.org/">kf.kobotoolbox.org</a></td>
+                  <td id="kobo-terakhir">KoboToolbox (sinkron tiap 30 menit), terakhir: belum ada</td>
+                  <td><span class="pil">sinkron</span></td>
+                </tr>
+                <tr>
+                  <td>OpenFreeMap — gaya Liberty</td>
+                  <td>OpenFreeMap</td>
+                  <td>Layanan berjalan</td>
+                  <td>Peta dasar OpenStreetMap (ODbL); gaya OpenFreeMap / OpenMapTiles</td>
+                  <td><a href="https://openfreemap.org/">openfreemap.org</a></td>
+                  <td>Tanpa kunci API. Diperiksa sebagai berkas gaya, bukan sebagai ubin OSMF.</td>
+                  <td id="status-openfreemap"><span class="pil pil-tunggu">Memeriksa…</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    <dialog id="foto-dialog">
+      <form method="dialog"><button type="submit" class="v3-muat">Tutup</button></form>
+      <img id="foto-besar" alt="" />
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
