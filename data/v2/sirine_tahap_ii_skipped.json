@@ -934,6 +934,47 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     }
   ],
+  "rakor_sumber": "data/v2/sumber/rakor_tapanuli_utara_13_calon_desa.json",
+  "rakor_ditambahkan": [
+    {
+      "id": "SRN-T2-068",
+      "wadmkc": "Simangumban",
+      "wadmkd": "Simangumban Julu",
+      "lat": 1.73021389,
+      "lon": 99.15280833,
+      "confidence": "tinggi"
+    },
+    {
+      "id": "SRN-T2-069",
+      "wadmkc": "Muara",
+      "wadmkd": "Hutanagodang",
+      "lat": 2.3328625,
+      "lon": 98.90910938,
+      "confidence": "sedang"
+    }
+  ],
+  "rakor_dilewati": [
+    {
+      "wadmkc": "Purbatua",
+      "wadmkd": "Sibulan-bulan",
+      "hdx_adm3": "Purbatua",
+      "hdx_adm4": "Sibulan Bulan",
+      "alasan": "Kantor bernama tidak ditemukan di dalam poligon HDX Sibulan Bulan. Listing publik Kantor Desa Sibulanbulan (plus code M5C4+V7R, 1.6722375, 99.15564063) berada di Desa Sidua Bahal, sekitar 2,1 km di utara poligon Sibulan Bulan. Koordinat artikel Wikipedia (1.652, 99.132) ada di dalam poligon tetapi merupakan titik desa, bukan kantor, jadi tidak dipakai. Tidak ada foto kantor di Wikimedia Commons atau objek OSM bernama."
+    },
+    {
+      "wadmkc": "Siatas Barita",
+      "wadmkd": "Sitompul",
+      "hdx_adm3": "Siatas Barita",
+      "hdx_adm4": "Sitompul",
+      "alasan": "Ada foto geotag Wikimedia Commons File:Desa Sitompul, Siatas Barita, Tapanuli Utara.jpg (deskripsi: Office of Sitompul; papan Kantor Kepala Desa Desa Sitompul Kec. Siatas Barita; GPS EXIF 1.991722, 98.997681), tetapi titik itu jatuh di Kelurahan Parbubu Pea, Kec. Tarutung, sekitar 1,6 km di barat poligon HDX Sitompul. Gereja HKBP Sitompul, Tugu Raja Toga Sitompul, dan POSKESDES juga mengelompok di lokasi yang sama (menurut HDX semuanya di Parbubu Pea). Koordinat artikel Wikipedia (1.984, 99.029) ada di dalam poligon Sitompul tetapi merupakan titik desa, bukan kantor, jadi tidak dipakai. Titik tidak ditambahkan agar tidak menaruh usulan Sitompul di desa/kecamatan lain menurut batas HDX."
+    }
+  ],
+  "rakor_excel_tanpa_xy_tidak_ditambah": [
+    "Setia (Pahae Jae)",
+    "Aek Nabara (Simangumban)",
+    "Hutatoruan VI (Tarutung)",
+    "Aek Siansimun (Tarutung)"
+  ],
   "buffer_tahap_i_tidak_ketemu": [],
-  "total_v2": 258
+  "total_v2": 260
 }

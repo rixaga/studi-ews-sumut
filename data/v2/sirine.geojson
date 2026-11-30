@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "name": "sirine",
-  "catatan": "Usulan studi v2: Titik Tahap I disalin dari data/sirine.geojson (studi lama). Titik Tahap II lama dibuang dan diganti dari lembar Lokasi Tahap II. Berkas ini hanya untuk v2; v1 tetap memakai data/sirine.geojson.",
+  "catatan": "Usulan studi v2: Titik Tahap I disalin dari data/sirine.geojson (studi lama). Titik Tahap II lama dibuang dan diganti dari lembar Lokasi Tahap II. Ditambah titik Paparan Rakor 13 calon desa untuk desa Tapanuli Utara yang tidak ada di Excel, di kantor kepala desa/lurah bersumber. Berkas ini hanya untuk v2; v1 tetap memakai data/sirine.geojson.",
   "features": [
     {
       "type": "Feature",
@@ -7224,6 +7224,68 @@
         "coordinates": [
           98.84636111,
           1.60886111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-068",
+      "properties": {
+        "id": "SRN-T2-068",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Utara",
+        "wadmkk_tampil": "Tapanuli Utara",
+        "wadmkc": "Simangumban",
+        "wadmkd": "Simangumban Julu",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Kepala Desa/Lurah (perkiraan)",
+        "lokasi": "Kantor Kepala Desa/Lurah (perkiraan)",
+        "x_dms": "99° 9' 10.110\" E",
+        "y_dms": "1° 43' 48.770\" N",
+        "status": "usulan_studi",
+        "status_sumber": "Paparan Rakor 13 calon desa",
+        "sumber": "Paparan Rakor 13 calon desa",
+        "confidence": "tinggi",
+        "sumber_koordinat": "Wikimedia Commons File:Desa Simangumban Julu, Simangumban, Tapanuli Utara.jpg (CC BY-SA 4.0, Christian Advs Sltg, 6 Jan 2020). Deskripsi berkas: Office of Simangumban Julu. GPS EXIF 1.73021389, 99.15280833. Foto menampilkan papan Kantor Kepala Desa Simangumban Julu. Titik di dalam poligon HDX COD-AB Simangumban Julu (ID1205082005).",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.15280833,
+          1.73021389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-069",
+      "properties": {
+        "id": "SRN-T2-069",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Utara",
+        "wadmkk_tampil": "Tapanuli Utara",
+        "wadmkc": "Muara",
+        "wadmkd": "Hutanagodang",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Kepala Desa/Lurah (perkiraan)",
+        "lokasi": "Kantor Kepala Desa/Lurah (perkiraan)",
+        "x_dms": "98° 54' 32.794\" E",
+        "y_dms": "2° 19' 58.305\" N",
+        "status": "usulan_studi",
+        "status_sumber": "Paparan Rakor 13 calon desa",
+        "sumber": "Paparan Rakor 13 calon desa",
+        "confidence": "sedang",
+        "sumber_koordinat": "Listing publik Kantor Desa Hutanagodang, alamat plus code 8WM5+4JX Hutana Godang, Muara (bukan Huta Nagodang di Purbatua). Plus code diverifikasi Open Location Code menjadi 6MJW8WM5+4JX, pusat sel 2.3328625, 98.90910938. Titik di dalam poligon HDX COD-AB Hutana Godang, Kec. Muara (ID1205180010). Tidak ada foto geotag Wikimedia atau objek OSM bernama yang sama.",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.90910938,
+          2.3328625
         ]
       }
     }
