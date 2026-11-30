@@ -192,6 +192,26 @@ let data: BerkasRadio | null = null;
 let rep: BerkasRepeater | null = null;
 let tampilRepeater = true;
 let demSource: DemSource | null = null;
+
+interface Pemancar {
+  id: string;
+  jenis: "bpbd" | "repeater";
+  nama: string;
+  kab_kota: string;
+  gambar: string;
+  batas: [number, number, number, number];
+  persen_baik: number;
+}
+
+interface BerkasCakupan {
+  metode: string;
+  radius_km: number;
+  kalibrasi: { koreksi_los_db: number; koreksi_terhalang_db: number; sebaran_los_db: number };
+  gabungan: { gambar: string; batas: [number, number, number, number] };
+  pemancar: Pemancar[];
+}
+
+let cakupan: BerkasCakupan | null = null;
 const DEM_BATAS: [number, number, number, number] = [98, 1, 100, 5];
 const DEM_ATRIBUSI =
   'Kontur &amp; relief: <a href="https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model" target="_blank" rel="noopener">Copernicus DEM GLO-30</a> © DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018, disediakan di bawah COPERNICUS oleh Uni Eropa dan ESA';
@@ -452,6 +472,77 @@ function tambahMedan(m: maplibregl.Map) {
   });
 }
 
+function sudut(b: [number, number, number, number]): [[number, number], [number, number], [number, number], [number, number]] {
+  return [
+    [b[0], b[3]],
+    [b[2], b[3]],
+    [b[2], b[1]],
+    [b[0], b[1]],
+  ];
+}
+
+function aturCakupan() {
+  if (!peta || !petaSiap || !cakupan) return;
+  const pilihan = el<HTMLSelectElement>("#radio-cakupan")?.value ?? "gabungan";
+  const ket = el<HTMLElement>("#radio-cakupan-ket");
+  if (pilihan === "") {
+    if (peta.getLayer("radio-cakupan")) peta.setLayoutProperty("radio-cakupan", "visibility", "none");
+    if (ket) ket.textContent = "";
+    return;
+  }
+  const p = cakupan.pemancar.find((x) => x.id === pilihan);
+  const gambar = p ? p.gambar : cakupan.gabungan.gambar;
+  const batas = p ? p.batas : cakupan.gabungan.batas;
+  const url = new URL(asset(`data/v2/radio/cakupan/${gambar}`), location.href).href;
+  const src = peta.getSource("radio-cakupan") as maplibregl.ImageSource | undefined;
+  if (src) src.updateImage({ url, coordinates: sudut(batas) });
+  else {
+    peta.addSource("radio-cakupan", { type: "image", url, coordinates: sudut(batas) });
+    peta.addLayer(
+      { id: "radio-cakupan", type: "raster", source: "radio-cakupan", paint: { "raster-opacity": 0.85, "raster-resampling": "nearest" } },
+      "radio-terpilih",
+    );
+  }
+  peta.setLayoutProperty("radio-cakupan", "visibility", "visible");
+  if (ket)
+    ket.textContent = p
+      ? `${p.nama} (${p.kab_kota}): radius ${cakupan.radius_km} km, ${angka(p.persen_baik, 1)}% area kotak berstatus Baik.`
+      : "Gabungan: status terbaik dari BPBD dan repeater milik kabupaten/kota tempat lokasi itu berada.";
+  if (p && peta) {
+    peta.fitBounds(
+      new maplibregl.LngLatBounds([p.batas[0], p.batas[1]], [p.batas[2], p.batas[3]]),
+      { padding: 30, duration: 500 },
+    );
+  }
+}
+
+async function muatCakupan() {
+  if (cakupan) return;
+  try {
+    const r = await fetch(asset("data/v2/radio/cakupan/cakupan.json"), { cache: "no-cache" });
+    if (!r.ok) return;
+    cakupan = (await r.json()) as BerkasCakupan;
+  } catch {
+    return;
+  }
+  const sel = el<HTMLSelectElement>("#radio-cakupan");
+  if (sel) {
+    const bpbd = cakupan.pemancar.filter((p) => p.jenis === "bpbd");
+    const rpt = cakupan.pemancar.filter((p) => p.jenis === "repeater");
+    sel.insertAdjacentHTML(
+      "beforeend",
+      `<optgroup label="Kantor BPBD">${bpbd.map((p) => `<option value="${p.id}">${escapeHtml(p.nama)}</option>`).join("")}</optgroup>` +
+        `<optgroup label="Repeater rekomendasi">${rpt.map((p) => `<option value="${p.id}">${escapeHtml(p.id)} · ${escapeHtml(p.kab_kota)}</option>`).join("")}</optgroup>`,
+    );
+  }
+  const met = el<HTMLElement>("#radio-cakupan-metode");
+  if (met)
+    met.textContent =
+      `Peta cakupan: ${cakupan.metode} Koreksi ${angka(cakupan.kalibrasi.koreksi_los_db)} dB (LOS) dan ` +
+      `${angka(cakupan.kalibrasi.koreksi_terhalang_db)} dB (terhalang); cocok 92% dengan status ITM pada 142 link nyata. ` +
+      `Sel ±280 m, jadi gunakan untuk penyaringan awal, bukan pengganti profil per titik.`;
+}
+
 function aturLapisMedan() {
   if (!peta || !petaSiap || !peta.getLayer("radio-hillshade")) return;
   const relief = el<HTMLInputElement>("#radio-tog-relief")?.checked ?? true;
@@ -605,6 +696,7 @@ function buatPeta() {
     });
     petaSiap = true;
     aturLapisMedan();
+    aturCakupan();
     perbaruiPeta(saringan(), true);
   });
 }
@@ -900,6 +992,7 @@ export function pasangRadio() {
     tabRadio.setAttribute("aria-selected", "true");
     try {
       await muat();
+      await muatCakupan();
       buatPeta();
       peta?.resize();
     } catch (err) {
@@ -910,6 +1003,7 @@ export function pasangRadio() {
 
   el<HTMLSelectElement>("#radio-kab")?.addEventListener("change", () => segarkan(true));
   el<HTMLSelectElement>("#radio-status")?.addEventListener("change", () => segarkan(true));
+  el<HTMLSelectElement>("#radio-cakupan")?.addEventListener("change", aturCakupan);
   el<HTMLInputElement>("#radio-tog-kontur")?.addEventListener("change", aturLapisMedan);
   el<HTMLInputElement>("#radio-tog-relief")?.addEventListener("change", aturLapisMedan);
   el<HTMLInputElement>("#radio-tog-rpt")?.addEventListener("change", (e) => {

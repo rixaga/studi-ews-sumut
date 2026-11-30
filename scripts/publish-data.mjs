@@ -29,6 +29,7 @@ const files = [
   "v2/radio/link_radio.json",
   "v2/radio/repeater_radio.json",
   "v2/dem",
+  "v2/radio/cakupan",
 ];
 
 for (const rel of files) {
