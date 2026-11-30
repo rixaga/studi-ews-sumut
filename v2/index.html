@@ -67,7 +67,6 @@
             <label class="field" id="usulan-status-field">Status
               <select name="status">
                 <option value="usulan_studi">Usulan studi</option>
-                <option value="usulan_bpbd">Usulan BPBD</option>
               </select>
             </label>
             <label class="field">Catatan <textarea name="catatan" maxlength="2000" rows="3"></textarea></label>
@@ -91,7 +90,6 @@
             <select id="status-select">
               <option value="semua">Semua status</option>
               <option value="usulan_studi">Usulan studi</option>
-              <option value="usulan_bpbd">Usulan BPBD</option>
               <option value="hasil_survei">Hasil survei</option>
               <option value="belum_ditentukan">Belum ditentukan</option>
             </select>
@@ -206,14 +204,6 @@
                 <label class="switch"><input id="tog-radius-studi" type="checkbox" checked /> Radius Usulan Studi 1 km</label>
                 <ul class="kelas">
                   <li><i class="garis garis-radius"></i> Radius Usulan Studi 1 km</li>
-                </ul>
-                <label class="switch"><input id="tog-bpbd" type="checkbox" checked /> Usulan BPBD</label>
-                <ul class="kelas">
-                  <li><svg class="ikon-sirine" viewBox="0 0 64 80" aria-hidden="true"><path d="M32 78 C32 78 6 50 6 30 A26 26 0 0 1 58 30 C58 50 32 78 32 78Z" fill="#EF6C00" stroke="#fff" stroke-width="4"/><circle cx="32" cy="30" r="19" fill="#fff"/><path d="M22 40 V30 A10 10 0 0 1 42 30 V40Z" fill="#EF6C00"/><rect x="19" y="40" width="26" height="5" rx="1.5" fill="#E65100"/><path d="M27 30 A5 5 0 0 1 32 25" stroke="#fff" stroke-width="2.5" fill="none"/><g stroke="#EF6C00" stroke-width="2.5" stroke-linecap="round"><line x1="32" y1="13" x2="32" y2="17"/><line x1="18" y1="18" x2="21" y2="21"/><line x1="46" y1="18" x2="43" y2="21"/></g></svg> Usulan BPBD</li>
-                </ul>
-                <label class="switch"><input id="tog-radius-bpbd" type="checkbox" checked /> Radius Usulan BPBD 1 km</label>
-                <ul class="kelas">
-                  <li><i class="garis garis-radius"></i> Radius Usulan BPBD 1 km</li>
                 </ul>
                 <label class="switch"><input id="tog-kantor-bpbd" type="checkbox" checked /> Kantor BPBD</label>
                 <div id="kantor-bpbd-detail" class="layer-detail">
@@ -546,6 +536,6 @@
       <form method="dialog"><button type="submit" class="v3-muat">Tutup</button></form>
       <img id="foto-besar" alt="" />
     </dialog>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/v2-main.ts"></script>
   </body>
 </html>

@@ -50,14 +50,15 @@ function teks(nilai: unknown, batas: number): string {
 
 function baca(baris: BarisMentah): BarisUsulan | null {
   if (baris.jenis !== "sirine" && baris.jenis !== "sensor") return null;
-  if (baris.status !== "usulan_studi" && baris.status !== "usulan_bpbd") return null;
+  const status = baris.status ?? "";
+  if (status !== "usulan_studi" && !/^usulan_[a-z]+$/.test(status)) return null;
   if (typeof baris.lat !== "number" || typeof baris.lon !== "number") return null;
   if (!baris.nama?.trim()) return null;
   return {
     id: baris.$id,
     nama: teks(baris.nama, 255),
     jenis: baris.jenis,
-    status: baris.status,
+    status: status as StatusUsulan,
     lat: baris.lat,
     lon: baris.lon,
     kabupaten: teks(baris.kabupaten, 255),

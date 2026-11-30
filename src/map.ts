@@ -18,6 +18,17 @@ export type BatasJenis = "das" | "kab" | "kec" | "desa";
 export type RasterState = "off" | "loading" | "ready" | "error" | "partial";
 export type DasarPeta = "jalan" | "satelit" | "satelit-label";
 
+export type OpsiPetaUsulan = {
+  sumberTitik: string;
+  buffer: string;
+  status: string;
+  label: string;
+  warna: string;
+  ikon: Array<[string, string]>;
+  ikonSirene: string;
+  ikonSensor: string;
+};
+
 const BAHAYA_URL =
   "https://gis.bnpb.go.id/server/rest/services/inarisk/INDEKS_BAHAYA_BANJIR/ImageServer/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&f=image";
 
@@ -31,11 +42,9 @@ const RENDERING_RULE_RAMP =
 const IKON: Array<[string, string]> = [
   ["sirene", "sirene.png"],
   ["sirene-usulan-studi", "sirene_usulan_studi.png"],
-  ["sirene-usulan-bpbd", "sirene_usulan_bpbd.png"],
   ["sirene-hasil-survei", "sirene_hasil_survei.png"],
   ["sensor", "sensor_banjir.png"],
   ["sensor-usulan-studi", "sensor_banjir_usulan_studi.png"],
-  ["sensor-usulan-bpbd", "sensor_banjir_usulan_bpbd.png"],
   ["sensor-hasil-survei", "sensor_banjir_hasil_survei.png"],
   ["usulan-baru-sirine", "usulan_baru_sirine.png"],
   ["usulan-baru-sensor", "usulan_baru_sensor.png"],
@@ -195,37 +204,44 @@ function labelSirine(alternatif: unknown): string {
   return "Tanpa alternatif";
 }
 
-function ikonSirine(): maplibregl.ExpressionSpecification {
-  return [
-    "case",
-    ["==", ["get", "status"], "usulan_bpbd"],
-    "sirene-usulan-bpbd",
-    [
-      "match",
-      ["get", "alternatif"],
-      "Alternatif 1",
-      "sirine-alt-1",
-      "Alternatif 2",
-      "sirine-alt-23",
-      "Alternatif 3",
-      "sirine-alt-23",
-      "sirine-alt-kosong",
-    ],
+function ikonSirine(usulan?: OpsiPetaUsulan): maplibregl.ExpressionSpecification {
+  const menurutAlternatif: maplibregl.ExpressionSpecification = [
+    "match",
+    ["get", "alternatif"],
+    "Alternatif 1",
+    "sirine-alt-1",
+    "Alternatif 2",
+    "sirine-alt-23",
+    "Alternatif 3",
+    "sirine-alt-23",
+    "sirine-alt-kosong",
   ];
+  if (!usulan) return menurutAlternatif;
+  return ["case", ["==", ["get", "status"], usulan.status], usulan.ikonSirene, menurutAlternatif];
 }
 
-function ikonSensor(): maplibregl.ExpressionSpecification {
-  const menurutStatus: maplibregl.ExpressionSpecification = [
-    "match",
-    ["get", "status"],
-    "usulan_studi",
-    "sensor-usulan-studi",
-    "usulan_bpbd",
-    "sensor-usulan-bpbd",
-    "hasil_survei",
-    "sensor-hasil-survei",
-    "sensor",
-  ];
+function ikonSensor(usulan?: OpsiPetaUsulan): maplibregl.ExpressionSpecification {
+  const menurutStatus: maplibregl.ExpressionSpecification = usulan
+    ? [
+        "match",
+        ["get", "status"],
+        "usulan_studi",
+        "sensor-usulan-studi",
+        usulan.status,
+        usulan.ikonSensor,
+        "hasil_survei",
+        "sensor-hasil-survei",
+        "sensor",
+      ]
+    : [
+        "match",
+        ["get", "status"],
+        "usulan_studi",
+        "sensor-usulan-studi",
+        "hasil_survei",
+        "sensor-hasil-survei",
+        "sensor",
+      ];
   return ["case", ["==", ["get", "keterangan"], "Rencana"], "sensor-rencana", menurutStatus];
 }
 
@@ -288,13 +304,16 @@ function judulTitik(properties: Record<string, unknown>): string {
   return remark || nama || String(properties.id ?? "Titik");
 }
 
+let statusTanpaLabelAlternatif = "";
+let statusKlasterTambahan: OpsiPetaUsulan | undefined;
+
 function popupHtml(properties: Record<string, unknown>, coordinates: [number, number]): string {
   const status = String(properties.status ?? "");
-  const statusLabel = STATUS_LABEL[status as keyof typeof STATUS_LABEL] ?? status;
+  const statusLabel = STATUS_LABEL[status] ?? status;
   const baris: Array<[string, string]> = [
     ["ID", String(properties.id ?? "—")],
     ["Jenis", jenisTitik(properties)],
-    ...(properties.jenis === "sirine" && status !== "usulan_bpbd"
+    ...(properties.jenis === "sirine" && status !== statusTanpaLabelAlternatif
       ? ([
           ["Label", labelSirine(properties.alternatif)],
           ["Alternatif", String(properties.alternatif || "tidak diisi")],
@@ -460,7 +479,10 @@ export async function createStudyMap(
   batas: BatasProvinsi,
   onRaster: (kind: RasterKind, state: RasterState) => void,
   dasarAwal: DasarPeta = "jalan",
+  usulan?: OpsiPetaUsulan,
 ): Promise<StudyMap> {
+  statusTanpaLabelAlternatif = usulan?.status ?? "";
+  statusKlasterTambahan = usulan;
   const geometry = batas.features[0]?.geometry;
   if (!geometry) throw new Error("Batas provinsi kosong");
   const rings = outerRings(geometry);
@@ -532,7 +554,7 @@ export async function createStudyMap(
   };
   terapkanDasar(dasarAwal);
 
-  for (const [name, file] of IKON) {
+  for (const [name, file] of [...IKON, ...(usulan?.ikon ?? [])]) {
     const image = await map.loadImage(asset(`icons/${file}`));
     if (!map.hasImage(name)) map.addImage(name, image.data, { pixelRatio: 2 });
   }
@@ -556,9 +578,13 @@ export async function createStudyMap(
       sirine: ["+", ["case", ["==", ["get", "jenis"], "sirine"], 1, 0]],
       sensor: ["+", ["case", ["==", ["get", "jenis"], "sensor"], 1, 0]],
       usulan_studi: ["+", ["case", ["==", ["get", "status"], "usulan_studi"], 1, 0]],
-      usulan_bpbd: ["+", ["case", ["==", ["get", "status"], "usulan_bpbd"], 1, 0]],
       hasil_survei: ["+", ["case", ["==", ["get", "status"], "hasil_survei"], 1, 0]],
       belum_ditentukan: ["+", ["case", ["==", ["get", "status"], "belum_ditentukan"], 1, 0]],
+      ...(usulan
+        ? {
+            [usulan.status]: ["+", ["case", ["==", ["get", "status"], usulan.status], 1, 0]],
+          }
+        : {}),
     },
   });
 
@@ -580,7 +606,7 @@ export async function createStudyMap(
       "line-dasharray": [2, 1.4],
     },
   });
-  tambahKlaster(map);
+  tambahKlaster(map, usulan);
   const tataIkon = {
     "icon-anchor": "bottom" as const,
     "icon-allow-overlap": true,
@@ -592,14 +618,14 @@ export async function createStudyMap(
     type: "symbol",
     source: "titik",
     filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "jenis"], "sirine"]],
-    layout: { ...tataIkon, "icon-image": ikonSirine() },
+    layout: { ...tataIkon, "icon-image": ikonSirine(usulan) },
   });
   map.addLayer({
     id: "titik-sensor",
     type: "symbol",
     source: "titik",
     filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "jenis"], "sensor"]],
-    layout: { ...tataIkon, "icon-image": ikonSensor() },
+    layout: { ...tataIkon, "icon-image": ikonSensor(usulan) },
   });
   map.addSource("usulan", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({
@@ -760,7 +786,7 @@ export async function createStudyMap(
   let lihatRadius = true;
   let bufferSemua: GeoJSON.Feature[] = [];
   let idRadius = new Set<string>();
-  const titikBpbd = (titik: Titik) => titik.properties.status_sumber === "data/usulan_bpbd.geojson";
+  const titikBpbd = (titik: Titik) => Boolean(usulan && titik.properties.status_sumber === usulan.sumberTitik);
   const tulisRadius = () => {
     const idTampak = new Set(
       simpanSirine.filter((titik) => (titikBpbd(titik) ? lihatBpbd : lihatStudi)).map((titik) => titik.properties.id),
@@ -1604,10 +1630,12 @@ export async function createStudyMap(
       const data = (await respons.json()) as GeoJSON.FeatureCollection;
       bufferSemua = data.features ?? [];
     }
-    const responsBpbd = await fetch(asset("data/usulan_bpbd_buffer_1km.geojson"));
-    if (responsBpbd.ok) {
-      const data = (await responsBpbd.json()) as GeoJSON.FeatureCollection;
-      bufferSemua = bufferSemua.concat(data.features ?? []);
+    if (usulan) {
+      const responsBpbd = await fetch(asset(usulan.buffer));
+      if (responsBpbd.ok) {
+        const data = (await responsBpbd.json()) as GeoJSON.FeatureCollection;
+        bufferSemua = bufferSemua.concat(data.features ?? []);
+      }
     }
     tulisRadius();
   } catch {
@@ -1940,23 +1968,25 @@ function tombolSeluruhSumut(saatKlik: () => void): maplibregl.IControl {
   };
 }
 
-function tambahKlaster(map: Map) {
+function tambahKlaster(map: Map, usulan?: OpsiPetaUsulan) {
+  const warnaKlaster: maplibregl.ExpressionSpecification = [
+    "case",
+    ["==", ["get", "usulan_studi"], ["get", "point_count"]],
+    "#7B1FA2",
+    ...(usulan
+      ? ([["==", ["get", usulan.status], ["get", "point_count"]], usulan.warna] as maplibregl.ExpressionSpecification[])
+      : []),
+    ["==", ["get", "hasil_survei"], ["get", "point_count"]],
+    "#2E7D32",
+    "#1c1c1f",
+  ];
   map.addLayer({
     id: "titik-clusters",
     type: "circle",
     source: "titik",
     filter: ["has", "point_count"],
     paint: {
-      "circle-color": [
-        "case",
-        ["==", ["get", "usulan_studi"], ["get", "point_count"]],
-        "#7B1FA2",
-        ["==", ["get", "usulan_bpbd"], ["get", "point_count"]],
-        "#EF6C00",
-        ["==", ["get", "hasil_survei"], ["get", "point_count"]],
-        "#2E7D32",
-        "#1c1c1f",
-      ],
+      "circle-color": warnaKlaster,
       "circle-radius": ["step", ["get", "point_count"], 16, 8, 20, 24, 26],
       "circle-stroke-width": 2,
       "circle-stroke-color": "#ffffff",
@@ -1983,7 +2013,7 @@ function rincianKlaster(properties: GeoJSON.GeoJsonProperties): string {
     if (jumlah > 0) status.push([nama, jumlah]);
   };
   masuk("Usulan studi", nilai("usulan_studi"));
-  masuk("Usulan BPBD", nilai("usulan_bpbd"));
+  if (statusKlasterTambahan) masuk(statusKlasterTambahan.label, nilai(statusKlasterTambahan.status));
   masuk("Hasil survei", nilai("hasil_survei"));
   masuk("Belum ditentukan", nilai("belum_ditentukan"));
   const barisStatus = status.map(([nama, jumlah]) => `<li>${escapeHtml(nama)}: ${escapeHtml(jumlah)}</li>`).join("");
@@ -2016,7 +2046,7 @@ function bukaPopupUsulanDari(
     ["ID", id],
     ["Nama", nama],
     ["Jenis", String(properties.jenis ?? "—")],
-    ["Status", STATUS_LABEL[String(properties.status) as keyof typeof STATUS_LABEL] ?? String(properties.status ?? "—")],
+    ["Status", STATUS_LABEL[String(properties.status)] ?? String(properties.status ?? "—")],
     ["Kabupaten/kota", String(properties.wadmkk ?? "—")],
     ["Kecamatan", String(properties.wadmkc ?? "—")],
     ["Desa", String(properties.wadmkd ?? "—")],

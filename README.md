@@ -2,7 +2,7 @@
 
 Dasbor peta statis untuk studi penempatan sirine dan sensor peringatan dini di Provinsi Sumatera Utara. Antarmuka berbahasa Indonesia. Situs yang diterbitkan tidak memakai peladen aplikasi: semua berkas dibangun lalu diunggah ke GitHub Pages.
 
-Versi 1 tetap di [halaman utama](https://rixaga.github.io/studi-ews-sumut/). Versi 2 menampilkan lapisan **Titik Hasil Survei** (titik ditetapkan) di [ /v2/ ](https://rixaga.github.io/studi-ews-sumut/v2/), dengan lapisan v1 sebagai acuan.
+Versi 1 tetap di [halaman utama](https://rixaga.github.io/studi-ews-sumut/). Versi 2 menampilkan lapisan **Titik Hasil Survei** (titik ditetapkan) di [ /v2/ ](https://rixaga.github.io/studi-ews-sumut/v2/), dengan lapisan acuan v1 kecuali Usulan BPBD dan radiusnya.
 
 Ini bahan studi, bukan siaran langsung dan bukan sistem resmi BNPB, BMKG, atau BPBD.
 

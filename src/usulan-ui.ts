@@ -248,8 +248,10 @@ async function simpan(event: Event) {
 
 function itemStatus(): StatusUsulan {
   if (statusField?.hidden) return "usulan_studi";
-  const nilai = (formUsulan?.elements.namedItem("status") as HTMLSelectElement | null)?.value;
-  return nilai === "usulan_bpbd" ? "usulan_bpbd" : "usulan_studi";
+  const pilih = formUsulan?.elements.namedItem("status") as HTMLSelectElement | null;
+  const nilai = pilih?.value ?? "usulan_studi";
+  const izinkan = pilih ? [...pilih.options].map((opsi) => opsi.value) : ["usulan_studi"];
+  return (izinkan.includes(nilai) ? nilai : "usulan_studi") as StatusUsulan;
 }
 
 function matikanAlat() {
