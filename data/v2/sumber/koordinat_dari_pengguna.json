@@ -1,0 +1,39 @@
+{
+  "catatan": "Koordinat dilengkapi pengguna untuk baris lembar Lokasi Tahap II yang X/Y-nya kosong. Titik tetap dianggap baris Excel (Alternatif 1/2/3), bukan calon rakor yang absen dari Excel. ID titik Excel dan rakor yang sudah terbit tidak digeser; titik ini dilampirkan setelah rakor. Jika Excel kelak sudah berisi X/Y untuk baris yang sama, koordinat Excel yang dipakai dan entri ini diabaikan. Cek poligon HDX dilaporkan, tetapi koordinat dari pengguna tetap dipakai.",
+  "ditambahkan": [
+    {
+      "baris_excel": 62,
+      "wadmkk": "Tapanuli Utara",
+      "wadmkc": "Pahae Jae",
+      "wadmkd": "Setia",
+      "alternatif": "Alternatif 1",
+      "lat": 1.7781632,
+      "lon": 99.1258641,
+      "remark": "MTs Al-Ikhlas Aek Botik (lokasi dari Putra)",
+      "lokasi": "MTs Al-Ikhlas Aek Botik (lokasi dari Putra)",
+      "sumber": "Lembar Lokasi Tahap II, koordinat dari Putra",
+      "sumber_koordinat": "Google Maps link dari Putra 30 Nov 2026",
+      "confidence": "tinggi",
+      "hdx_adm3": "Pahae Jae",
+      "hdx_adm4": "Setia",
+      "tetap_jika_luar_poligon": true
+    },
+    {
+      "baris_excel": 71,
+      "wadmkk": "Tapanuli Utara",
+      "wadmkc": "Simangumban",
+      "wadmkd": "Aek Nabara",
+      "alternatif": "Alternatif 1",
+      "lat": 1.7095473,
+      "lon": 99.1611183,
+      "remark": "GKPA Simangumban (GKPA Aek Nabara), lokasi dari Putra",
+      "lokasi": "GKPA Simangumban (GKPA Aek Nabara), lokasi dari Putra",
+      "sumber": "Lembar Lokasi Tahap II, koordinat dari Putra",
+      "sumber_koordinat": "Google Maps link dari Putra 30 Nov 2026",
+      "confidence": "tinggi",
+      "hdx_adm3": "Simangumban",
+      "hdx_adm4": "Aek Nabara",
+      "tetap_jika_luar_poligon": true
+    }
+  ]
+}

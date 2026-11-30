@@ -4,7 +4,8 @@
 - Titik Tahap I: disalin apa adanya dari data/sirine.geojson (sumber studi lama
   SEBARAN_SENSOR_DAN_SIREN.xlsx). data/sirine.geojson tidak ditulis ulang (v1 tetap).
 - Titik Tahap II lama dibuang. Diganti baris Alternatif 1/2/3 pada lembar
-  'Lokasi Tahap II' berkas Excel terbaru (kolom G/H). Baris tanpa X/Y sah dilewati.
+  'Lokasi Tahap II' berkas Excel terbaru (kolom G/H). Baris tanpa X/Y sah dilewati,
+  kecuali ada koordinat dari pengguna di data/v2/sumber/koordinat_dari_pengguna.json.
 - Radius 1 km: buffer Tahap I disalin dari data/sirine_buffer_1km.geojson;
   buffer Tahap II dihitung di UTM 47N (EPSG:32647), resolution=24.
 - Tambahan Tapanuli Utara dari Paparan Rakor 13 calon desa: hanya desa yang
@@ -39,6 +40,7 @@ KELUARAN_TITIK = ROOT / "data/v2/sirine.geojson"
 KELUARAN_BUFFER = ROOT / "data/v2/sirine_buffer_1km.geojson"
 KELUARAN_SKIP = ROOT / "data/v2/sirine_tahap_ii_skipped.json"
 SUMBER_RAKOR = ROOT / "data/v2/sumber/rakor_tapanuli_utara_13_calon_desa.json"
+SUMBER_PENGGUNA = ROOT / "data/v2/sumber/koordinat_dari_pengguna.json"
 ADM4 = ROOT / "data/wilayah/adm4_desa.geojson"
 
 LAT_MIN, LAT_MAX = -0.5, 4.5
@@ -238,6 +240,138 @@ def muat_rakor(jalur: Path, adm: dict, id_awal: int):
     return titik, data
 
 
+def desa_hdx_yang_memuat(adm: dict, kab: str, lon: float, lat: float):
+    titik = Point(lon, lat)
+    for fitur in adm["features"]:
+        properti = fitur["properties"]
+        if properti.get("adm2_name") != kab:
+            continue
+        if shape(fitur["geometry"]).contains(titik):
+            return properti
+    return None
+
+
+def muat_koordinat_pengguna(jalur: Path, sah: list, lewati: list, adm: dict, id_awal: int):
+    data = json.loads(jalur.read_text(encoding="utf-8"))
+    titik = []
+    laporan = []
+    sisa = list(lewati)
+    for offset, item in enumerate(data.get("ditambahkan") or []):
+        baris = item.get("baris_excel")
+        sudah_sah = next((r for r in sah if r.get("baris_excel") == baris), None)
+        if sudah_sah:
+            laporan.append(
+                {
+                    "baris_excel": baris,
+                    "status": "diabaikan_excel_sudah_punya_xy",
+                    "wadmkc": item.get("wadmkc"),
+                    "wadmkd": item.get("wadmkd"),
+                }
+            )
+            continue
+        cocok = next((r for r in sisa if r.get("baris_excel") == baris), None)
+        if cocok is None:
+            raise SystemExit(
+                f"Koordinat pengguna baris {baris} tidak ketemu di baris Excel yang dilewati"
+            )
+        for kunci in ("wadmkk", "wadmkc", "wadmkd", "alternatif"):
+            if item.get(kunci) and item[kunci] != cocok.get(kunci):
+                raise SystemExit(
+                    f"Koordinat pengguna baris {baris} tidak cocok kolom {kunci}: "
+                    f"{item.get(kunci)!r} vs {cocok.get(kunci)!r}"
+                )
+        lat = float(item["lat"])
+        lon = float(item["lon"])
+        if not di_sumut(lat, lon):
+            raise SystemExit(f"Koordinat pengguna di luar bbox Sumut: {item}")
+        if not item.get("remark"):
+            raise SystemExit(f"Koordinat pengguna tanpa remark spesifik: baris {baris}")
+        geom, _ = poligon_hdx(
+            adm,
+            item.get("wadmkk") or cocok["wadmkk"],
+            item.get("hdx_adm3") or cocok["wadmkc"],
+            item.get("hdx_adm4") or cocok["wadmkd"],
+        )
+        di_dalam = bool(geom and geom.contains(Point(lon, lat)))
+        aktual = desa_hdx_yang_memuat(adm, cocok["wadmkk"], lon, lat)
+        if not di_dalam and not item.get("tetap_jika_luar_poligon"):
+            raise SystemExit(
+                f"Koordinat pengguna di luar poligon HDX {item.get('hdx_adm3')}/{item.get('hdx_adm4')}: {lat},{lon}"
+            )
+        catatan = item.get("catatan") or ""
+        if not di_dalam:
+            if aktual:
+                nama = f"{aktual.get('adm4_name')}, Kec. {aktual.get('adm3_name')}"
+            else:
+                nama = "desa HDX tidak teridentifikasi"
+            otomatis = (
+                f"Di luar poligon HDX {item.get('hdx_adm4') or cocok['wadmkd']} "
+                f"(jatuh di {nama}); koordinat dari Putra tetap dipakai."
+            )
+            catatan = catatan or otomatis
+        identitas = f"SRN-T2-{id_awal + offset:03d}"
+        properti = {
+            "id": identitas,
+            "jenis": "sirine",
+            "wadmkk": cocok["wadmkk"],
+            "wadmkk_tampil": cocok["wadmkk_tampil"],
+            "wadmkc": cocok["wadmkc"],
+            "wadmkd": cocok["wadmkd"],
+            "keterangan": cocok.get("keterangan") or "Titik Penempatan Sirine Peringatan",
+            "alternatif": cocok["alternatif"],
+            "remark": item["remark"],
+            "lokasi": item.get("lokasi") or item["remark"],
+            "x_dms": dd_ke_dms(lon, "E", "W"),
+            "y_dms": dd_ke_dms(lat, "N", "S"),
+            "baris_excel": baris,
+            "status": "usulan_studi",
+            "status_sumber": str(SUMBER.relative_to(ROOT)),
+            "sumber": item.get("sumber") or "Lembar Lokasi Tahap II, koordinat dari Putra",
+            "sumber_koordinat": item.get("sumber_koordinat") or "",
+            "confidence": item.get("confidence") or "",
+            "tahap": "Tahap II",
+            "koordinat_dari_pengguna": True,
+        }
+        if catatan:
+            properti["catatan"] = catatan
+        if not di_dalam:
+            properti["override_hdx"] = True
+            if aktual:
+                properti["cek_adm3_name"] = aktual.get("adm3_name")
+                properti["cek_adm4_name"] = aktual.get("adm4_name")
+                if aktual.get("adm4_pcode"):
+                    properti["cek_adm4_pcode"] = aktual.get("adm4_pcode")
+        titik.append(
+            {
+                "type": "Feature",
+                "id": identitas,
+                "properties": properti,
+                "geometry": {
+                    "type": "Point",
+                    "coordinates": [round(lon, 8), round(lat, 8)],
+                },
+            }
+        )
+        sisa = [r for r in sisa if r.get("baris_excel") != baris]
+        laporan.append(
+            {
+                "id": identitas,
+                "baris_excel": baris,
+                "wadmkc": cocok["wadmkc"],
+                "wadmkd": cocok["wadmkd"],
+                "alternatif": cocok["alternatif"],
+                "lat": lat,
+                "lon": lon,
+                "di_dalam_poligon_hdx": di_dalam,
+                "hdx_aktual": (
+                    f"{aktual.get('adm3_name')}/{aktual.get('adm4_name')}" if aktual else None
+                ),
+                "confidence": properti.get("confidence"),
+            }
+        )
+    return titik, sisa, data, laporan
+
+
 def muat_tahap_ii(jalur: Path):
     wb = load_workbook(jalur, data_only=True)
     if "Lokasi Tahap II" not in wb.sheetnames:
@@ -397,6 +531,19 @@ def main() -> int:
         default=0,
     ) + 1
     rakor, data_rakor = muat_rakor(SUMBER_RAKOR, adm4, id_awal_rakor)
+    if not SUMBER_PENGGUNA.exists():
+        print(f"Berkas koordinat pengguna hilang: {SUMBER_PENGGUNA}", file=sys.stderr)
+        return 1
+    id_awal_pengguna = max(
+        [
+            int(f["properties"]["id"].split("-")[-1])
+            for f in tahap_ii + rakor
+        ],
+        default=0,
+    ) + 1
+    pengguna, lewati, data_pengguna, laporan_pengguna = muat_koordinat_pengguna(
+        SUMBER_PENGGUNA, sah, lewati, adm4, id_awal_pengguna
+    )
     buffer_rakor = []
     for fitur in rakor:
         identitas = fitur["properties"]["id"]
@@ -410,7 +557,20 @@ def main() -> int:
             }
         )
 
-    semua = tahap_i + tahap_ii + rakor
+    buffer_pengguna = []
+    for fitur in pengguna:
+        identitas = fitur["properties"]["id"]
+        lon, lat = fitur["geometry"]["coordinates"]
+        buffer_pengguna.append(
+            {
+                "type": "Feature",
+                "id": identitas,
+                "properties": {"id": identitas, "radius_m": 1000},
+                "geometry": mapping(lingkaran(lon, lat)),
+            }
+        )
+
+    semua = tahap_i + tahap_ii + rakor + pengguna
     KELUARAN_TITIK.parent.mkdir(parents=True, exist_ok=True)
     KELUARAN_TITIK.write_text(
         json.dumps(
@@ -422,6 +582,7 @@ def main() -> int:
                     "Titik Tahap II lama dibuang dan diganti dari lembar Lokasi Tahap II. "
                     "Ditambah titik Paparan Rakor 13 calon desa untuk desa Tapanuli Utara "
                     "yang tidak ada di Excel, di kantor kepala desa/lurah bersumber. "
+                    "Baris Excel tanpa X/Y dapat dilengkapi koordinat dari pengguna. "
                     "Berkas ini hanya untuk v2; v1 tetap memakai data/sirine.geojson."
                 ),
                 "features": semua,
@@ -437,7 +598,7 @@ def main() -> int:
             {
                 "type": "FeatureCollection",
                 "name": "Radius sirine 1 km",
-                "features": buffer_i + buffer_baru + buffer_rakor,
+                "features": buffer_i + buffer_baru + buffer_rakor + buffer_pengguna,
             },
             ensure_ascii=False,
             indent=2,
@@ -480,6 +641,8 @@ def main() -> int:
         ],
         "rakor_dilewati": data_rakor.get("dilewati") or [],
         "rakor_excel_tanpa_xy_tidak_ditambah": data_rakor.get("excel_tanpa_xy_tidak_ditambah") or [],
+        "koordinat_pengguna_sumber": str(SUMBER_PENGGUNA.relative_to(ROOT)),
+        "koordinat_pengguna_ditambahkan": laporan_pengguna,
         "buffer_tahap_i_tidak_ketemu": hilang_buffer,
         "total_v2": len(semua),
     }
@@ -510,6 +673,15 @@ def main() -> int:
     print(f"Rakor dilewati: {len(data_rakor.get('dilewati') or [])}")
     for item in data_rakor.get("dilewati") or []:
         print(f"  skip {item.get('wadmkc')}/{item.get('wadmkd')} — {item.get('alasan')}")
+    print(f"Koordinat pengguna ditambahkan: {len(pengguna)}")
+    for item in laporan_pengguna:
+        print(
+            f"  {item.get('id')} baris {item.get('baris_excel')} "
+            f"{item.get('wadmkc')}/{item.get('wadmkd')} {item.get('alternatif')} "
+            f"{item.get('lat')},{item.get('lon')} "
+            f"hdx_dalam={item.get('di_dalam_poligon_hdx')} "
+            f"hdx_aktual={item.get('hdx_aktual')}"
+        )
     print(f"total v2: {len(semua)}")
     return 0
 

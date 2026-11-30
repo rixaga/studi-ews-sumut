@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "name": "sirine",
-  "catatan": "Usulan studi v2: Titik Tahap I disalin dari data/sirine.geojson (studi lama). Titik Tahap II lama dibuang dan diganti dari lembar Lokasi Tahap II. Ditambah titik Paparan Rakor 13 calon desa untuk desa Tapanuli Utara yang tidak ada di Excel, di kantor kepala desa/lurah bersumber. Berkas ini hanya untuk v2; v1 tetap memakai data/sirine.geojson.",
+  "catatan": "Usulan studi v2: Titik Tahap I disalin dari data/sirine.geojson (studi lama). Titik Tahap II lama dibuang dan diganti dari lembar Lokasi Tahap II. Ditambah titik Paparan Rakor 13 calon desa untuk desa Tapanuli Utara yang tidak ada di Excel, di kantor kepala desa/lurah bersumber. Baris Excel tanpa X/Y dapat dilengkapi koordinat dari pengguna. Berkas ini hanya untuk v2; v1 tetap memakai data/sirine.geojson.",
   "features": [
     {
       "type": "Feature",
@@ -7352,6 +7352,82 @@
         "coordinates": [
           99.15564063,
           1.6722375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-072",
+      "properties": {
+        "id": "SRN-T2-072",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Utara",
+        "wadmkk_tampil": "Tapanuli Utara",
+        "wadmkc": "Pahae Jae",
+        "wadmkd": "Setia",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "MTs Al-Ikhlas Aek Botik (lokasi dari Putra)",
+        "lokasi": "MTs Al-Ikhlas Aek Botik (lokasi dari Putra)",
+        "x_dms": "99° 7' 33.111\" E",
+        "y_dms": "1° 46' 41.388\" N",
+        "baris_excel": 62,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dari Putra",
+        "sumber_koordinat": "Google Maps link dari Putra 30 Nov 2026",
+        "confidence": "tinggi",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Di luar poligon HDX Setia (jatuh di Parsaoran Nainggolan, Kec. Pahae Jae); koordinat dari Putra tetap dipakai.",
+        "override_hdx": true,
+        "cek_adm3_name": "Pahae Jae",
+        "cek_adm4_name": "Parsaoran Nainggolan",
+        "cek_adm4_pcode": "ID1205080027"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1258641,
+          1.7781632
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-073",
+      "properties": {
+        "id": "SRN-T2-073",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Utara",
+        "wadmkk_tampil": "Tapanuli Utara",
+        "wadmkc": "Simangumban",
+        "wadmkd": "Aek Nabara",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "GKPA Simangumban (GKPA Aek Nabara), lokasi dari Putra",
+        "lokasi": "GKPA Simangumban (GKPA Aek Nabara), lokasi dari Putra",
+        "x_dms": "99° 9' 40.026\" E",
+        "y_dms": "1° 42' 34.370\" N",
+        "baris_excel": 71,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dari Putra",
+        "sumber_koordinat": "Google Maps link dari Putra 30 Nov 2026",
+        "confidence": "tinggi",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Di luar poligon HDX Aek Nabara (jatuh di Simangumban Julu, Kec. Simangumban); koordinat dari Putra tetap dipakai.",
+        "override_hdx": true,
+        "cek_adm3_name": "Simangumban",
+        "cek_adm4_name": "Simangumban Julu",
+        "cek_adm4_pcode": "ID1205082005"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1611183,
+          1.7095473
         ]
       }
     }
