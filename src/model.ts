@@ -87,16 +87,14 @@ export type BatasProvinsi = {
   }>;
 };
 
-export const STATUS_LABEL: Record<StatusTitik, string> = {
+export const STATUS_LABEL: Record<string, string> = {
   usulan_studi: "Usulan studi",
-  usulan_bpbd: "Usulan BPBD",
   hasil_survei: "Hasil survei",
   belum_ditentukan: "Belum ditentukan",
 };
 
-export const STATUS_WARNA: Record<Exclude<StatusTitik, "belum_ditentukan">, string> = {
+export const STATUS_WARNA: Record<string, string> = {
   usulan_studi: "#7B1FA2",
-  usulan_bpbd: "#EF6C00",
   hasil_survei: "#2E7D32",
 };
 
