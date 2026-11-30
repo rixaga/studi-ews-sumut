@@ -165,12 +165,15 @@ Menu **Radio** di /v2/ menampilkan prakiraan link VHF dari kantor BPBD kabupaten
 
 Metode: profil medan tiap ±30 m dari DEM Copernicus GLO-30 (DSM, pohon dan bangunan ikut terhitung), redaman Longley-Rice / ITM titik-ke-titik (iklim khatulistiwa, N0 360), faktor bumi k = 4/3. Status dari margin daya terima terhadap sensitivitas pada keandalan 90%: Baik ≥ 20 dB **dan** lintasan LOS (rasio Fresnel ≥ 0); Marginal 10–20 dB atau lintasan terhalang medan; Lemah 0–10; Gagal < 0 (perlu repeater/relay). Link terhalang tidak pernah Baik karena prakiraan difraksi tidak pasti. Asumsi perangkat ada di `ASUMSI` pada skrip (bawaan 171,3 MHz, 25 W, BPBD 6 dBi pada menara triangle 12 m, sirine Yagi 9 dBi pada tiang 20 m, rugi kabel 3 dB per sisi, sensitivitas −113 dBm). Frekuensi 171,3 MHz adalah kanal VHF BNPB/BPBD menurut Perka BNPB No. 6/2013; kanal telemetri sirine tetap memerlukan ISR sendiri dari Komdigi.
 
-DEM tidak disimpan di repositori. Untuk menghitung ulang, unduh 7 petak Copernicus (`Copernicus_DSM_COG_10_N0{1..4}_00_E09{8,9}_00_DEM.tif`, N04E099 tidak perlu) dari `https://copernicus-dem-30m.s3.amazonaws.com/` ke satu folder, lalu:
+Peta menu Radio menampilkan **kontur** dan **bayangan relief** dari ubin ketinggian `data/v2/dem/{z}/{x}/{y}.png` (Terrarium, z6–z12, dibulatkan ke 1 m, ±39 MB) yang dibuat dari DEM yang sama dengan `scripts/dem_tiles.py`; kontur digambar di peramban dengan `maplibre-contour`. Atribusi: Copernicus DEM GLO-30 © DLR e.V. 2010-2014 dan © Airbus Defence and Space GmbH 2014-2018, disediakan di bawah COPERNICUS oleh Uni Eropa dan ESA.
+
+DEM mentah tidak disimpan di repositori. Untuk menghitung ulang, unduh 7 petak Copernicus (`Copernicus_DSM_COG_10_N0{1..4}_00_E09{8,9}_00_DEM.tif`, N04E099 tidak perlu) dari `https://copernicus-dem-30m.s3.amazonaws.com/` ke satu folder, lalu:
 
 ```sh
 pip install numpy rasterio itmlogic
 python scripts/analisis_radio.py /path/ke/DEM_Copernicus
 python scripts/repeater_radio.py /path/ke/DEM_Copernicus
+python scripts/dem_tiles.py /path/ke/DEM_Copernicus 6 12   # ubin kontur/relief
 ```
 
 Ini prakiraan desk study. Ketinggian antena dihitung dari permukaan DSM, jadi titik di bawah kanopi atau atap bisa sedikit optimistis. Link berstatus marginal, lemah, atau gagal perlu survei LOS dan uji sinyal di lapangan.

@@ -2,6 +2,9 @@
 // sirine di kabupaten/kota yang sama. Data dihitung luring oleh
 // scripts/analisis_radio.py; peramban hanya menampilkan.
 import maplibregl from "maplibre-gl";
+import mlcontour from "maplibre-contour";
+
+type DemSource = InstanceType<typeof mlcontour.DemSource>;
 import { asset, escapeHtml } from "./model";
 
 type Status = "baik" | "marginal" | "lemah" | "gagal" | "satu_lokasi";
@@ -188,6 +191,10 @@ function teksSolusi(l: Link): string {
 let data: BerkasRadio | null = null;
 let rep: BerkasRepeater | null = null;
 let tampilRepeater = true;
+let demSource: DemSource | null = null;
+const DEM_BATAS: [number, number, number, number] = [98, 1, 100, 5];
+const DEM_ATRIBUSI =
+  'Kontur &amp; relief: <a href="https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model" target="_blank" rel="noopener">Copernicus DEM GLO-30</a> © DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018, disediakan di bawah COPERNICUS oleh Uni Eropa dan ESA';
 let peta: maplibregl.Map | null = null;
 let petaSiap = false;
 let terpilih: string | null = null;
@@ -383,9 +390,91 @@ function aturLapisRepeater() {
   peta.setFilter("radio-garis-gagal", ["all", ["==", ["get", "gagal"], 1], dasar]);
 }
 
+function tambahMedan(m: maplibregl.Map) {
+  if (!demSource) return;
+  m.addSource("radio-dem", {
+    type: "raster-dem",
+    encoding: "terrarium",
+    tiles: [demSource.sharedDemProtocolUrl],
+    tileSize: 256,
+    maxzoom: 12,
+    bounds: DEM_BATAS,
+    attribution: DEM_ATRIBUSI,
+  });
+  m.addLayer({
+    id: "radio-hillshade",
+    type: "hillshade",
+    source: "radio-dem",
+    paint: {
+      "hillshade-exaggeration": 0.45,
+      "hillshade-shadow-color": "#3e2723",
+      "hillshade-highlight-color": "#ffffff",
+      "hillshade-accent-color": "#5d4037",
+    },
+  });
+  m.addSource("radio-kontur", {
+    type: "vector",
+    tiles: [
+      demSource.contourProtocolUrl({
+        thresholds: { 7: [200, 1000], 9: [100, 500], 11: [50, 250], 12: [25, 100], 14: [10, 50] },
+        contourLayer: "kontur",
+        elevationKey: "ele",
+        levelKey: "level",
+      }),
+    ],
+    maxzoom: 15,
+    bounds: DEM_BATAS,
+  });
+  m.addLayer({
+    id: "radio-kontur-garis",
+    type: "line",
+    source: "radio-kontur",
+    "source-layer": "kontur",
+    paint: {
+      "line-color": "#6d4c41",
+      "line-opacity": ["match", ["get", "level"], 1, 0.75, 0.4],
+      "line-width": ["match", ["get", "level"], 1, 1.1, 0.5],
+    },
+  });
+  m.addLayer({
+    id: "radio-kontur-label",
+    type: "symbol",
+    source: "radio-kontur",
+    "source-layer": "kontur",
+    filter: [">", ["get", "level"], 0],
+    layout: {
+      "symbol-placement": "line",
+      "text-size": 10,
+      "text-field": ["concat", ["number-format", ["get", "ele"], {}], " m"],
+      "text-font": ["Noto Sans Regular"],
+    },
+    paint: { "text-color": "#5d4037", "text-halo-color": "#fff", "text-halo-width": 1.2 },
+  });
+}
+
+function aturLapisMedan() {
+  if (!peta || !petaSiap || !peta.getLayer("radio-hillshade")) return;
+  const relief = el<HTMLInputElement>("#radio-tog-relief")?.checked ?? true;
+  const kontur = el<HTMLInputElement>("#radio-tog-kontur")?.checked ?? true;
+  peta.setLayoutProperty("radio-hillshade", "visibility", relief ? "visible" : "none");
+  for (const id of ["radio-kontur-garis", "radio-kontur-label"])
+    peta.setLayoutProperty(id, "visibility", kontur ? "visible" : "none");
+}
+
 function buatPeta() {
   const wadah = el<HTMLElement>("#radio-map");
   if (!wadah || peta || !data) return;
+  if (!demSource) {
+    const dasar = new URL(asset("data/v2/dem/"), location.href).href;
+    demSource = new mlcontour.DemSource({
+      url: `${dasar}{z}/{x}/{y}.png`,
+      encoding: "terrarium",
+      maxzoom: 12,
+      worker: true,
+      cacheSize: 100,
+    });
+    demSource.setupMaplibre(maplibregl);
+  }
   peta = new maplibregl.Map({
     container: wadah,
     style: "https://tiles.openfreemap.org/styles/liberty",
@@ -401,6 +490,7 @@ function buatPeta() {
   peta.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   peta.on("load", () => {
     const m = peta!;
+    tambahMedan(m);
     const gj = geojsonLink(saringan());
     m.addSource("radio-garis", { type: "geojson", data: gj.garis });
     m.addSource("radio-titik", { type: "geojson", data: gj.titik });
@@ -514,6 +604,7 @@ function buatPeta() {
         .addTo(m);
     });
     petaSiap = true;
+    aturLapisMedan();
     perbaruiPeta(saringan(), true);
   });
 }
@@ -819,6 +910,8 @@ export function pasangRadio() {
 
   el<HTMLSelectElement>("#radio-kab")?.addEventListener("change", () => segarkan(true));
   el<HTMLSelectElement>("#radio-status")?.addEventListener("change", () => segarkan(true));
+  el<HTMLInputElement>("#radio-tog-kontur")?.addEventListener("change", aturLapisMedan);
+  el<HTMLInputElement>("#radio-tog-relief")?.addEventListener("change", aturLapisMedan);
   el<HTMLInputElement>("#radio-tog-rpt")?.addEventListener("change", (e) => {
     tampilRepeater = (e.target as HTMLInputElement).checked;
     aturLapisRepeater();

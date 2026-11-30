@@ -610,7 +610,7 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
 .radio-angka p { margin: 0; }
 .radio-peta-kartu { position: relative; padding: 10px; height: 60vh; min-height: 380px; }
 #radio-map { height: 100%; border-radius: 16px; overflow: hidden; }
-.radio-legenda { position: absolute; left: 20px; bottom: 20px; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; background: rgba(255,255,255,.94); border-radius: 10px; padding: 6px 10px; font-size: 12px; box-shadow: 0 0 0 2px rgba(0,0,0,.08); }
+.radio-legenda { position: absolute; left: 20px; top: 20px; right: 64px; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; background: rgba(255,255,255,.94); border-radius: 10px; padding: 6px 10px; font-size: 12px; box-shadow: 0 0 0 2px rgba(0,0,0,.08); }
 .radio-legenda span { display: inline-flex; align-items: center; gap: 6px; }
 .radio-garis { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--w); }
 .radio-garis.putus { border-top-style: dashed; }
