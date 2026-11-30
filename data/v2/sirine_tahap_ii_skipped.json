@@ -310,19 +310,6 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 62,
-      "wadmkk": "Tapanuli Utara",
-      "wadmkk_tampil": "Tapanuli Utara",
-      "wadmkc": "Pahae Jae",
-      "wadmkd": "Setia",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "MTSS Al-Ikhlas",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
       "baris_excel": 63,
       "wadmkk": "Tapanuli Utara",
       "wadmkk_tampil": "Tapanuli Utara",
@@ -396,19 +383,6 @@
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 71,
-      "wadmkk": "Tapanuli Utara",
-      "wadmkk_tampil": "Tapanuli Utara",
-      "wadmkc": "Simangumban",
-      "wadmkd": "Aek Nabara",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "GKPA Aek Nabara",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -971,11 +945,36 @@
   ],
   "rakor_dilewati": [],
   "rakor_excel_tanpa_xy_tidak_ditambah": [
-    "Setia (Pahae Jae)",
-    "Aek Nabara (Simangumban)",
     "Hutatoruan VI (Tarutung)",
     "Aek Siansimun (Tarutung)"
   ],
+  "koordinat_pengguna_sumber": "data/v2/sumber/koordinat_dari_pengguna.json",
+  "koordinat_pengguna_ditambahkan": [
+    {
+      "id": "SRN-T2-072",
+      "baris_excel": 62,
+      "wadmkc": "Pahae Jae",
+      "wadmkd": "Setia",
+      "alternatif": "Alternatif 1",
+      "lat": 1.7781632,
+      "lon": 99.1258641,
+      "di_dalam_poligon_hdx": false,
+      "hdx_aktual": "Pahae Jae/Parsaoran Nainggolan",
+      "confidence": "tinggi"
+    },
+    {
+      "id": "SRN-T2-073",
+      "baris_excel": 71,
+      "wadmkc": "Simangumban",
+      "wadmkd": "Aek Nabara",
+      "alternatif": "Alternatif 1",
+      "lat": 1.7095473,
+      "lon": 99.1611183,
+      "di_dalam_poligon_hdx": false,
+      "hdx_aktual": "Simangumban/Simangumban Julu",
+      "confidence": "tinggi"
+    }
+  ],
   "buffer_tahap_i_tidak_ketemu": [],
-  "total_v2": 262
+  "total_v2": 264
 }
