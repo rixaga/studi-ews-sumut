@@ -14,6 +14,7 @@ export type TitikProps = {
   x_dms: string;
   y_dms: string;
   baris_excel: number;
+  tahap?: string;
   status: StatusTitik;
   status_sumber: string;
   cek_wilayah?: string;
