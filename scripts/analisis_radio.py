@@ -56,8 +56,8 @@ ASUMSI = {
     "gain_sirine_dbi": 9.0,     # Yagi diarahkan ke BPBD
     "gain_bpbd_dbi": 6.0,       # omni collinear
     "rugi_kabel_db": 3.0,       # per sisi
-    "tinggi_sirine_m": 15.0,    # di atas permukaan DSM
-    "tinggi_bpbd_m": 25.0,
+    "tinggi_sirine_m": 20.0,    # tiang sirine tipikal, di atas permukaan DSM
+    "tinggi_bpbd_m": 12.0,      # menara triangle BPBD 12-15 m, diambil batas bawah
     "sensitivitas_dbm": -113.0,
     "margin_baik_db": 20.0,
     "margin_cukup_db": 10.0,
@@ -156,14 +156,16 @@ def ringkas_profil(d_m, zs):
     return [[round(d_m[i] / 1000, 3), round(float(zs[i]), 1)] for i in idx]
 
 
-def status_dari(margin):
-    if margin >= ASUMSI["margin_baik_db"]:
-        return "baik"
-    if margin >= ASUMSI["margin_cukup_db"]:
-        return "marginal"
-    if margin >= 0:
+def status_dari(margin, rasio_fresnel):
+    """Lintasan terhalang medan (rasio Fresnel < 0) paling tinggi Marginal,
+    karena prakiraan difraksi tidak pasti dan wajib dicek di lapangan."""
+    if margin < 0:
+        return "gagal"
+    if margin < ASUMSI["margin_cukup_db"]:
         return "lemah"
-    return "gagal"
+    if rasio_fresnel < 0 or margin < ASUMSI["margin_baik_db"]:
+        return "marginal"
+    return "baik"
 
 
 def main():
@@ -212,7 +214,7 @@ def main():
             penghalang_km=round(d_hal / 1000, 2), penghalang_elev_m=round(z_hal, 1),
             redaman_ruang_bebas_db=round(red["ruang_bebas"], 1),
             redaman_median_db=round(red["median"], 1), redaman_andal_db=round(red["andal"], 1),
-            daya_terima_dbm=round(prx, 1), margin_db=round(margin, 1), status=status_dari(margin),
+            daya_terima_dbm=round(prx, 1), margin_db=round(margin, 1), status=status_dari(margin, rasio),
             profil=ringkas_profil(d_m, zs),
         )
         link.append(rec)

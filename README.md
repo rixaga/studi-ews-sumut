@@ -158,17 +158,19 @@ Menu **Radio** di /v2/ menampilkan prakiraan link VHF dari kantor BPBD kabupaten
 
 | Berkas | Isi |
 | --- | --- |
-| `data/v2/radio/titik_sirine_radio.json` | 111 titik sirine dari salinan Google Drive *Titik Penempatan Sirine PD Banjir koordinat.xlsx* (diubah 30 Nov 2026). Tahap I memakai kolom ditetapkan; bila kosong, alternatif pertama yang berkoordinat. Tahap II memakai alternatif pertama yang berkoordinat. 10 titik belum berkoordinat. |
+| `data/v2/radio/titik_sirine_radio.json` | 111 titik sirine dari Google Drive *Titik Penempatan Sirine PD Banjir koordinat.xlsx* (unduhan 30 Nov 2026 23.23 WIB). Tahap I: 66 titik pantai timur, hanya kolom *Titik yang Ditetapkan untuk Rencana Penempatan Sirine* (Berngam memakai koordinat Alternatif 1 bernama sama karena kolom ditetapkan tanpa koordinat). Tahap II memakai alternatif pertama yang berkoordinat. 11 titik belum berkoordinat. |
 | `data/v2/radio/link_radio.json` | Hasil analisis: jarak, elevasi, rasio Fresnel, redaman ITM, daya terima, margin, status, dan profil medan ringkas per link. |
 | `scripts/analisis_radio.py` | Skrip penghitung. Butuh `numpy`, `rasterio`, `itmlogic` dan folder DEM. |
+| `data/v2/radio/repeater_radio.json`, `scripts/repeater_radio.py` | Rekomendasi repeater: paling banyak 2 per kabupaten/kota di dalam poligon wilayahnya, menara 30 m. Kandidat puncak lokal dan grid 1,5 km (DSM ≥ 5 m). Dipilih kombinasi yang melayani sirine bermasalah terbanyak, lalu elevasi dan jarak terkecil; repeater kedua boleh tersambung lewat repeater pertama. Link hampir LOS dicoba dulu dengan menaikkan antena (BPBD sampai 20 m, sirine sampai 25 m). Semua lompatan diverifikasi ITM. Butuh juga `scipy` dan `shapely`. |
 
-Metode: profil medan tiap ±30 m dari DEM Copernicus GLO-30 (DSM, pohon dan bangunan ikut terhitung), redaman Longley-Rice / ITM titik-ke-titik (iklim khatulistiwa, N0 360), faktor bumi k = 4/3. Status dari margin daya terima terhadap sensitivitas pada keandalan 90%: Baik ≥ 20 dB, Marginal 10–20, Lemah 0–10, Gagal < 0 (perlu repeater/relay). Asumsi perangkat ada di `ASUMSI` pada skrip (bawaan 171,3 MHz, 25 W, BPBD 6 dBi pada 25 m, sirine Yagi 9 dBi pada 15 m, rugi kabel 3 dB per sisi, sensitivitas −113 dBm). Frekuensi 171,3 MHz adalah kanal VHF BNPB/BPBD menurut Perka BNPB No. 6/2013; kanal telemetri sirine tetap memerlukan ISR sendiri dari Komdigi.
+Metode: profil medan tiap ±30 m dari DEM Copernicus GLO-30 (DSM, pohon dan bangunan ikut terhitung), redaman Longley-Rice / ITM titik-ke-titik (iklim khatulistiwa, N0 360), faktor bumi k = 4/3. Status dari margin daya terima terhadap sensitivitas pada keandalan 90%: Baik ≥ 20 dB **dan** lintasan LOS (rasio Fresnel ≥ 0); Marginal 10–20 dB atau lintasan terhalang medan; Lemah 0–10; Gagal < 0 (perlu repeater/relay). Link terhalang tidak pernah Baik karena prakiraan difraksi tidak pasti. Asumsi perangkat ada di `ASUMSI` pada skrip (bawaan 171,3 MHz, 25 W, BPBD 6 dBi pada menara triangle 12 m, sirine Yagi 9 dBi pada tiang 20 m, rugi kabel 3 dB per sisi, sensitivitas −113 dBm). Frekuensi 171,3 MHz adalah kanal VHF BNPB/BPBD menurut Perka BNPB No. 6/2013; kanal telemetri sirine tetap memerlukan ISR sendiri dari Komdigi.
 
 DEM tidak disimpan di repositori. Untuk menghitung ulang, unduh 7 petak Copernicus (`Copernicus_DSM_COG_10_N0{1..4}_00_E09{8,9}_00_DEM.tif`, N04E099 tidak perlu) dari `https://copernicus-dem-30m.s3.amazonaws.com/` ke satu folder, lalu:
 
 ```sh
 pip install numpy rasterio itmlogic
 python scripts/analisis_radio.py /path/ke/DEM_Copernicus
+python scripts/repeater_radio.py /path/ke/DEM_Copernicus
 ```
 
 Ini prakiraan desk study. Ketinggian antena dihitung dari permukaan DSM, jadi titik di bawah kanopi atau atap bisa sedikit optimistis. Link berstatus marginal, lemah, atau gagal perlu survei LOS dan uji sinyal di lapangan.

@@ -403,6 +403,10 @@
               <span><i class="radio-garis" style="--w:#EF6C00"></i>Lemah</span>
               <span><i class="radio-garis putus" style="--w:#C62828"></i>Gagal</span>
               <span><i class="radio-bpbd"></i>Kantor BPBD</span>
+              <span><i class="radio-bpbd radio-rpt-ikon"></i>Repeater</span>
+              <span><i class="radio-garis" style="--w:#6A1B9A"></i>BPBD–repeater</span>
+              <span><i class="radio-garis titik" style="--w:#2E7D32"></i>Repeater–sirine</span>
+              <label class="radio-tog"><input type="checkbox" id="radio-tog-rpt" checked /> Rencana repeater</label>
             </div>
           </section>
           <section class="v3-kartu radio-profil-kartu">
@@ -415,6 +419,22 @@
           </section>
           <section class="v3-kartu radio-tabel-kartu">
             <div class="v3-kartu-kepala">
+              <h3>Rekomendasi repeater</h3>
+              <span class="hint">Paling banyak 2 per kabupaten/kota, di dalam wilayahnya. Klik baris untuk profil lompatan ke induk.</span>
+            </div>
+            <p class="hint" id="radio-rpt-aturan"></p>
+            <div class="tabel-bungkus">
+              <table id="radio-rpt-tabel" class="info-tabel">
+                <thead>
+                  <tr><th>ID</th><th>Kab/Kota</th><th>Lintang, bujur</th><th>Elevasi (m)</th><th>Induk · jarak · margin</th><th>Sirine dilayani</th><th>Catatan</th></tr>
+                </thead>
+                <tbody id="radio-rpt-isi"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="radio-naik"></p>
+          </section>
+          <section class="v3-kartu radio-tabel-kartu">
+            <div class="v3-kartu-kepala">
               <h3>Daftar link</h3>
               <span class="hint" id="radio-tabel-meta"></span>
             </div>
@@ -422,7 +442,7 @@
               <table id="radio-tabel" class="info-tabel">
                 <thead>
                   <tr>
-                    <th>ID</th><th>Kab/Kota</th><th>Desa</th><th>Titik sirine</th><th>Jarak (km)</th><th>Fresnel min</th><th>Margin (dB)</th><th>Status</th>
+                    <th>ID</th><th>Kab/Kota</th><th>Desa</th><th>Titik sirine</th><th>Jarak (km)</th><th>Fresnel min</th><th>Margin (dB)</th><th>Status langsung</th><th>Solusi</th>
                   </tr>
                 </thead>
                 <tbody id="radio-tabel-isi"></tbody>
