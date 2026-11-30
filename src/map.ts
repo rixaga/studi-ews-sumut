@@ -333,6 +333,9 @@ function popupHtml(properties: Record<string, unknown>, coordinates: [number, nu
     ["Lintang", formatDerajat(coordinates[1])],
     ["Baris Excel", String(properties.baris_excel ?? "—")],
   ];
+  if (properties.sumber) baris.push(["Sumber", String(properties.sumber)]);
+  if (properties.confidence) baris.push(["Kepercayaan", String(properties.confidence)]);
+  if (properties.sumber_koordinat) baris.push(["Sumber koordinat", String(properties.sumber_koordinat)]);
   if (properties.jenis === "sirine" && properties.cakupan_tercover != null) {
     baris.push(
       ["Penduduk tercover", formatBulat(Number(properties.cakupan_tercover))],
@@ -365,7 +368,10 @@ function popupHtml(properties: Record<string, unknown>, coordinates: [number, nu
     properties.jenis === "sirine" && properties.cakupan_tercover != null
       ? `<p class="popup-catatan">Radius sirine 1 km. Angka per sirine bisa saling tumpang tindih. Kelas adalah klasifikasi tampilan, bukan kelas resmi BNPB.</p>`
       : "";
-  return `<h3>${escapeHtml(judulTitik(properties))}</h3>${lencana}<p class="popup-catatan">Status bukan kolom Excel. Koordinat WGS84 dari teks DMS.</p>${cek}${catatanRadius}${blokDihapus(properties, aksiTanda?.admin === true)}<table>${isi}</table>`;
+  const catatanKoordinat = properties.sumber
+    ? `<p class="popup-catatan">Status bukan kolom Excel. Koordinat WGS84 dari sumber lokasi kantor (bukan kolom Excel).</p>`
+    : `<p class="popup-catatan">Status bukan kolom Excel. Koordinat WGS84 dari teks DMS.</p>`;
+  return `<h3>${escapeHtml(judulTitik(properties))}</h3>${lencana}${catatanKoordinat}${cek}${catatanRadius}${blokDihapus(properties, aksiTanda?.admin === true)}<table>${isi}</table>`;
 }
 
 const indeksSurvei: Record<string, true> = {};

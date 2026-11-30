@@ -7,6 +7,9 @@
   'Lokasi Tahap II' berkas Excel terbaru (kolom G/H). Baris tanpa X/Y sah dilewati.
 - Radius 1 km: buffer Tahap I disalin dari data/sirine_buffer_1km.geojson;
   buffer Tahap II dihitung di UTM 47N (EPSG:32647), resolution=24.
+- Tambahan Tapanuli Utara dari Paparan Rakor 13 calon desa: hanya desa yang
+  tidak ada sama sekali di lembar Lokasi Tahap II, di kantor kepala desa/lurah
+  yang koordinatnya bersumber (bukan sentroid) dan lolos cek poligon HDX.
 
 Keluaran:
   data/v2/sirine.geojson
@@ -25,7 +28,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 from pyproj import Transformer
-from shapely.geometry import mapping, shape
+from shapely.geometry import Point, mapping, shape
 from shapely.ops import transform
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +38,8 @@ SUMBER = ROOT / "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx
 KELUARAN_TITIK = ROOT / "data/v2/sirine.geojson"
 KELUARAN_BUFFER = ROOT / "data/v2/sirine_buffer_1km.geojson"
 KELUARAN_SKIP = ROOT / "data/v2/sirine_tahap_ii_skipped.json"
+SUMBER_RAKOR = ROOT / "data/v2/sumber/rakor_tapanuli_utara_13_calon_desa.json"
+ADM4 = ROOT / "data/wilayah/adm4_desa.geojson"
 
 LAT_MIN, LAT_MAX = -0.5, 4.5
 LON_MIN, LON_MAX = 97.0, 100.5
@@ -142,6 +147,82 @@ def normalisasi_alt(nilai: str) -> str:
 
 def nama_tampil(kab: str) -> str:
     return NAMA_TAMPIL.get(kab, kab)
+
+
+def dd_ke_dms(nilai: float, hemi_pos: str, hemi_neg: str) -> str:
+    hemi = hemi_pos if nilai >= 0 else hemi_neg
+    v = abs(nilai)
+    derajat = int(v)
+    sisa = (v - derajat) * 60
+    menit = int(sisa)
+    detik = (sisa - menit) * 60
+    return f'{derajat}° {menit}\' {detik:.3f}" {hemi}'
+
+
+def poligon_hdx(adm: dict, kab: str, kec: str, desa: str):
+    for fitur in adm["features"]:
+        properti = fitur["properties"]
+        if (
+            properti.get("adm2_name") == kab
+            and properti.get("adm3_name") == kec
+            and properti.get("adm4_name") == desa
+        ):
+            return shape(fitur["geometry"]), properti
+    return None, None
+
+
+def muat_rakor(jalur: Path, adm: dict, id_awal: int):
+    data = json.loads(jalur.read_text(encoding="utf-8"))
+    titik = []
+    for offset, item in enumerate(data.get("ditambahkan") or []):
+        lat = float(item["lat"])
+        lon = float(item["lon"])
+        if not di_sumut(lat, lon):
+            raise SystemExit(f"Titik rakor di luar bbox Sumut: {item}")
+        geom, _properti_hdx = poligon_hdx(
+            adm, item["wadmkk"], item["hdx_adm3"], item["hdx_adm4"]
+        )
+        if geom is None:
+            raise SystemExit(
+                f"Poligon HDX tidak ketemu: {item['wadmkk']}/{item['hdx_adm3']}/{item['hdx_adm4']}"
+            )
+        if not geom.contains(Point(lon, lat)):
+            raise SystemExit(
+                f"Titik rakor di luar poligon HDX {item['hdx_adm3']}/{item['hdx_adm4']}: {lat},{lon}"
+            )
+        identitas = f"SRN-T2-{id_awal + offset:03d}"
+        properti = {
+            "id": identitas,
+            "jenis": "sirine",
+            "wadmkk": item["wadmkk"],
+            "wadmkk_tampil": nama_tampil(item["wadmkk"]),
+            "wadmkc": item["wadmkc"],
+            "wadmkd": item["wadmkd"],
+            "keterangan": "Titik Penempatan Sirine Peringatan",
+            "alternatif": item.get("alternatif") or "Alternatif 1",
+            "remark": item.get("remark") or "Kantor Kepala Desa/Lurah (perkiraan)",
+            "lokasi": item.get("lokasi") or item.get("remark") or "Kantor Kepala Desa/Lurah (perkiraan)",
+            "x_dms": dd_ke_dms(lon, "E", "W"),
+            "y_dms": dd_ke_dms(lat, "N", "S"),
+            "status": "usulan_studi",
+            "status_sumber": item.get("sumber") or "Paparan Rakor 13 calon desa",
+            "sumber": item.get("sumber") or "Paparan Rakor 13 calon desa",
+            "confidence": item.get("confidence") or "",
+            "sumber_koordinat": item.get("sumber_koordinat") or "",
+            "tahap": "Tahap II",
+        }
+        titik.append(
+            {
+                "type": "Feature",
+                "id": identitas,
+                "properties": properti,
+                "geometry": {
+                    "type": "Point",
+                    "coordinates": [round(lon, 8), round(lat, 8)],
+                },
+            }
+        )
+    return titik, data
 
 
 def muat_tahap_ii(jalur: Path):
@@ -291,7 +372,32 @@ def main() -> int:
             )
             hilang_buffer.append(identitas)
 
-    semua = tahap_i + tahap_ii
+    if not SUMBER_RAKOR.exists():
+        print(f"Berkas rakor hilang: {SUMBER_RAKOR}", file=sys.stderr)
+        return 1
+    if not ADM4.exists():
+        print(f"Berkas adm4 hilang: {ADM4}", file=sys.stderr)
+        return 1
+    adm4 = json.loads(ADM4.read_text(encoding="utf-8"))
+    id_awal_rakor = max(
+        (int(f["properties"]["id"].split("-")[-1]) for f in tahap_ii),
+        default=0,
+    ) + 1
+    rakor, data_rakor = muat_rakor(SUMBER_RAKOR, adm4, id_awal_rakor)
+    buffer_rakor = []
+    for fitur in rakor:
+        identitas = fitur["properties"]["id"]
+        lon, lat = fitur["geometry"]["coordinates"]
+        buffer_rakor.append(
+            {
+                "type": "Feature",
+                "id": identitas,
+                "properties": {"id": identitas, "radius_m": 1000},
+                "geometry": mapping(lingkaran(lon, lat)),
+            }
+        )
+
+    semua = tahap_i + tahap_ii + rakor
     KELUARAN_TITIK.parent.mkdir(parents=True, exist_ok=True)
     KELUARAN_TITIK.write_text(
         json.dumps(
@@ -301,6 +407,8 @@ def main() -> int:
                 "catatan": (
                     "Usulan studi v2: Titik Tahap I disalin dari data/sirine.geojson (studi lama). "
                     "Titik Tahap II lama dibuang dan diganti dari lembar Lokasi Tahap II. "
+                    "Ditambah titik Paparan Rakor 13 calon desa untuk desa Tapanuli Utara "
+                    "yang tidak ada di Excel, di kantor kepala desa/lurah bersumber. "
                     "Berkas ini hanya untuk v2; v1 tetap memakai data/sirine.geojson."
                 ),
                 "features": semua,
@@ -316,7 +424,7 @@ def main() -> int:
             {
                 "type": "FeatureCollection",
                 "name": "Radius sirine 1 km",
-                "features": buffer_i + buffer_baru,
+                "features": buffer_i + buffer_baru + buffer_rakor,
             },
             ensure_ascii=False,
             indent=2,
@@ -345,6 +453,20 @@ def main() -> int:
         "tahap_ii_baru_per_kabupaten": hitung(tahap_ii),
         "tahap_ii_baru_per_alternatif": dict(Counter(f["properties"]["alternatif"] for f in tahap_ii)),
         "tahap_ii_dilewati": lewati,
+        "rakor_sumber": str(SUMBER_RAKOR.relative_to(ROOT)),
+        "rakor_ditambahkan": [
+            {
+                "id": f["properties"]["id"],
+                "wadmkc": f["properties"]["wadmkc"],
+                "wadmkd": f["properties"]["wadmkd"],
+                "lat": f["geometry"]["coordinates"][1],
+                "lon": f["geometry"]["coordinates"][0],
+                "confidence": f["properties"].get("confidence"),
+            }
+            for f in rakor
+        ],
+        "rakor_dilewati": data_rakor.get("dilewati") or [],
+        "rakor_excel_tanpa_xy_tidak_ditambah": data_rakor.get("excel_tanpa_xy_tidak_ditambah") or [],
         "buffer_tahap_i_tidak_ketemu": hilang_buffer,
         "total_v2": len(semua),
     }
@@ -364,6 +486,17 @@ def main() -> int:
             f"  skip baris {item['baris_excel']}: {item['wadmkk']}/{item['wadmkc']}/{item['wadmkd'] or '—'} "
             f"{item['alternatif']!r} {item['remark']!r} — {item['alasan']}"
         )
+    print(f"Rakor ditambahkan: {len(rakor)}")
+    for fitur in rakor:
+        lon, lat = fitur["geometry"]["coordinates"]
+        print(
+            f"  {fitur['properties']['id']} {fitur['properties']['wadmkc']}/"
+            f"{fitur['properties']['wadmkd']} {lat},{lon} "
+            f"confidence={fitur['properties'].get('confidence')}"
+        )
+    print(f"Rakor dilewati: {len(data_rakor.get('dilewati') or [])}")
+    for item in data_rakor.get("dilewati") or []:
+        print(f"  skip {item.get('wadmkc')}/{item.get('wadmkd')} — {item.get('alasan')}")
     print(f"total v2: {len(semua)}")
     return 0
 

@@ -17,6 +17,10 @@ export type TitikProps = {
   tahap?: string;
   status: StatusTitik;
   status_sumber: string;
+  sumber?: string;
+  lokasi?: string;
+  confidence?: string;
+  sumber_koordinat?: string;
   cek_wilayah?: string;
   cek_adm2_name?: string;
   cek_adm3_name?: string;
