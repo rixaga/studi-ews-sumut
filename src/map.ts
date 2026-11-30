@@ -43,6 +43,7 @@ const IKON: Array<[string, string]> = [
   ["sirene", "sirene.png"],
   ["sirene-usulan-studi", "sirene_usulan_studi.png"],
   ["sirene-hasil-survei", "sirene_hasil_survei.png"],
+  ["sirene-usulan-tahap-ii", "sirene_usulan_tahap_ii.png"],
   ["sensor", "sensor_banjir.png"],
   ["sensor-usulan-studi", "sensor_banjir_usulan_studi.png"],
   ["sensor-hasil-survei", "sensor_banjir_hasil_survei.png"],
@@ -69,6 +70,8 @@ export type StudyMap = {
   setKantorBpbd(nyala: boolean): Promise<void>;
   setTitikHasilSurvei(nyala: boolean): Promise<void>;
   setRadiusHasilSurvei(nyala: boolean): Promise<void>;
+  setTitikUsulanTahapII(nyala: boolean): Promise<void>;
+  setRadiusUsulanTahapII(nyala: boolean): Promise<void>;
   setLabelEsri(nyala: boolean): void;
   setPoi(nyala: boolean): void;
   setUsulan(fitur: GeoJSON.Feature[], tampil: boolean): void;
@@ -820,6 +823,7 @@ export async function createStudyMap(
     if (map.getLayer("pos-hidro")) lapisanKlik.push("pos-hidro");
     if (map.getLayer("kantor-bpbd")) lapisanKlik.push("kantor-bpbd");
     if (map.getLayer("titik-hasil-survei")) lapisanKlik.push("titik-hasil-survei");
+    if (map.getLayer("titik-usulan-tahap-ii")) lapisanKlik.push("titik-usulan-tahap-ii");
     const kena = map.queryRenderedFeatures(event.point, { layers: lapisanKlik });
     if (kena.length) return;
     onKlikKosong(event.lngLat.lng, event.lngLat.lat);
@@ -1587,6 +1591,120 @@ export async function createStudyMap(
     );
   };
 
+
+  let genTahapII = 0;
+  let genRadiusTahapII = 0;
+  let klikTahapII = false;
+  const pasangTitikUsulanTahapII = async (nyala: boolean) => {
+    if (!nyala) {
+      genTahapII += 1;
+      if (map.getLayer("titik-usulan-tahap-ii")) map.setLayoutProperty("titik-usulan-tahap-ii", "visibility", "none");
+      return;
+    }
+    const gen = ++genTahapII;
+    if (map.getSource("titik-usulan-tahap-ii")) {
+      if (map.getLayer("titik-usulan-tahap-ii")) map.setLayoutProperty("titik-usulan-tahap-ii", "visibility", "visible");
+      return;
+    }
+    let data: GeoJSON.FeatureCollection;
+    try {
+      data = await ambilVektor("data/v2/titik_usulan_tahap_ii.geojson");
+    } catch {
+      return;
+    }
+    if (gen !== genTahapII) return;
+    map.addSource("titik-usulan-tahap-ii", { type: "geojson", data });
+    map.addLayer(
+      {
+        id: "titik-usulan-tahap-ii",
+        type: "symbol",
+        source: "titik-usulan-tahap-ii",
+        layout: {
+          "icon-image": "sirene-usulan-tahap-ii",
+          "icon-anchor": "bottom",
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+        },
+      },
+      "titik-clusters",
+    );
+    if (!klikTahapII) {
+      klikTahapII = true;
+      map.on("click", "titik-usulan-tahap-ii", (event) => {
+        const feature = event.features?.[0];
+        if (!feature || feature.geometry.type !== "Point") return;
+        const props = (feature.properties ?? {}) as Record<string, unknown>;
+        const [lon, lat] = feature.geometry.coordinates as [number, number];
+        const nama = String(props.nama ?? "Titik Usulan Tahap II");
+        const kab = String(props.kab_kota ?? "—");
+        const kec = String(props.kecamatan ?? "—");
+        const desa = String(props.desa ?? "—");
+        const kepercayaan = String(props.kepercayaan ?? "—");
+        const sumber = String(props.sumber ?? "—");
+        const catatan = props.catatan ? String(props.catatan) : "";
+        const identitas = String(props.id ?? "—");
+        const tautan = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+        const barisCatatan = catatan
+          ? `<tr><th>Catatan</th><td>${escapeHtml(catatan)}</td></tr>`
+          : "";
+        popupKantor?.remove();
+        popupTitik?.remove();
+        popupTitik = new maplibregl.Popup({ maxWidth: "320px", className: "ews-popup" })
+          .setLngLat(event.lngLat)
+          .setHTML(
+            `<h3>${escapeHtml(nama)}</h3><p class="popup-catatan">Titik usulan Tahap II (Alternatif 1, belum ditetapkan).</p><table><tr><th>ID</th><td>${escapeHtml(identitas)}</td></tr><tr><th>Kabupaten/kota</th><td>${escapeHtml(kab)}</td></tr><tr><th>Kecamatan</th><td>${escapeHtml(kec)}</td></tr><tr><th>Desa</th><td>${escapeHtml(desa || "—")}</td></tr><tr><th>Kepercayaan</th><td>${escapeHtml(kepercayaan)}</td></tr><tr><th>Sumber</th><td>${escapeHtml(sumber)}</td></tr>${barisCatatan}</table><p><a href="${escapeHtml(tautan)}" target="_blank" rel="noopener noreferrer">Google Maps</a></p>`,
+          )
+          .addTo(map);
+      });
+      map.on("mouseenter", "titik-usulan-tahap-ii", () => {
+        map.getCanvas().style.cursor = "pointer";
+      });
+      map.on("mouseleave", "titik-usulan-tahap-ii", () => {
+        map.getCanvas().style.cursor = "";
+      });
+    }
+  };
+
+  const pasangRadiusUsulanTahapII = async (nyala: boolean) => {
+    if (!nyala) {
+      genRadiusTahapII += 1;
+      if (map.getLayer("buffer-usulan-tahap-ii-garis")) {
+        map.setLayoutProperty("buffer-usulan-tahap-ii-garis", "visibility", "none");
+      }
+      return;
+    }
+    const gen = ++genRadiusTahapII;
+    if (map.getSource("buffer-usulan-tahap-ii")) {
+      if (map.getLayer("buffer-usulan-tahap-ii-garis")) {
+        map.setLayoutProperty("buffer-usulan-tahap-ii-garis", "visibility", "visible");
+      }
+      return;
+    }
+    let data: GeoJSON.FeatureCollection;
+    try {
+      data = await ambilVektor("data/v2/titik_usulan_tahap_ii_buffer_1km.geojson");
+    } catch {
+      return;
+    }
+    if (gen !== genRadiusTahapII) return;
+    map.addSource("buffer-usulan-tahap-ii", { type: "geojson", data });
+    const sebelum = map.getLayer("titik-sirine") ? "titik-sirine" : "titik-clusters";
+    map.addLayer(
+      {
+        id: "buffer-usulan-tahap-ii-garis",
+        type: "line",
+        source: "buffer-usulan-tahap-ii",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": "#EF6C00",
+          "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 14, 2.6],
+          "line-dasharray": [2, 1.4],
+        },
+      },
+      sebelum,
+    );
+  };
+
   const sebelumOverlayRisiko = () => {
     const bawah = [
       "danau-rtrw-isi",
@@ -1823,6 +1941,8 @@ export async function createStudyMap(
     setKantorBpbd: pasangKantorBpbd,
     setTitikHasilSurvei: pasangTitikHasilSurvei,
     setRadiusHasilSurvei: pasangRadiusHasilSurvei,
+    setTitikUsulanTahapII: pasangTitikUsulanTahapII,
+    setRadiusUsulanTahapII: pasangRadiusUsulanTahapII,
     setLabelEsri(nyala) {
       lihatLabelEsri = nyala;
       segarLabelEsri();

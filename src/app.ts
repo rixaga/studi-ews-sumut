@@ -66,6 +66,9 @@ const togKantorBpbd = wajib(document.querySelector<HTMLInputElement>("#tog-kanto
 const togHasilSurvei = document.querySelector<HTMLInputElement>("#tog-hasil-survei");
 const togRadiusHasilSurvei = document.querySelector<HTMLInputElement>("#tog-radius-hasil-survei");
 const hasilSurveiDetail = document.querySelector<HTMLElement>("#hasil-survei-detail");
+const togUsulanTahapII = document.querySelector<HTMLInputElement>("#tog-usulan-tahap-ii");
+const togRadiusUsulanTahapII = document.querySelector<HTMLInputElement>("#tog-radius-usulan-tahap-ii");
+const usulanTahapIIDetail = document.querySelector<HTMLElement>("#usulan-tahap-ii-detail");
 const batasDasDetail = wajib(document.querySelector<HTMLElement>("#batas-das-detail"), "detail batas das");
 const batasKecDetail = wajib(document.querySelector<HTMLElement>("#batas-kec-detail"), "detail batas kecamatan");
 const batasDesaDetail = wajib(document.querySelector<HTMLElement>("#batas-desa-detail"), "detail batas desa");
@@ -103,6 +106,8 @@ let posHidroNyala = false;
 let kantorBpbdNyala = false;
 let hasilSurveiNyala = false;
 let radiusHasilSurveiNyala = false;
+let usulanTahapIINyala = false;
+let radiusUsulanTahapIINyala = false;
 let sirine: Titik[] = [];
 let sensor: Titik[] = [];
 let posHitung = { pda: 0, pch: 0, pkl: 0 };
@@ -336,6 +341,19 @@ function terapkan(geserPeta: boolean) {
       void peta?.setRadiusHasilSurvei(radiusNyala);
     }
   }
+  if (togUsulanTahapII) {
+    const titikNyala = togUsulanTahapII.checked;
+    const radiusNyala = titikNyala && (togRadiusUsulanTahapII?.checked ?? false);
+    if (usulanTahapIIDetail) usulanTahapIIDetail.hidden = !titikNyala;
+    if (titikNyala !== usulanTahapIINyala) {
+      usulanTahapIINyala = titikNyala;
+      void peta?.setTitikUsulanTahapII(titikNyala);
+    }
+    if (radiusNyala !== radiusUsulanTahapIINyala) {
+      radiusUsulanTahapIINyala = radiusNyala;
+      void peta?.setRadiusUsulanTahapII(radiusNyala);
+    }
+  }
   const desaAktif = desaSaring();
   const jumlahPenduduk = desaAktif.reduce((total, row) => total + (row.penduduk_terpapar ?? 0), 0);
   const jumlahPositif = desaAktif.filter((row) => (row.penduduk_terpapar ?? 0) > 0).length;
@@ -486,6 +504,8 @@ function pasangMenu() {
   if (togRadiusBpbd) tombolLapisan.push(togRadiusBpbd);
   if (togHasilSurvei) tombolLapisan.push(togHasilSurvei);
   if (togRadiusHasilSurvei) tombolLapisan.push(togRadiusHasilSurvei);
+  if (togUsulanTahapII) tombolLapisan.push(togUsulanTahapII);
+  if (togRadiusUsulanTahapII) tombolLapisan.push(togRadiusUsulanTahapII);
   for (const elemen of tombolLapisan) {
     elemen.addEventListener("change", () => {
       const geser = elemen === kabSelect || elemen === statusSelect;

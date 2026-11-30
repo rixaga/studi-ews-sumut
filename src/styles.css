@@ -266,6 +266,7 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
 .tautan-versi a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
 .tautan-versi a:hover { text-decoration: underline; }
 .garis-radius-hasil { border-top: 2.5px dashed #2e7d32 !important; }
+.garis-radius-tahap-ii { border-top: 2.5px dashed #ef6c00 !important; }
 .v3-diperbarui {
   margin: 0;
   background: #fff;
