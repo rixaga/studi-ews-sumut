@@ -66,9 +66,6 @@ const togKantorBpbd = wajib(document.querySelector<HTMLInputElement>("#tog-kanto
 const togHasilSurvei = document.querySelector<HTMLInputElement>("#tog-hasil-survei");
 const togRadiusHasilSurvei = document.querySelector<HTMLInputElement>("#tog-radius-hasil-survei");
 const hasilSurveiDetail = document.querySelector<HTMLElement>("#hasil-survei-detail");
-const togUsulanTahapII = document.querySelector<HTMLInputElement>("#tog-usulan-tahap-ii");
-const togRadiusUsulanTahapII = document.querySelector<HTMLInputElement>("#tog-radius-usulan-tahap-ii");
-const usulanTahapIIDetail = document.querySelector<HTMLElement>("#usulan-tahap-ii-detail");
 const batasDasDetail = wajib(document.querySelector<HTMLElement>("#batas-das-detail"), "detail batas das");
 const batasKecDetail = wajib(document.querySelector<HTMLElement>("#batas-kec-detail"), "detail batas kecamatan");
 const batasDesaDetail = wajib(document.querySelector<HTMLElement>("#batas-desa-detail"), "detail batas desa");
@@ -106,8 +103,6 @@ let posHidroNyala = false;
 let kantorBpbdNyala = false;
 let hasilSurveiNyala = false;
 let radiusHasilSurveiNyala = false;
-let usulanTahapIINyala = false;
-let radiusUsulanTahapIINyala = false;
 let sirine: Titik[] = [];
 let sensor: Titik[] = [];
 let posHitung = { pda: 0, pch: 0, pkl: 0 };
@@ -341,19 +336,6 @@ function terapkan(geserPeta: boolean) {
       void peta?.setRadiusHasilSurvei(radiusNyala);
     }
   }
-  if (togUsulanTahapII) {
-    const titikNyala = togUsulanTahapII.checked;
-    const radiusNyala = titikNyala && (togRadiusUsulanTahapII?.checked ?? false);
-    if (usulanTahapIIDetail) usulanTahapIIDetail.hidden = !titikNyala;
-    if (titikNyala !== usulanTahapIINyala) {
-      usulanTahapIINyala = titikNyala;
-      void peta?.setTitikUsulanTahapII(titikNyala);
-    }
-    if (radiusNyala !== radiusUsulanTahapIINyala) {
-      radiusUsulanTahapIINyala = radiusNyala;
-      void peta?.setRadiusUsulanTahapII(radiusNyala);
-    }
-  }
   const desaAktif = desaSaring();
   const jumlahPenduduk = desaAktif.reduce((total, row) => total + (row.penduduk_terpapar ?? 0), 0);
   const jumlahPositif = desaAktif.filter((row) => (row.penduduk_terpapar ?? 0) > 0).length;
@@ -504,8 +486,6 @@ function pasangMenu() {
   if (togRadiusBpbd) tombolLapisan.push(togRadiusBpbd);
   if (togHasilSurvei) tombolLapisan.push(togHasilSurvei);
   if (togRadiusHasilSurvei) tombolLapisan.push(togRadiusHasilSurvei);
-  if (togUsulanTahapII) tombolLapisan.push(togUsulanTahapII);
-  if (togRadiusUsulanTahapII) tombolLapisan.push(togRadiusUsulanTahapII);
   for (const elemen of tombolLapisan) {
     elemen.addEventListener("change", () => {
       const geser = elemen === kabSelect || elemen === statusSelect;
@@ -518,7 +498,7 @@ function pasangMenu() {
   window.addEventListener("resize", () => peta?.resize());
 }
 
-export async function mulaiDashboard(opsi: { usulan?: OpsiPetaUsulan } = {}) {
+export async function mulaiDashboard(opsi: { usulan?: OpsiPetaUsulan; sirine?: string; bufferSirine?: string } = {}) {
   opsiUsulan = opsi.usulan;
   if (opsiUsulan) {
     if (!togBpbd) throw new Error("Elemen hilang: usulan bpbd");
@@ -536,7 +516,7 @@ export async function mulaiDashboard(opsi: { usulan?: OpsiPetaUsulan } = {}) {
   void periksaUlang();
   try {
     const [sirineData, sensorData, penduduk, alternatifData, batas, posData, cakupanData, bpbdData] = await Promise.all([
-      muat<KoleksiTitik>("data/sirine.geojson"),
+      muat<KoleksiTitik>(opsi.sirine ?? "data/sirine.geojson"),
       muat<KoleksiTitik>("data/sensor.geojson"),
       muat<BerkasTerpapar>("data/penduduk_terpapar.json"),
       muat<BerkasAlternatif>("data/alternatif_lokasi.json"),
@@ -582,7 +562,7 @@ export async function mulaiDashboard(opsi: { usulan?: OpsiPetaUsulan } = {}) {
     peta = await createStudyMap(mapNode, batas, (kind, state) => {
       rasterState[kind] = state;
       perbaruiStatus();
-    }, dasarAwal, opsiUsulan);
+    }, dasarAwal, opsiUsulan, opsi.bufferSirine ?? "data/sirine_buffer_1km.geojson");
     pilihDasar.addEventListener("change", () => {
       const mode = sebagaiDasar(pilihDasar.value);
       peta?.aturDasar(mode);
