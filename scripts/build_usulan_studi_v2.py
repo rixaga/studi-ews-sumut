@@ -195,6 +195,10 @@ def muat_rakor(jalur: Path, adm: dict, id_awal: int):
             raise SystemExit(
                 f"Override HDX tanpa catatan: {item['wadmkc']}/{item['wadmkd']}"
             )
+        if not item.get("remark"):
+            raise SystemExit(
+                f"Titik rakor tanpa remark spesifik: {item.get('wadmkc')}/{item.get('wadmkd')}"
+            )
         identitas = f"SRN-T2-{id_awal + offset:03d}"
         properti = {
             "id": identitas,
@@ -205,8 +209,8 @@ def muat_rakor(jalur: Path, adm: dict, id_awal: int):
             "wadmkd": item["wadmkd"],
             "keterangan": "Titik Penempatan Sirine Peringatan",
             "alternatif": item.get("alternatif") or "Alternatif 1",
-            "remark": item.get("remark") or "Kantor Kepala Desa/Lurah (perkiraan)",
-            "lokasi": item.get("lokasi") or item.get("remark") or "Kantor Kepala Desa/Lurah (perkiraan)",
+            "remark": item["remark"],
+            "lokasi": item.get("lokasi") or item["remark"],
             "x_dms": dd_ke_dms(lon, "E", "W"),
             "y_dms": dd_ke_dms(lat, "N", "S"),
             "status": "usulan_studi",
