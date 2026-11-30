@@ -485,7 +485,8 @@ function aturCakupan() {
   if (!peta || !petaSiap || !cakupan) return;
   const pilihan = el<HTMLSelectElement>("#radio-cakupan")?.value ?? "gabungan";
   const ket = el<HTMLElement>("#radio-cakupan-ket");
-  if (pilihan === "") {
+  const nyala = el<HTMLInputElement>("#radio-tog-cakupan")?.checked ?? true;
+  if (!nyala) {
     if (peta.getLayer("radio-cakupan")) peta.setLayoutProperty("radio-cakupan", "visibility", "none");
     if (ket) ket.textContent = "";
     return;
@@ -1003,7 +1004,12 @@ export function pasangRadio() {
 
   el<HTMLSelectElement>("#radio-kab")?.addEventListener("change", () => segarkan(true));
   el<HTMLSelectElement>("#radio-status")?.addEventListener("change", () => segarkan(true));
-  el<HTMLSelectElement>("#radio-cakupan")?.addEventListener("change", aturCakupan);
+  el<HTMLSelectElement>("#radio-cakupan")?.addEventListener("change", () => {
+    const tog = el<HTMLInputElement>("#radio-tog-cakupan");
+    if (tog) tog.checked = true;
+    aturCakupan();
+  });
+  el<HTMLInputElement>("#radio-tog-cakupan")?.addEventListener("change", aturCakupan);
   el<HTMLInputElement>("#radio-tog-kontur")?.addEventListener("change", aturLapisMedan);
   el<HTMLInputElement>("#radio-tog-relief")?.addEventListener("change", aturLapisMedan);
   el<HTMLInputElement>("#radio-tog-rpt")?.addEventListener("change", (e) => {
