@@ -21,6 +21,8 @@ export type TitikProps = {
   lokasi?: string;
   confidence?: string;
   sumber_koordinat?: string;
+  catatan?: string;
+  override_hdx?: boolean;
   cek_wilayah?: string;
   cek_adm2_name?: string;
   cek_adm3_name?: string;

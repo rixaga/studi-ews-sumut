@@ -1,17 +1,62 @@
 {
-  "catatan": "13 calon desa pada Paparan Rakor (Kabupaten Tapanuli Utara). Hanya desa yang sama sekali tidak ada pada lembar Lokasi Tahap II yang boleh mendapat titik usulan studi tambahan (merah, Alternatif 1) di kantor kepala desa/lurah. Koordinat wajib bersumber (bukan sentroid poligon). Titik dicek di dalam poligon HDX COD-AB adm4. Desa yang sudah ada di Excel tetapi tanpa X/Y tidak ditambah.",
+  "catatan": "13 calon desa pada Paparan Rakor (Kabupaten Tapanuli Utara). Hanya desa yang sama sekali tidak ada pada lembar Lokasi Tahap II yang boleh mendapat titik usulan studi tambahan (merah, Alternatif 1) di kantor kepala desa/lurah. Koordinat wajib bersumber (bukan sentroid poligon). Titik dicek di dalam poligon HDX COD-AB adm4, kecuali override_hdx yang disetujui secara eksplisit. Desa yang sudah ada di Excel tetapi tanpa X/Y tidak ditambah.",
   "sumber_daftar": "Paparan Rakor 13 calon desa",
   "kabupaten": "Tapanuli Utara",
   "ada_di_excel": [
-    {"wadmkc": "Pahae Jae", "wadmkd_rakor": "Desa Setia", "wadmkd_excel": "Setia", "punya_xy": false},
-    {"wadmkc": "Pahae Jae", "wadmkd_rakor": "Kel. Pasar Sarulla", "wadmkd_excel": "Sarulla", "punya_xy": true},
-    {"wadmkc": "Purbatua", "wadmkd_rakor": "Desa Robean", "wadmkd_excel": "Robean", "punya_xy": true},
-    {"wadmkc": "Simangumban", "wadmkd_rakor": "Desa Aek Nabara", "wadmkd_excel": "Aek Nabara", "punya_xy": false},
-    {"wadmkc": "Sipoholon", "wadmkd_rakor": "Desa Hutauruk", "wadmkd_excel": "Hutauruk", "punya_xy": true},
-    {"wadmkc": "Tarutung", "wadmkd_rakor": "Kel. Hutatoruan VI", "wadmkd_excel": "Hutatoruan VI", "punya_xy": false},
-    {"wadmkc": "Tarutung", "wadmkd_rakor": "Kel. Hutatoruan VII (Aek Ristop)", "wadmkd_excel": "Aek Ristop Hutatoruan VII", "punya_xy": true},
-    {"wadmkc": "Tarutung", "wadmkd_rakor": "Aek Siansimun", "wadmkd_excel": "Aek Siansimun", "punya_xy": false},
-    {"wadmkc": "Siatas Barita", "wadmkd_rakor": "Desa Simorangkir Julu", "wadmkd_excel": "Simorangkir Julu", "punya_xy": true}
+    {
+      "wadmkc": "Pahae Jae",
+      "wadmkd_rakor": "Desa Setia",
+      "wadmkd_excel": "Setia",
+      "punya_xy": false
+    },
+    {
+      "wadmkc": "Pahae Jae",
+      "wadmkd_rakor": "Kel. Pasar Sarulla",
+      "wadmkd_excel": "Sarulla",
+      "punya_xy": true
+    },
+    {
+      "wadmkc": "Purbatua",
+      "wadmkd_rakor": "Desa Robean",
+      "wadmkd_excel": "Robean",
+      "punya_xy": true
+    },
+    {
+      "wadmkc": "Simangumban",
+      "wadmkd_rakor": "Desa Aek Nabara",
+      "wadmkd_excel": "Aek Nabara",
+      "punya_xy": false
+    },
+    {
+      "wadmkc": "Sipoholon",
+      "wadmkd_rakor": "Desa Hutauruk",
+      "wadmkd_excel": "Hutauruk",
+      "punya_xy": true
+    },
+    {
+      "wadmkc": "Tarutung",
+      "wadmkd_rakor": "Kel. Hutatoruan VI",
+      "wadmkd_excel": "Hutatoruan VI",
+      "punya_xy": false
+    },
+    {
+      "wadmkc": "Tarutung",
+      "wadmkd_rakor": "Kel. Hutatoruan VII (Aek Ristop)",
+      "wadmkd_excel": "Aek Ristop Hutatoruan VII",
+      "punya_xy": true
+    },
+    {
+      "wadmkc": "Tarutung",
+      "wadmkd_rakor": "Aek Siansimun",
+      "wadmkd_excel": "Aek Siansimun",
+      "punya_xy": false
+    },
+    {
+      "wadmkc": "Siatas Barita",
+      "wadmkd_rakor": "Desa Simorangkir Julu",
+      "wadmkd_excel": "Simorangkir Julu",
+      "punya_xy": true
+    }
   ],
   "excel_tanpa_xy_tidak_ditambah": [
     "Setia (Pahae Jae)",
@@ -49,22 +94,41 @@
       "sumber": "Paparan Rakor 13 calon desa",
       "confidence": "sedang",
       "sumber_koordinat": "Listing publik Kantor Desa Hutanagodang, alamat plus code 8WM5+4JX Hutana Godang, Muara (bukan Huta Nagodang di Purbatua). Plus code diverifikasi Open Location Code menjadi 6MJW8WM5+4JX, pusat sel 2.3328625, 98.90910938. Titik di dalam poligon HDX COD-AB Hutana Godang, Kec. Muara (ID1205180010). Tidak ada foto geotag Wikimedia atau objek OSM bernama yang sama."
-    }
-  ],
-  "dilewati": [
-    {
-      "wadmkc": "Purbatua",
-      "wadmkd": "Sibulan-bulan",
-      "hdx_adm3": "Purbatua",
-      "hdx_adm4": "Sibulan Bulan",
-      "alasan": "Kantor bernama tidak ditemukan di dalam poligon HDX Sibulan Bulan. Listing publik Kantor Desa Sibulanbulan (plus code M5C4+V7R, 1.6722375, 99.15564063) berada di Desa Sidua Bahal, sekitar 2,1 km di utara poligon Sibulan Bulan. Koordinat artikel Wikipedia (1.652, 99.132) ada di dalam poligon tetapi merupakan titik desa, bukan kantor, jadi tidak dipakai. Tidak ada foto kantor di Wikimedia Commons atau objek OSM bernama."
     },
     {
+      "wadmkk": "Tapanuli Utara",
       "wadmkc": "Siatas Barita",
       "wadmkd": "Sitompul",
       "hdx_adm3": "Siatas Barita",
       "hdx_adm4": "Sitompul",
-      "alasan": "Ada foto geotag Wikimedia Commons File:Desa Sitompul, Siatas Barita, Tapanuli Utara.jpg (deskripsi: Office of Sitompul; papan Kantor Kepala Desa Desa Sitompul Kec. Siatas Barita; GPS EXIF 1.991722, 98.997681), tetapi titik itu jatuh di Kelurahan Parbubu Pea, Kec. Tarutung, sekitar 1,6 km di barat poligon HDX Sitompul. Gereja HKBP Sitompul, Tugu Raja Toga Sitompul, dan POSKESDES juga mengelompok di lokasi yang sama (menurut HDX semuanya di Parbubu Pea). Koordinat artikel Wikipedia (1.984, 99.029) ada di dalam poligon Sitompul tetapi merupakan titik desa, bukan kantor, jadi tidak dipakai. Titik tidak ditambahkan agar tidak menaruh usulan Sitompul di desa/kecamatan lain menurut batas HDX."
+      "lat": 1.991722,
+      "lon": 98.997681,
+      "alternatif": "Alternatif 1",
+      "remark": "Kantor Kepala Desa Sitompul (foto geotag Wikimedia Commons)",
+      "lokasi": "Kantor Kepala Desa Sitompul (foto geotag Wikimedia Commons)",
+      "sumber": "Paparan Rakor 13 calon desa",
+      "confidence": "tinggi",
+      "override_hdx": true,
+      "catatan": "Di luar batas desa HDX (jatuh di Parbubu Pea); disetujui Putra 30 Nov 2026",
+      "sumber_koordinat": "Wikimedia Commons File:Desa Sitompul, Siatas Barita, Tapanuli Utara.jpg (CC BY-SA 4.0, Christian Advs Sltg, 19 Apr 2018). Deskripsi berkas: Office of Sitompul. GPS EXIF 1.991722, 98.997681. Foto menampilkan papan Kantor Kepala Desa Desa Sitompul Kec. Siatas Barita. Titik di luar poligon HDX Sitompul (ID1205061003); menurut HDX jatuh di Kelurahan Parbubu Pea, Kec. Tarutung, sekitar 1,6 km di barat poligon. Override disetujui Putra 30 Nov 2026."
+    },
+    {
+      "wadmkk": "Tapanuli Utara",
+      "wadmkc": "Purbatua",
+      "wadmkd": "Sibulan-bulan",
+      "hdx_adm3": "Purbatua",
+      "hdx_adm4": "Sibulan Bulan",
+      "lat": 1.6722375,
+      "lon": 99.15564063,
+      "alternatif": "Alternatif 1",
+      "remark": "Kantor Desa Sibulanbulan (plus code M5C4+V7R)",
+      "lokasi": "Kantor Desa Sibulanbulan (plus code M5C4+V7R)",
+      "sumber": "Paparan Rakor 13 calon desa",
+      "confidence": "sedang",
+      "override_hdx": true,
+      "catatan": "Di luar batas desa HDX (jatuh di Sidua Bahal); disetujui Putra 30 Nov 2026",
+      "sumber_koordinat": "Listing publik Kantor Desa Sibulanbulan, plus code M5C4+V7R. Plus code diverifikasi Open Location Code menjadi 6MHXM5C4+V7R, pusat sel 1.6722375, 99.15564063. Titik di luar poligon HDX Sibulan Bulan; menurut HDX jatuh di Desa Sidua Bahal, Kec. Purbatua, sekitar 2,1 km di utara poligon. Override disetujui Putra 30 Nov 2026."
     }
-  ]
+  ],
+  "dilewati": []
 }
