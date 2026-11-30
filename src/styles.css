@@ -635,3 +635,4 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
 #radio-rpt-tabel tbody tr[data-rpt]:hover { background: #f6f7fb; }
 #radio-rpt-tabel td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .radio-sisa td { color: #b45309; font-size: 12px; }
+.radio-kotak { display: inline-block; width: 14px; height: 10px; border-radius: 2px; background: var(--w); }

@@ -392,7 +392,14 @@
                   <option value="gagal">Gagal, perlu repeater</option>
                 </select>
               </label>
+              <label class="field">Peta cakupan
+                <select id="radio-cakupan">
+                  <option value="">Tidak ditampilkan</option>
+                  <option value="gabungan" selected>Gabungan per kabupaten/kota</option>
+                </select>
+              </label>
             </div>
+            <p id="radio-cakupan-ket" class="hint"></p>
             <div id="radio-ringkas" class="radio-ringkas" aria-live="polite"></div>
           </section>
           <section class="v3-kartu radio-peta-kartu">
@@ -406,6 +413,9 @@
               <span><i class="radio-bpbd radio-rpt-ikon"></i>Repeater</span>
               <span><i class="radio-garis" style="--w:#6A1B9A"></i>BPBD–repeater</span>
               <span><i class="radio-garis titik" style="--w:#2E7D32"></i>Repeater–sirine</span>
+              <span><i class="radio-kotak" style="--w:rgba(46,125,50,.6)"></i>Cakupan baik</span>
+              <span><i class="radio-kotak" style="--w:rgba(249,168,37,.55)"></i>Cakupan marginal</span>
+              <span><i class="radio-kotak" style="--w:rgba(239,108,0,.47)"></i>Cakupan lemah</span>
               <label class="radio-tog"><input type="checkbox" id="radio-tog-rpt" checked /> Rencana repeater</label>
               <label class="radio-tog"><input type="checkbox" id="radio-tog-kontur" checked /> Kontur</label>
               <label class="radio-tog"><input type="checkbox" id="radio-tog-relief" checked /> Bayangan relief</label>
@@ -451,6 +461,7 @@
               </table>
             </div>
             <p id="radio-tanpa" class="hint"></p>
+            <p class="hint" id="radio-cakupan-metode"></p>
             <p class="hint" id="radio-sumber"></p>
           </section>
         </div>
