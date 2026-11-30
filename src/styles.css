@@ -597,3 +597,33 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
   .alat-admin { top: 84px; bottom: auto; left: 12px; width: auto; }
   .peta-dasar { left: 12px; bottom: 100px; }
 }
+
+/* Menu Radio (v2) */
+.radio-panel { display: flex; flex-direction: column; gap: 14px; }
+.radio-kartu, .radio-profil-kartu, .radio-tabel-kartu { padding: 18px 20px; }
+.radio-kartu h2 { margin: 0; }
+.radio-asumsi { font-size: 12px; color: var(--v3-samar); margin: 10px 0; line-height: 1.5; }
+.radio-saring { display: flex; flex-wrap: wrap; gap: 12px; }
+.radio-saring .field { min-width: 220px; }
+.radio-ringkas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+.radio-angka { border-left: 4px solid var(--w); padding: 4px 10px; background: #fafafa; border-radius: 8px; }
+.radio-angka p { margin: 0; }
+.radio-peta-kartu { position: relative; padding: 10px; height: 60vh; min-height: 380px; }
+#radio-map { height: 100%; border-radius: 16px; overflow: hidden; }
+.radio-legenda { position: absolute; left: 20px; bottom: 20px; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; background: rgba(255,255,255,.94); border-radius: 10px; padding: 6px 10px; font-size: 12px; box-shadow: 0 0 0 2px rgba(0,0,0,.08); }
+.radio-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.radio-garis { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--w); }
+.radio-garis.putus { border-top-style: dashed; }
+.radio-bpbd { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #0D47A1; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #0D47A1; }
+.radio-profil-kartu h3, .radio-tabel-kartu h3 { margin: 0; font-size: 16px; }
+.radio-svg { width: 100%; height: auto; margin-top: 8px; }
+.radio-svg .ax { font-size: 11px; fill: var(--v3-samar); }
+.radio-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; margin: 12px 0 0; }
+.radio-detail div { border-top: 1px solid var(--v3-garis); padding-top: 6px; }
+.radio-detail dt { font-size: 11px; color: var(--v3-samar); }
+.radio-detail dd { margin: 2px 0 0; font-size: 13px; }
+#radio-tabel tbody tr { cursor: pointer; }
+#radio-tabel tbody tr:hover { background: #f6f7fb; }
+#radio-tabel tbody tr.terpilih { background: #eef2ff; }
+#radio-tabel td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.radio-tabel-kartu .tabel-bungkus { max-height: 520px; overflow: auto; }

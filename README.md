@@ -152,6 +152,27 @@ Label pada panel: “Proksi, bukan indeks risiko resmi BNPB (tanpa komponen kapa
 
 Snapshot 4 November 2026. Danau Toba dan tubuh air lain dapat tampil tinggi pada petak ini. Jejak petak mencakup Sumatera Utara ke selatan sampai lintang −0,8°, termasuk Pulau-Pulau Batu.
 
+## Analisis radio (v2, menu Radio)
+
+Menu **Radio** di /v2/ menampilkan prakiraan link VHF dari kantor BPBD kabupaten/kota ke tiap titik sirine di dalam kabupaten/kota yang sama: peta garis link berwarna status, profil medan per link (garis pandang dan batas 60% zona Fresnel), dan tabel yang diurutkan dari margin terkecil.
+
+| Berkas | Isi |
+| --- | --- |
+| `data/v2/radio/titik_sirine_radio.json` | 111 titik sirine dari salinan Google Drive *Titik Penempatan Sirine PD Banjir koordinat.xlsx* (diubah 30 Nov 2026). Tahap I memakai kolom ditetapkan; bila kosong, alternatif pertama yang berkoordinat. Tahap II memakai alternatif pertama yang berkoordinat. 10 titik belum berkoordinat. |
+| `data/v2/radio/link_radio.json` | Hasil analisis: jarak, elevasi, rasio Fresnel, redaman ITM, daya terima, margin, status, dan profil medan ringkas per link. |
+| `scripts/analisis_radio.py` | Skrip penghitung. Butuh `numpy`, `rasterio`, `itmlogic` dan folder DEM. |
+
+Metode: profil medan tiap ±30 m dari DEM Copernicus GLO-30 (DSM, pohon dan bangunan ikut terhitung), redaman Longley-Rice / ITM titik-ke-titik (iklim khatulistiwa, N0 360), faktor bumi k = 4/3. Status dari margin daya terima terhadap sensitivitas pada keandalan 90%: Baik ≥ 20 dB, Marginal 10–20, Lemah 0–10, Gagal < 0 (perlu repeater/relay). Asumsi perangkat ada di `ASUMSI` pada skrip (bawaan 171,3 MHz, 25 W, BPBD 6 dBi pada 25 m, sirine Yagi 9 dBi pada 15 m, rugi kabel 3 dB per sisi, sensitivitas −113 dBm). Frekuensi 171,3 MHz adalah kanal VHF BNPB/BPBD menurut Perka BNPB No. 6/2013; kanal telemetri sirine tetap memerlukan ISR sendiri dari Komdigi.
+
+DEM tidak disimpan di repositori. Untuk menghitung ulang, unduh 7 petak Copernicus (`Copernicus_DSM_COG_10_N0{1..4}_00_E09{8,9}_00_DEM.tif`, N04E099 tidak perlu) dari `https://copernicus-dem-30m.s3.amazonaws.com/` ke satu folder, lalu:
+
+```sh
+pip install numpy rasterio itmlogic
+python scripts/analisis_radio.py /path/ke/DEM_Copernicus
+```
+
+Ini prakiraan desk study. Ketinggian antena dihitung dari permukaan DSM, jadi titik di bawah kanopi atau atap bisa sedikit optimistis. Link berstatus marginal, lemah, atau gagal perlu survei LOS dan uji sinyal di lapangan.
+
 ## Titik usulan
 
 Pencarian tempat memakai Nominatim, dibatasi ke kotak Sumatera Utara dan `countrycodes=id`, paling banyak sekitar satu permintaan per detik. Peramban tidak mengizinkan header User-Agent buatan; identitas situs dikirim lewat Referer.
