@@ -24,6 +24,8 @@ const files = [
   "kantor_bpbd.geojson",
   "v2/titik_hasil_survei.geojson",
   "v2/titik_hasil_survei_buffer_1km.geojson",
+  "v2/titik_usulan_tahap_ii.geojson",
+  "v2/titik_usulan_tahap_ii_buffer_1km.geojson",
 ];
 
 for (const rel of files) {

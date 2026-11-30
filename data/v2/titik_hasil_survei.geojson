@@ -1,8 +1,6 @@
 {
   "type": "FeatureCollection",
   "name": "Titik Hasil Survei",
-  "sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-  "catatan": "Titik dari kolom 'Titik yang Ditetapkan untuk Rencana Penempatan Sirine' (I/J/K). Koordinat diubah dari DMS ke WGS84. Baris tanpa koordinat sah tidak disertakan.",
   "features": [
     {
       "type": "Feature",
@@ -19,7 +17,12 @@
         "x_dms": "98° 38' 40.848\" E",
         "y_dms": "3° 41' 47.148\" N",
         "baris_sumber": 2,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 2",
+        "dalam_poligon": false,
+        "poligon_desa": "Kota Medan/Medan Marelan/Rengas Pulau",
+        "catatan": "koordinat di luar poligon Kota Medan/Medan Marelan/Rengas Pulau; aktual Kota Medan/Medan Marelan/Terjun"
       },
       "geometry": {
         "type": "Point",
@@ -44,7 +47,11 @@
         "x_dms": "98° 38' 29.904\" E",
         "y_dms": "3° 42' 39.312\" N",
         "baris_sumber": 5,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 5",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Marelan/Terjun"
       },
       "geometry": {
         "type": "Point",
@@ -69,7 +76,11 @@
         "x_dms": "98° 41' 30.372\" E",
         "y_dms": "3° 41' 46.428\" N",
         "baris_sumber": 8,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 8",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Labuhan/Besar"
       },
       "geometry": {
         "type": "Point",
@@ -94,7 +105,11 @@
         "x_dms": "98° 42' 11.700\" E",
         "y_dms": "3° 41' 21.480\" N",
         "baris_sumber": 11,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 11",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Labuhan/Tangkahan"
       },
       "geometry": {
         "type": "Point",
@@ -119,7 +134,11 @@
         "x_dms": "98° 40' 29.568\" E",
         "y_dms": "3° 44' 28.284\" N",
         "baris_sumber": 14,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 14",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Labuhan/Pekan Labuhan"
       },
       "geometry": {
         "type": "Point",
@@ -144,7 +163,11 @@
         "x_dms": "98° 40' 46.668\" E",
         "y_dms": "3° 42' 52.524\" N",
         "baris_sumber": 17,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 17",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Labuhan/Martubung"
       },
       "geometry": {
         "type": "Point",
@@ -169,7 +192,11 @@
         "x_dms": "98° 36' 11.520\" E",
         "y_dms": "3° 36' 44.172\" N",
         "baris_sumber": 20,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 20",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Helvetia/Tanjung Gusta"
       },
       "geometry": {
         "type": "Point",
@@ -194,7 +221,11 @@
         "x_dms": "98° 39' 33.048\" E",
         "y_dms": "3° 36' 14.364\" N",
         "baris_sumber": 23,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 23",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Barat/Sei Agul"
       },
       "geometry": {
         "type": "Point",
@@ -219,7 +250,11 @@
         "x_dms": "98° 40' 9.228\" E",
         "y_dms": "3° 40' 56.964\" N",
         "baris_sumber": 26,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 26",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Deli/Titi Papan"
       },
       "geometry": {
         "type": "Point",
@@ -244,7 +279,11 @@
         "x_dms": "98° 36' 22.140\" E",
         "y_dms": "3° 35' 13.956\" N",
         "baris_sumber": 29,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 29",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Medan/Medan Sunggal/Lalang"
       },
       "geometry": {
         "type": "Point",
@@ -259,6 +298,36 @@
       "id": "THS-011",
       "properties": {
         "id": "THS-011",
+        "nama": "Kantor Kelurahan Kenangan Baru",
+        "kab_kota": "Deli Serdang",
+        "kecamatan": "Percut Sei Tuan",
+        "desa": "Kenangan Baru",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 43' 16.140\" E",
+        "y_dms": "3° 35' 7.152\" N",
+        "baris_sumber": 32,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "rendah",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 32",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Kenangan Baru",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Kenangan Baru; aktual Kota Medan/Medan Denai/Tegal Sari Mandala II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.72115,
+          3.58532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-012",
+      "properties": {
+        "id": "THS-012",
         "nama": "Kantor Kepala Desa Sei Rotan",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -269,7 +338,12 @@
         "x_dms": "98° 46' 43.680\" E",
         "y_dms": "3° 36' 14.796\" N",
         "baris_sumber": 35,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 35",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Sei Rotan",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Sei Rotan; aktual Deli Serdang/Percut Sei Tuan/Hutan"
       },
       "geometry": {
         "type": "Point",
@@ -281,9 +355,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-012",
+      "id": "THS-013",
       "properties": {
-        "id": "THS-012",
+        "id": "THS-013",
         "nama": "Halaman Masjid Yahya Kalfut Salim",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -294,7 +368,11 @@
         "x_dms": "98° 47' 21.120\" E",
         "y_dms": "3° 35' 27.672\" N",
         "baris_sumber": 38,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 38",
+        "dalam_poligon": null,
+        "poligon_desa": null
       },
       "geometry": {
         "type": "Point",
@@ -306,9 +384,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-013",
+      "id": "THS-014",
       "properties": {
-        "id": "THS-013",
+        "id": "THS-014",
         "nama": "Kantor Kepala Desa Sampali",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -319,7 +397,12 @@
         "x_dms": "98° 42' 56.196\" E",
         "y_dms": "3° 37' 58.080\" N",
         "baris_sumber": 41,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 41",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Sampali",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Sampali; aktual Deli Serdang/Percut Sei Tuan/Medan Estate"
       },
       "geometry": {
         "type": "Point",
@@ -331,9 +414,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-014",
+      "id": "THS-015",
       "properties": {
-        "id": "THS-014",
+        "id": "THS-015",
         "nama": "Kantor Camat Percut Sei Tuan",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -344,7 +427,12 @@
         "x_dms": "98° 44' 57.012\" E",
         "y_dms": "3° 39' 38.772\" N",
         "baris_sumber": 44,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 44",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Saentis",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Saentis; aktual Deli Serdang/Percut Sei Tuan/Sampali"
       },
       "geometry": {
         "type": "Point",
@@ -356,9 +444,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-015",
+      "id": "THS-016",
       "properties": {
-        "id": "THS-015",
+        "id": "THS-016",
         "nama": "Lahan Desa Samping Masjid dekat Kantor Desa Percut",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -369,7 +457,12 @@
         "x_dms": "98° 45' 53.784\" E",
         "y_dms": "3° 41' 15.432\" N",
         "baris_sumber": 47,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 47",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Percut",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Percut; aktual Deli Serdang/Percut Sei Tuan/Cinta Rakyat"
       },
       "geometry": {
         "type": "Point",
@@ -381,9 +474,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-016",
+      "id": "THS-017",
       "properties": {
-        "id": "THS-016",
+        "id": "THS-017",
         "nama": "Kantor Desa Tembung",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -394,7 +487,12 @@
         "x_dms": "98° 44' 48.336\" E",
         "y_dms": "3° 35' 42.684\" N",
         "baris_sumber": 50,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 50",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Tembung",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Tembung; aktual Deli Serdang/Percut Sei Tuan/Hutan"
       },
       "geometry": {
         "type": "Point",
@@ -406,9 +504,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-017",
+      "id": "THS-018",
       "properties": {
-        "id": "THS-017",
+        "id": "THS-018",
         "nama": "Masjid Syahrawani A'mal",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -419,7 +517,12 @@
         "x_dms": "98° 44' 41.000\" E",
         "y_dms": "3° 36' 51.200\" N",
         "baris_sumber": 53,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 53",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Bandar Khalipah",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Bandar Khalipah; aktual Deli Serdang/Percut Sei Tuan/Bandar Klippa"
       },
       "geometry": {
         "type": "Point",
@@ -431,9 +534,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-018",
+      "id": "THS-019",
       "properties": {
-        "id": "THS-018",
+        "id": "THS-019",
         "nama": "Kantor Kepala Desa Kolam",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -444,7 +547,12 @@
         "x_dms": "98° 46' 36.444\" E",
         "y_dms": "3° 37' 54.048\" N",
         "baris_sumber": 56,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 56",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Kolam",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Kolam; aktual Deli Serdang/Percut Sei Tuan/Bandar Klippa"
       },
       "geometry": {
         "type": "Point",
@@ -456,9 +564,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-019",
+      "id": "THS-020",
       "properties": {
-        "id": "THS-019",
+        "id": "THS-020",
         "nama": "Kantor Desa Cinta Rakyat",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Percut Sei Tuan",
@@ -469,7 +577,12 @@
         "x_dms": "98° 45' 10.152\" E",
         "y_dms": "3° 40' 45.156\" N",
         "baris_sumber": 59,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 59",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Percut Sei Tuan/Cinta Rakyat",
+        "catatan": "koordinat di luar poligon Deli Serdang/Percut Sei Tuan/Cinta Rakyat; aktual Deli Serdang/Percut Sei Tuan/Saentis"
       },
       "geometry": {
         "type": "Point",
@@ -481,9 +594,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-020",
+      "id": "THS-021",
       "properties": {
-        "id": "THS-020",
+        "id": "THS-021",
         "nama": "Kantor Kepala Desa Hamparan Perak",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Hamparan Perak",
@@ -494,7 +607,12 @@
         "x_dms": "98° 36' 58.176\" E",
         "y_dms": "3° 43' 4.152\" N",
         "baris_sumber": 62,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 62",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Hamparan Perak/Hamparan Perak",
+        "catatan": "koordinat di luar poligon Deli Serdang/Hamparan Perak/Hamparan Perak; aktual Deli Serdang/Hamparan Perak/Klumpang Kebon"
       },
       "geometry": {
         "type": "Point",
@@ -506,9 +624,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-021",
+      "id": "THS-022",
       "properties": {
-        "id": "THS-021",
+        "id": "THS-022",
         "nama": "Kantor Kepala Desa Klambir Lima Kebun",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Hamparan Perak",
@@ -519,7 +637,12 @@
         "x_dms": "98° 35' 36.240\" E",
         "y_dms": "3° 38' 8.520\" N",
         "baris_sumber": 65,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 65",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Hamparan Perak/Klambir Lima Kebon",
+        "catatan": "koordinat di luar poligon Deli Serdang/Hamparan Perak/Klambir Lima Kebon; aktual Deli Serdang/Sunggal/Tanjung Gusta"
       },
       "geometry": {
         "type": "Point",
@@ -531,9 +654,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-022",
+      "id": "THS-023",
       "properties": {
-        "id": "THS-022",
+        "id": "THS-023",
         "nama": "Lapangan desa samping Menara Air Jl. KUD Lama",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Labuhan Deli",
@@ -544,7 +667,12 @@
         "x_dms": "98° 43' 3.216\" E",
         "y_dms": "3° 40' 5.952\" N",
         "baris_sumber": 68,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 68",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Labuhan Deli/Pematang Johar",
+        "catatan": "koordinat di luar poligon Deli Serdang/Labuhan Deli/Pematang Johar; aktual Deli Serdang/Percut Sei Tuan/Sampali"
       },
       "geometry": {
         "type": "Point",
@@ -556,9 +684,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-023",
+      "id": "THS-024",
       "properties": {
-        "id": "THS-023",
+        "id": "THS-024",
         "nama": "Kantor Camat Batang Kuis",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Batang Kuis",
@@ -569,7 +697,12 @@
         "x_dms": "98° 48' 12.132\" E",
         "y_dms": "3° 36' 41.364\" N",
         "baris_sumber": 71,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 71",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Batang Kuis/Tanjung Sari",
+        "catatan": "koordinat di luar poligon Deli Serdang/Batang Kuis/Tanjung Sari; aktual Deli Serdang/Batang Kuis/Bakaran Batu"
       },
       "geometry": {
         "type": "Point",
@@ -581,9 +714,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-024",
+      "id": "THS-025",
       "properties": {
-        "id": "THS-024",
+        "id": "THS-025",
         "nama": "BLK Lubuk Pakam",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Lubuk Pakam",
@@ -594,7 +727,12 @@
         "x_dms": "98° 51' 26.748\" E",
         "y_dms": "3° 34' 23.448\" N",
         "baris_sumber": 74,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 74",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Lubuk Pakam/Bakaran Batu",
+        "catatan": "koordinat di luar poligon Deli Serdang/Lubuk Pakam/Bakaran Batu; aktual Deli Serdang/Tanjung Morawa/Perdamaian"
       },
       "geometry": {
         "type": "Point",
@@ -606,9 +744,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-025",
+      "id": "THS-026",
       "properties": {
-        "id": "THS-025",
+        "id": "THS-026",
         "nama": "Lapangan samping Kantor BPBD Deli Serdang",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Lubuk Pakam",
@@ -619,7 +757,12 @@
         "x_dms": "98° 52' 8.652\" E",
         "y_dms": "3° 32' 44.412\" N",
         "baris_sumber": 77,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 77",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Lubuk Pakam/Tanjung Garbus Satu",
+        "catatan": "koordinat di luar poligon Deli Serdang/Lubuk Pakam/Tanjung Garbus Satu; aktual Deli Serdang/Pagar Merbau/Perbarakan"
       },
       "geometry": {
         "type": "Point",
@@ -631,9 +774,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-026",
+      "id": "THS-027",
       "properties": {
-        "id": "THS-026",
+        "id": "THS-027",
         "nama": "SDN 105274",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Sunggal",
@@ -644,7 +787,12 @@
         "x_dms": "98° 36' 0.072\" E",
         "y_dms": "3° 37' 0.948\" N",
         "baris_sumber": 80,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 80",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Sunggal/Tanjung Gusta",
+        "catatan": "koordinat di luar poligon Deli Serdang/Sunggal/Tanjung Gusta; aktual Deli Serdang/Sunggal/Kampung Lalang"
       },
       "geometry": {
         "type": "Point",
@@ -656,9 +804,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-027",
+      "id": "THS-028",
       "properties": {
-        "id": "THS-027",
+        "id": "THS-028",
         "nama": "MTs NU (Yayasan NU)",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Tanjung Morawa",
@@ -669,7 +817,12 @@
         "x_dms": "98° 50' 30.552\" E",
         "y_dms": "3° 32' 35.340\" N",
         "baris_sumber": 83,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 83",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Tanjung Morawa/Tanjung Mulia",
+        "catatan": "koordinat di luar poligon Deli Serdang/Tanjung Morawa/Tanjung Mulia; aktual Deli Serdang/Tanjung Morawa/Punden Rejo"
       },
       "geometry": {
         "type": "Point",
@@ -681,9 +834,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-028",
+      "id": "THS-029",
       "properties": {
-        "id": "THS-028",
+        "id": "THS-029",
         "nama": "Kantor Kepala Desa Dalu X-A",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Tanjung Morawa",
@@ -694,7 +847,12 @@
         "x_dms": "98° 47' 48.552\" E",
         "y_dms": "3° 33' 12.132\" N",
         "baris_sumber": 86,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 86",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Tanjung Morawa/Dalu 10 A",
+        "catatan": "koordinat di luar poligon Deli Serdang/Tanjung Morawa/Dalu 10 A; aktual Deli Serdang/Tanjung Morawa/Buntu Bedimbar"
       },
       "geometry": {
         "type": "Point",
@@ -706,9 +864,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-029",
+      "id": "THS-030",
       "properties": {
-        "id": "THS-029",
+        "id": "THS-030",
         "nama": "Kantor Kepala Desa Punden Rejo",
         "kab_kota": "Deli Serdang",
         "kecamatan": "Tanjung Morawa",
@@ -719,7 +877,12 @@
         "x_dms": "98° 50' 6.972\" E",
         "y_dms": "3° 32' 44.052\" N",
         "baris_sumber": 89,
-        "jenis": "titik_hasil_survei"
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 89",
+        "dalam_poligon": false,
+        "poligon_desa": "Deli Serdang/Tanjung Morawa/Punden Rejo",
+        "catatan": "koordinat di luar poligon Deli Serdang/Tanjung Morawa/Punden Rejo; aktual Deli Serdang/Tanjung Morawa/Tanjung Baru"
       },
       "geometry": {
         "type": "Point",
@@ -728,6 +891,710 @@
           3.54557
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-031",
+      "properties": {
+        "id": "THS-031",
+        "nama": "Tanah Pemko",
+        "kab_kota": "Kota Binjai",
+        "kecamatan": "Binjai Kota",
+        "desa": "Setia",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 29' 21.320\" E",
+        "y_dms": "3° 36' 14.130\" N",
+        "baris_sumber": 95,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 95",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Binjai/Binjai Kota/Setia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.4892556,
+          3.603925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-032",
+      "properties": {
+        "id": "THS-032",
+        "nama": "Tanah Pemko",
+        "kab_kota": "Kota Binjai",
+        "kecamatan": "Binjai Barat",
+        "desa": "Paya Roba",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 28' 30.040\" E",
+        "y_dms": "3° 38' 31.230\" N",
+        "baris_sumber": 98,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 98",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Binjai/Binjai Barat/Paya Roba"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.4750111,
+          3.6420083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-033",
+      "properties": {
+        "id": "THS-033",
+        "nama": "Kantor Lurah",
+        "kab_kota": "Kota Binjai",
+        "kecamatan": "Binjai Selatan",
+        "desa": "Rambung Timur",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 29' 33.410\" E",
+        "y_dms": "3° 35' 55.810\" N",
+        "baris_sumber": 101,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 101",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Binjai/Binjai Selatan/Rambung Timur"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.4926139,
+          3.5988361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-034",
+      "properties": {
+        "id": "THS-034",
+        "nama": "Kantor Lurah",
+        "kab_kota": "Kota Binjai",
+        "kecamatan": "Binjai Selatan",
+        "desa": "Rambung Barat",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 29' 17.250\" E",
+        "y_dms": "3° 35' 29.420\" N",
+        "baris_sumber": 104,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 104",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Binjai/Binjai Selatan/Rambung Barat"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.488125,
+          3.5915056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-035",
+      "properties": {
+        "id": "THS-035",
+        "nama": "Kantor Camat Babalan",
+        "kab_kota": "Langkat",
+        "kecamatan": "Babalan",
+        "desa": "Pelawi Utara",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 17' 40.567\" E",
+        "y_dms": "4° 0' 20.974\" N",
+        "baris_sumber": 107,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 107",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Babalan/Pelawi Utara"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.2946019,
+          4.0058261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-036",
+      "properties": {
+        "id": "THS-036",
+        "nama": "Kantor Desa Securai Utara",
+        "kab_kota": "Langkat",
+        "kecamatan": "Babalan",
+        "desa": "Securai Utara",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 18' 51.030\" E",
+        "y_dms": "3° 59' 48.822\" N",
+        "baris_sumber": 110,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 110",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Babalan/Securai Utara"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.314175,
+          3.996895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-037",
+      "properties": {
+        "id": "THS-037",
+        "nama": "Kantor Desa Air Hitam",
+        "kab_kota": "Langkat",
+        "kecamatan": "Gebang",
+        "desa": "Air Hitam",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 23' 20.728\" E",
+        "y_dms": "3° 55' 23.693\" N",
+        "baris_sumber": 113,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 113",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Gebang/Air Hitam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.3890911,
+          3.9232481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-038",
+      "properties": {
+        "id": "THS-038",
+        "nama": "Kantor Desa Batu Melenggang",
+        "kab_kota": "Langkat",
+        "kecamatan": "Hinai",
+        "desa": "Batu Malenggang",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 25' 28.585\" E",
+        "y_dms": "3° 51' 37.688\" N",
+        "baris_sumber": 116,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 116",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Hinai/Batu Malenggang"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.4246069,
+          3.8604689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-039",
+      "properties": {
+        "id": "THS-039",
+        "nama": "SDN 057765",
+        "kab_kota": "Langkat",
+        "kecamatan": "Sei Lepan",
+        "desa": "Harapan Maju",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 11' 50.449\" E",
+        "y_dms": "3° 52' 28.841\" N",
+        "baris_sumber": 119,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 119",
+        "dalam_poligon": false,
+        "poligon_desa": "Langkat/Sei Lepan/Harapan Maju",
+        "catatan": "koordinat di luar poligon Langkat/Sei Lepan/Harapan Maju; aktual Langkat/Sei Lepan/Mekar Makmur"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.1973469,
+          3.8746781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-040",
+      "properties": {
+        "id": "THS-040",
+        "nama": "Kantor Kepala Desa Harapan Baru",
+        "kab_kota": "Langkat",
+        "kecamatan": "Sei Lepan",
+        "desa": "Harapan Baru",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 15' 3.593\" E",
+        "y_dms": "3° 56' 11.616\" N",
+        "baris_sumber": 122,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 122",
+        "dalam_poligon": false,
+        "poligon_desa": "Langkat/Sei Lepan/Harapan Baru",
+        "catatan": "koordinat di luar poligon Langkat/Sei Lepan/Harapan Baru; aktual Langkat/Sei Lepan/Mekar Makmur"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.2509981,
+          3.93656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-041",
+      "properties": {
+        "id": "THS-041",
+        "nama": "Kantor Desa Lama Baru",
+        "kab_kota": "Langkat",
+        "kecamatan": "Sei Lepan",
+        "desa": "Lama Baru",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 16' 6.726\" E",
+        "y_dms": "3° 57' 48.766\" N",
+        "baris_sumber": 125,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 125",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Sei Lepan/Lama Baru"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.268535,
+          3.9635461
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-042",
+      "properties": {
+        "id": "THS-042",
+        "nama": "Lapangan Bola Putra Jaya",
+        "kab_kota": "Langkat",
+        "kecamatan": "Tanjung Pura",
+        "desa": "Kwala Serapuh",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 27' 7.560\" E",
+        "y_dms": "3° 59' 35.940\" N",
+        "baris_sumber": 129,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 129",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Tanjung Pura/Kwala Serapuh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.4521,
+          3.9933167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-043",
+      "properties": {
+        "id": "THS-043",
+        "nama": "SMKN 1 Tanjung Pura",
+        "kab_kota": "Langkat",
+        "kecamatan": "Tanjung Pura",
+        "desa": "Pekan Tanjung Pura",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 25' 28.430\" E",
+        "y_dms": "3° 53' 42.166\" N",
+        "baris_sumber": 131,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 131",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Tanjung Pura/Pekan Tanjung Pura"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.4245639,
+          3.8950461
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-044",
+      "properties": {
+        "id": "THS-044",
+        "nama": "Kantor Kepala Desa Sei Bamban",
+        "kab_kota": "Langkat",
+        "kecamatan": "Batang Serangan",
+        "desa": "Sei Bamban",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 14' 35.617\" E",
+        "y_dms": "3° 44' 56.990\" N",
+        "baris_sumber": 134,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 134",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Batang Serangan/Sei Bamban"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.2432269,
+          3.7491639
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-045",
+      "properties": {
+        "id": "THS-045",
+        "nama": "Area Masjid (Halaman Masjid / Samping Masjid An-Nur)",
+        "kab_kota": "Langkat",
+        "kecamatan": "Padang Tualang",
+        "desa": "Tebing Tanjung Selamat",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 16' 12.828\" E",
+        "y_dms": "3° 45' 49.044\" N",
+        "baris_sumber": 137,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 137",
+        "dalam_poligon": false,
+        "poligon_desa": "Langkat/Padang Tualang/Tebing Tanjung Selamat",
+        "catatan": "koordinat di luar poligon Langkat/Padang Tualang/Tebing Tanjung Selamat; aktual Langkat/Batang Serangan/Batang Serangan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.27023,
+          3.7636233
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-046",
+      "properties": {
+        "id": "THS-046",
+        "nama": "Samping Kantor Desa Buluh Telang",
+        "kab_kota": "Langkat",
+        "kecamatan": "Padang Tualang",
+        "desa": "Buluh Telang",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 20' 8.946\" E",
+        "y_dms": "3° 52' 7.332\" N",
+        "baris_sumber": 140,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 140",
+        "dalam_poligon": false,
+        "poligon_desa": "Langkat/Padang Tualang/Buluh Telang",
+        "catatan": "koordinat di luar poligon Langkat/Padang Tualang/Buluh Telang; aktual Langkat/Sawit Seberang/Alur Gadung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.3358183,
+          3.8687033
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-047",
+      "properties": {
+        "id": "THS-047",
+        "nama": "Sekolah (SD Negeri) & Sekitarnya",
+        "kab_kota": "Langkat",
+        "kecamatan": "Padang Tualang",
+        "desa": "Tanjung putus",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 20' 7.710\" E",
+        "y_dms": "3° 48' 22.421\" N",
+        "baris_sumber": 143,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 143",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Padang Tualang/Tanjung Putus"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.335475,
+          3.8062281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-048",
+      "properties": {
+        "id": "THS-048",
+        "nama": "Kantor Desa Mekar Sawit",
+        "kab_kota": "Langkat",
+        "kecamatan": "Sawit Seberang",
+        "desa": "Mekar Sawit",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 16' 20.701\" E",
+        "y_dms": "3° 47' 35.772\" N",
+        "baris_sumber": 146,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 146",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Sawit Seberang/Mekar Sawit"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.2724169,
+          3.79327
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-049",
+      "properties": {
+        "id": "THS-049",
+        "nama": "Area Sekolah (SDN 056624 Alur Gadung)",
+        "kab_kota": "Langkat",
+        "kecamatan": "Sawit Seberang",
+        "desa": "Alur Gadung",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 19' 1.996\" E",
+        "y_dms": "3° 49' 52.604\" N",
+        "baris_sumber": 149,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 149",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Sawit Seberang/Alur Gadung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.3172211,
+          3.8312789
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-050",
+      "properties": {
+        "id": "THS-050",
+        "nama": "Masjid (Al-Amin / Titik 3)",
+        "kab_kota": "Langkat",
+        "kecamatan": "Sawit Seberang",
+        "desa": "Seliitur Tasik",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 13' 0.948\" E",
+        "y_dms": "3° 45' 7.459\" N",
+        "baris_sumber": 154,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 154",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Sawit Seberang/Sei Litur Tasik"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.21693,
+          3.7520719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-051",
+      "properties": {
+        "id": "THS-051",
+        "nama": "SD Negeri 057239",
+        "kab_kota": "Langkat",
+        "kecamatan": "Besitang",
+        "desa": "Sekoci",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 9' 59.586\" E",
+        "y_dms": "4° 0' 24.840\" N",
+        "baris_sumber": 155,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 155",
+        "dalam_poligon": false,
+        "poligon_desa": "Langkat/Besitang/Sekoci",
+        "catatan": "koordinat di luar poligon Langkat/Besitang/Sekoci; aktual Langkat/Besitang/Pekan Besitang"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.1665517,
+          4.0069
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-052",
+      "properties": {
+        "id": "THS-052",
+        "nama": "Area Fasilitas Umum / Halaman Terbuka",
+        "kab_kota": "Langkat",
+        "kecamatan": "Besitang",
+        "desa": "Bukit Mas",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 8' 9.773\" E",
+        "y_dms": "3° 59' 6.425\" N",
+        "baris_sumber": 158,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 158",
+        "dalam_poligon": true,
+        "poligon_desa": "Langkat/Besitang/Bukit Mas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.1360481,
+          3.9851181
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-053",
+      "properties": {
+        "id": "THS-053",
+        "nama": "Kantor Lurah Pekan Kuala",
+        "kab_kota": "Langkat",
+        "kecamatan": "Kuala",
+        "desa": "Pekan Kuala",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 23' 7.199\" E",
+        "y_dms": "3° 31' 39.497\" N",
+        "baris_sumber": 161,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 161",
+        "dalam_poligon": false,
+        "poligon_desa": "Langkat/Kuala/Pekan Kuala",
+        "catatan": "koordinat di luar poligon Langkat/Kuala/Pekan Kuala; aktual Langkat/Kuala/Bekiung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.3853331,
+          3.5276381
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-054",
+      "properties": {
+        "id": "THS-054",
+        "nama": "Kantor Desa (Perk. Bukit Lawang)",
+        "kab_kota": "Langkat",
+        "kecamatan": "Bahorok",
+        "desa": "Perkebunan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 7' 29.561\" E",
+        "y_dms": "3° 33' 5.195\" N",
+        "baris_sumber": 164,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 164",
+        "dalam_poligon": null,
+        "poligon_desa": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.1248781,
+          3.5514431
+        ]
+      }
     }
-  ]
+  ],
+  "sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+  "catatan": "Titik dari kolom 'Titik yang Ditetapkan untuk Rencana Penempatan Sirine' (I/J/K). Koordinat diubah dari DMS ke WGS84. Baris tanpa koordinat sah tidak disertakan. Override eksplisit: Badak Bejuang / Jl. Orangutan → IPAL/pasar (lihat skipped)."
 }
