@@ -9,7 +9,7 @@
   buffer Tahap II dihitung di UTM 47N (EPSG:32647), resolution=24.
 - Tambahan Tapanuli Utara dari Paparan Rakor 13 calon desa: hanya desa yang
   tidak ada sama sekali di lembar Lokasi Tahap II, di kantor kepala desa/lurah
-  yang koordinatnya bersumber (bukan sentroid) dan lolos cek poligon HDX.
+  yang koordinatnya bersumber (bukan sentroid) dan lolos cek poligon HDX, atau override_hdx yang disetujui secara eksplisit.
 
 Keluaran:
   data/v2/sirine.geojson
@@ -186,9 +186,14 @@ def muat_rakor(jalur: Path, adm: dict, id_awal: int):
             raise SystemExit(
                 f"Poligon HDX tidak ketemu: {item['wadmkk']}/{item['hdx_adm3']}/{item['hdx_adm4']}"
             )
-        if not geom.contains(Point(lon, lat)):
+        di_dalam = geom.contains(Point(lon, lat))
+        if not di_dalam and not item.get("override_hdx"):
             raise SystemExit(
                 f"Titik rakor di luar poligon HDX {item['hdx_adm3']}/{item['hdx_adm4']}: {lat},{lon}"
+            )
+        if not di_dalam and item.get("override_hdx") and not item.get("catatan"):
+            raise SystemExit(
+                f"Override HDX tanpa catatan: {item['wadmkc']}/{item['wadmkd']}"
             )
         identitas = f"SRN-T2-{id_awal + offset:03d}"
         properti = {
@@ -211,6 +216,10 @@ def muat_rakor(jalur: Path, adm: dict, id_awal: int):
             "sumber_koordinat": item.get("sumber_koordinat") or "",
             "tahap": "Tahap II",
         }
+        if item.get("catatan"):
+            properti["catatan"] = item["catatan"]
+        if item.get("override_hdx"):
+            properti["override_hdx"] = True
         titik.append(
             {
                 "type": "Feature",

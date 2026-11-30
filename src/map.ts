@@ -336,6 +336,7 @@ function popupHtml(properties: Record<string, unknown>, coordinates: [number, nu
   if (properties.sumber) baris.push(["Sumber", String(properties.sumber)]);
   if (properties.confidence) baris.push(["Kepercayaan", String(properties.confidence)]);
   if (properties.sumber_koordinat) baris.push(["Sumber koordinat", String(properties.sumber_koordinat)]);
+  if (properties.catatan) baris.push(["Catatan", String(properties.catatan)]);
   if (properties.jenis === "sirine" && properties.cakupan_tercover != null) {
     baris.push(
       ["Penduduk tercover", formatBulat(Number(properties.cakupan_tercover))],

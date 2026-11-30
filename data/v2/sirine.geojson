@@ -7288,6 +7288,72 @@
           2.3328625
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-070",
+      "properties": {
+        "id": "SRN-T2-070",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Utara",
+        "wadmkk_tampil": "Tapanuli Utara",
+        "wadmkc": "Siatas Barita",
+        "wadmkd": "Sitompul",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Kepala Desa Sitompul (foto geotag Wikimedia Commons)",
+        "lokasi": "Kantor Kepala Desa Sitompul (foto geotag Wikimedia Commons)",
+        "x_dms": "98° 59' 51.652\" E",
+        "y_dms": "1° 59' 30.199\" N",
+        "status": "usulan_studi",
+        "status_sumber": "Paparan Rakor 13 calon desa",
+        "sumber": "Paparan Rakor 13 calon desa",
+        "confidence": "tinggi",
+        "sumber_koordinat": "Wikimedia Commons File:Desa Sitompul, Siatas Barita, Tapanuli Utara.jpg (CC BY-SA 4.0, Christian Advs Sltg, 19 Apr 2018). Deskripsi berkas: Office of Sitompul. GPS EXIF 1.991722, 98.997681. Foto menampilkan papan Kantor Kepala Desa Desa Sitompul Kec. Siatas Barita. Titik di luar poligon HDX Sitompul (ID1205061003); menurut HDX jatuh di Kelurahan Parbubu Pea, Kec. Tarutung, sekitar 1,6 km di barat poligon. Override disetujui Putra 30 Nov 2026.",
+        "tahap": "Tahap II",
+        "catatan": "Di luar batas desa HDX (jatuh di Parbubu Pea); disetujui Putra 30 Nov 2026",
+        "override_hdx": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.997681,
+          1.991722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-071",
+      "properties": {
+        "id": "SRN-T2-071",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Utara",
+        "wadmkk_tampil": "Tapanuli Utara",
+        "wadmkc": "Purbatua",
+        "wadmkd": "Sibulan-bulan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Desa Sibulanbulan (plus code M5C4+V7R)",
+        "lokasi": "Kantor Desa Sibulanbulan (plus code M5C4+V7R)",
+        "x_dms": "99° 9' 20.306\" E",
+        "y_dms": "1° 40' 20.055\" N",
+        "status": "usulan_studi",
+        "status_sumber": "Paparan Rakor 13 calon desa",
+        "sumber": "Paparan Rakor 13 calon desa",
+        "confidence": "sedang",
+        "sumber_koordinat": "Listing publik Kantor Desa Sibulanbulan, plus code M5C4+V7R. Plus code diverifikasi Open Location Code menjadi 6MHXM5C4+V7R, pusat sel 1.6722375, 99.15564063. Titik di luar poligon HDX Sibulan Bulan; menurut HDX jatuh di Desa Sidua Bahal, Kec. Purbatua, sekitar 2,1 km di utara poligon. Override disetujui Putra 30 Nov 2026.",
+        "tahap": "Tahap II",
+        "catatan": "Di luar batas desa HDX (jatuh di Sidua Bahal); disetujui Putra 30 Nov 2026",
+        "override_hdx": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.15564063,
+          1.6722375
+        ]
+      }
     }
   ]
 }
