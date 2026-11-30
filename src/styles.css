@@ -627,3 +627,11 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
 #radio-tabel tbody tr.terpilih { background: #eef2ff; }
 #radio-tabel td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .radio-tabel-kartu .tabel-bungkus { max-height: 520px; overflow: auto; }
+.radio-rpt-ikon { background: #6A1B9A; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #6A1B9A; }
+.radio-garis.titik { border-top-style: dotted; }
+.radio-tog { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.radio-setelah { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; }
+#radio-rpt-tabel tbody tr[data-rpt] { cursor: pointer; }
+#radio-rpt-tabel tbody tr[data-rpt]:hover { background: #f6f7fb; }
+#radio-rpt-tabel td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.radio-sisa td { color: #b45309; font-size: 12px; }

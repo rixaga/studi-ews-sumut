@@ -70,6 +70,61 @@ interface BerkasRadio {
   tanpa_koordinat: Omit<Link, "jarak_km" | "profil" | "status">[];
 }
 
+interface Hop {
+  jarak_km: number;
+  fresnel_min: number;
+  lintasan: "los_bersih" | "los_sebagian" | "terhalang";
+  redaman_andal_db: number;
+  daya_terima_dbm: number;
+  margin_db: number;
+  status: Status;
+  elevasi_a_m: number;
+  elevasi_b_m: number;
+  profil: [number, number][];
+}
+
+interface Repeater {
+  id: string;
+  lat: number;
+  lon: number;
+  elevasi_m: number;
+  induk: string;
+  hop_induk: Hop;
+  sirine: Record<string, Hop>;
+  peran: string;
+}
+
+interface KabRepeater {
+  kab_kota: string;
+  bpbd_id: string;
+  link_bermasalah: string[];
+  repeater: Repeater[];
+  belum_terlayani: string[];
+}
+
+interface NaikAntena {
+  id: string;
+  kab_kota: string;
+  tinggi_bpbd_m: number;
+  tinggi_sirine_m: number;
+  margin_db: number;
+  fresnel_min: number;
+}
+
+interface BerkasRepeater {
+  tinggi_repeater_m: number;
+  maks_repeater_per_kab: number;
+  aturan: string;
+  naikkan_antena: NaikAntena[];
+  kabupaten: KabRepeater[];
+}
+
+type Solusi =
+  | { jenis: "repeater"; rpt: Repeater; hop: Hop }
+  | { jenis: "naik"; naik: NaikAntena }
+  | { jenis: "belum" }
+  | { jenis: "tidak_perlu" };
+
 const WARNA: Record<Status, string> = {
   baik: "#2E7D32",
   marginal: "#F9A825",
@@ -101,7 +156,38 @@ function el<T extends HTMLElement>(sel: string): T | null {
   return document.querySelector<T>(sel);
 }
 
+function solusi(l: Link): Solusi {
+  if (l.status === "baik" || l.status === "satu_lokasi") return { jenis: "tidak_perlu" };
+  if (!rep) return { jenis: "belum" };
+  const n = rep.naikkan_antena.find((x) => x.id === l.id);
+  if (n) return { jenis: "naik", naik: n };
+  for (const k of rep.kabupaten)
+    for (const r of k.repeater) if (r.sirine[l.id]) return { jenis: "repeater", rpt: r, hop: r.sirine[l.id] };
+  return { jenis: "belum" };
+}
+
+function semuaRepeater(): Repeater[] {
+  return rep ? rep.kabupaten.flatMap((k) => k.repeater) : [];
+}
+
+function kabRepeater(r: Repeater): string {
+  return rep?.kabupaten.find((k) => k.repeater.includes(r))?.kab_kota ?? "";
+}
+
+function teksSolusi(l: Link): string {
+  const s = solusi(l);
+  if (s.jenis === "tidak_perlu") return "—";
+  if (s.jenis === "naik")
+    return s.naik.tinggi_bpbd_m !== data?.asumsi.tinggi_bpbd_m
+      ? `Tinggikan antena BPBD ke ${s.naik.tinggi_bpbd_m} m`
+      : `Tinggikan tiang sirine ke ${s.naik.tinggi_sirine_m} m`;
+  if (s.jenis === "repeater") return `Lewat ${s.rpt.id} (margin ${angka(s.hop.margin_db)} dB)`;
+  return "Belum ada solusi, perlu survei";
+}
+
 let data: BerkasRadio | null = null;
+let rep: BerkasRepeater | null = null;
+let tampilRepeater = true;
 let peta: maplibregl.Map | null = null;
 let petaSiap = false;
 let terpilih: string | null = null;
@@ -140,9 +226,19 @@ function gambarRingkas(list: Link[]) {
   const tanpa = data.tanpa_koordinat.filter((t) => !kab || t.kab_kota === kab).length;
   const kartu = (s: Status) =>
     `<div class="radio-angka" style="--w:${WARNA[s]}"><p class="v3-angka v3-angka-kecil">${hitung(s)}</p><p class="v3-angka-catatan">${LABEL[s]}</p></div>`;
+  const bermasalah = list.filter((l) => !["baik", "satu_lokasi"].includes(l.status));
+  const viaRpt = bermasalah.filter((l) => solusi(l).jenis === "repeater").length;
+  const viaNaik = bermasalah.filter((l) => solusi(l).jenis === "naik").length;
+  const belum = bermasalah.filter((l) => solusi(l).jenis === "belum").length;
+  const nRpt = semuaRepeater().filter((r) => !kab || kabRepeater(r) === kab).length;
   node.innerHTML =
     (["baik", "marginal", "lemah", "gagal"] as Status[]).map(kartu).join("") +
-    `<div class="radio-angka" style="--w:#9e9e9e"><p class="v3-angka v3-angka-kecil">${tanpa}</p><p class="v3-angka-catatan">Belum ada koordinat</p></div>`;
+    `<div class="radio-angka" style="--w:#9e9e9e"><p class="v3-angka v3-angka-kecil">${tanpa}</p><p class="v3-angka-catatan">Belum ada koordinat</p></div>` +
+    (rep
+      ? `<p class="radio-setelah"><strong>Dengan rekomendasi:</strong> ${nRpt} repeater melayani ${viaRpt} link, ` +
+        `${viaNaik} link cukup dengan menaikkan antena, ${belum} link belum ada solusi. ` +
+        `Link yang tadinya Baik tetap langsung ke BPBD.</p>`
+      : "");
 }
 
 function gambarTabel(list: Link[]) {
@@ -160,6 +256,7 @@ function gambarTabel(list: Link[]) {
         <td class="num">${l.fresnel_min == null ? "—" : angka(l.fresnel_min, 2)}</td>
         <td class="num">${angka(l.margin_db, 1)}</td>
         <td><span class="pil" style="background:${WARNA[l.status]}22;color:${WARNA[l.status]}">${LABEL[l.status]}</span></td>
+        <td>${escapeHtml(teksSolusi(l))}</td>
       </tr>`,
     )
     .join("");
@@ -185,7 +282,13 @@ function geojsonLink(list: Link[]) {
         return {
           type: "Feature" as const,
           id: l.id,
-          properties: { id: l.id, status: l.status, warna: WARNA[l.status], gagal: l.status === "gagal" ? 1 : 0 },
+          properties: {
+            id: l.id,
+            status: l.status,
+            warna: WARNA[l.status],
+            gagal: l.status === "gagal" ? 1 : 0,
+            via: solusi(l).jenis === "repeater" ? 1 : 0,
+          },
           geometry: { type: "LineString" as const, coordinates: [[b.lon, b.lat], [l.lon, l.lat]] },
         };
       }),
@@ -198,6 +301,45 @@ function geojsonLink(list: Link[]) {
         geometry: { type: "Point" as const, coordinates: [l.lon, l.lat] },
       })),
     },
+    repeater: (() => {
+      const kab = el<HTMLSelectElement>("#radio-kab")?.value ?? "";
+      const rs = semuaRepeater().filter((r) => !kab || kabRepeater(r) === kab);
+      const posisi = new Map<string, [number, number]>(data!.bpbd.map((b) => [b.id, [b.lon, b.lat]]));
+      for (const r of semuaRepeater()) posisi.set(r.id, [r.lon, r.lat]);
+      const idTampil = new Set(list.map((l) => l.id));
+      return {
+        titik: {
+          type: "FeatureCollection" as const,
+          features: rs.map((r) => ({
+            type: "Feature" as const,
+            properties: { id: r.id, label: r.id.replace("RPT-", "") },
+            geometry: { type: "Point" as const, coordinates: [r.lon, r.lat] },
+          })),
+        },
+        garis: {
+          type: "FeatureCollection" as const,
+          features: [
+            ...rs.map((r) => ({
+              type: "Feature" as const,
+              properties: { id: r.id, jenis: "tulang" },
+              geometry: { type: "LineString" as const, coordinates: [posisi.get(r.induk)!, [r.lon, r.lat]] },
+            })),
+            ...rs.flatMap((r) =>
+              Object.keys(r.sirine)
+                .filter((sid) => idTampil.has(sid))
+                .map((sid) => {
+                  const l = data!.link.find((x) => x.id === sid)!;
+                  return {
+                    type: "Feature" as const,
+                    properties: { id: sid, jenis: "layanan" },
+                    geometry: { type: "LineString" as const, coordinates: [[r.lon, r.lat], [l.lon, l.lat]] },
+                  };
+                }),
+            ),
+          ],
+        },
+      };
+    })(),
     bpbd: {
       type: "FeatureCollection" as const,
       features: data!.bpbd.map((b) => ({
@@ -214,6 +356,9 @@ function perbaruiPeta(list: Link[], paskan: boolean) {
   const gj = geojsonLink(list);
   (peta.getSource("radio-garis") as maplibregl.GeoJSONSource).setData(gj.garis);
   (peta.getSource("radio-titik") as maplibregl.GeoJSONSource).setData(gj.titik);
+  (peta.getSource("radio-rpt") as maplibregl.GeoJSONSource).setData(gj.repeater.titik);
+  (peta.getSource("radio-rpt-garis") as maplibregl.GeoJSONSource).setData(gj.repeater.garis);
+  aturLapisRepeater();
   peta.setFilter("radio-terpilih", ["==", ["get", "id"], terpilih ?? ""]);
   if (paskan && list.length) {
     const bmap = new Map(data!.bpbd.map((b) => [b.id, b]));
@@ -225,6 +370,17 @@ function perbaruiPeta(list: Link[], paskan: boolean) {
     }
     peta.fitBounds(b, { padding: 48, maxZoom: 12, duration: 600 });
   }
+}
+
+function aturLapisRepeater() {
+  if (!peta || !petaSiap) return;
+  const tampak = tampilRepeater ? "visible" : "none";
+  for (const id of ["radio-rpt", "radio-rpt-label", "radio-rpt-tulang", "radio-rpt-layanan"])
+    peta.setLayoutProperty(id, "visibility", tampak);
+  // Saat repeater tampil, garis langsung untuk link yang sudah lewat repeater disembunyikan.
+  const dasar: maplibregl.FilterSpecification = tampilRepeater ? ["==", ["get", "via"], 0] : ["has", "id"];
+  peta.setFilter("radio-garis-utuh", ["all", ["==", ["get", "gagal"], 0], dasar]);
+  peta.setFilter("radio-garis-gagal", ["all", ["==", ["get", "gagal"], 1], dasar]);
 }
 
 function buatPeta() {
@@ -270,6 +426,22 @@ function buatPeta() {
       filter: ["==", ["get", "gagal"], 1],
       paint: { "line-color": ["get", "warna"], "line-width": 2.4, "line-dasharray": [2, 1.5] },
     });
+    m.addSource("radio-rpt", { type: "geojson", data: gj.repeater.titik });
+    m.addSource("radio-rpt-garis", { type: "geojson", data: gj.repeater.garis });
+    m.addLayer({
+      id: "radio-rpt-tulang",
+      type: "line",
+      source: "radio-rpt-garis",
+      filter: ["==", ["get", "jenis"], "tulang"],
+      paint: { "line-color": "#6A1B9A", "line-width": 3.2, "line-opacity": 0.9 },
+    });
+    m.addLayer({
+      id: "radio-rpt-layanan",
+      type: "line",
+      source: "radio-rpt-garis",
+      filter: ["==", ["get", "jenis"], "layanan"],
+      paint: { "line-color": "#2E7D32", "line-width": 2, "line-dasharray": [1, 1.2] },
+    });
     m.addLayer({
       id: "radio-titik",
       type: "circle",
@@ -292,6 +464,31 @@ function buatPeta() {
         "circle-stroke-width": 2,
       },
     });
+    m.addLayer({
+      id: "radio-rpt",
+      type: "circle",
+      source: "radio-rpt",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 6, 12, 10],
+        "circle-color": "#6A1B9A",
+        "circle-stroke-color": "#fff",
+        "circle-stroke-width": 2,
+      },
+    });
+    m.addLayer({
+      id: "radio-rpt-label",
+      type: "symbol",
+      source: "radio-rpt",
+      minzoom: 7,
+      layout: { "text-field": ["get", "label"], "text-size": 11, "text-offset": [0, 1.2], "text-anchor": "top" },
+      paint: { "text-color": "#6A1B9A", "text-halo-color": "#fff", "text-halo-width": 1.5 },
+    });
+    m.on("click", "radio-rpt", (e) => {
+      const id = e.features?.[0]?.properties?.id as string | undefined;
+      if (id) pilihRepeater(id, false);
+    });
+    m.on("mouseenter", "radio-rpt", () => (m.getCanvas().style.cursor = "pointer"));
+    m.on("mouseleave", "radio-rpt", () => (m.getCanvas().style.cursor = ""));
     m.addLayer({
       id: "radio-bpbd-label",
       type: "symbol",
@@ -322,15 +519,52 @@ function buatPeta() {
 }
 
 /** Profil medan dengan garis pandang dan batas 60% zona Fresnel pertama. */
+interface ProfilMasuk {
+  label: string;
+  jarak_km: number;
+  profil: [number, number][];
+  elev_a: number;
+  elev_b: number;
+  h_a: number;
+  h_b: number;
+  status: Status;
+  fresnel_min: number | null;
+  penghalang_km?: number;
+  penghalang_elev_m?: number;
+  warna_a: string;
+  warna_b: string;
+  nama_a: string;
+}
+
 function gambarProfil(l: Link) {
+  if (!data) return;
+  gambarProfilUmum({
+    label: l.id,
+    jarak_km: l.jarak_km,
+    profil: l.profil,
+    elev_a: l.elevasi_bpbd_m,
+    elev_b: l.elevasi_sirine_m,
+    h_a: data.asumsi.tinggi_bpbd_m,
+    h_b: data.asumsi.tinggi_sirine_m,
+    status: l.status,
+    fresnel_min: l.fresnel_min,
+    penghalang_km: l.penghalang_km,
+    penghalang_elev_m: l.penghalang_elev_m,
+    warna_a: "#0D47A1",
+    warna_b: "#1c1c1f",
+    nama_a: "BPBD",
+  });
+}
+
+function gambarProfilUmum(l: ProfilMasuk) {
   const node = el<HTMLElement>("#radio-profil");
   if (!node || !data) return;
   const a = data.asumsi;
   const D = l.jarak_km * 1000;
   const lam = 299.792458 / a.frekuensi_mhz;
   const Re = 6371000 * a.faktor_k;
-  const z1 = l.elevasi_bpbd_m + a.tinggi_bpbd_m;
-  const z2 = l.elevasi_sirine_m + a.tinggi_sirine_m;
+  const z1 = l.elev_a + l.h_a;
+  const z2 = l.elev_b + l.h_b;
   // Lengkung bumi dimasukkan ke medan supaya garis pandang tetap lurus.
   const medan = l.profil.map(([dk, z]) => {
     const d = dk * 1000;
@@ -369,16 +603,16 @@ function gambarProfil(l: Link) {
           return `<circle cx="${sx(l.penghalang_km!)}" cy="${sy(y)}" r="5" fill="#C62828" stroke="#fff" stroke-width="1.5"><title>Titik paling menghalangi: km ${angka(l.penghalang_km, 2)}, ${angka(l.penghalang_elev_m, 0)} m</title></circle>`;
         })()
       : "";
-  node.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="radio-svg" role="img" aria-label="Profil medan ${escapeHtml(l.id)}">
+  node.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="radio-svg" role="img" aria-label="Profil medan ${escapeHtml(l.label)}">
     ${gridY.map((y) => `<line x1="${P.l}" x2="${W - P.r}" y1="${sy(y)}" y2="${sy(y)}" stroke="#eceef3"/><text x="${P.l - 6}" y="${sy(y) + 4}" text-anchor="end" class="ax">${Math.round(y)}</text>`).join("")}
     ${ticksX.map((x) => `<text x="${sx(x)}" y="${H - P.b + 16}" text-anchor="middle" class="ax">${angka(x, x < 10 ? 1 : 0)}</text>`).join("")}
-    <text x="${(W + P.l) / 2}" y="${H - 4}" text-anchor="middle" class="ax">jarak dari BPBD (km)</text>
+    <text x="${(W + P.l) / 2}" y="${H - 4}" text-anchor="middle" class="ax">jarak dari ${escapeHtml(l.nama_a)} (km)</text>
     <text x="12" y="${(H - P.b) / 2}" transform="rotate(-90 12 ${(H - P.b) / 2})" text-anchor="middle" class="ax">elevasi (m)</text>
     <path d="${area}" fill="#a1887f" fill-opacity="0.55" stroke="#6d4c41" stroke-width="1"/>
     <path d="${garisF}" fill="none" stroke="${warna}" stroke-width="1.2" stroke-dasharray="4 3"/>
     <line x1="${sx(0)}" y1="${sy(z1)}" x2="${sx(xMax)}" y2="${sy(z2)}" stroke="${warna}" stroke-width="2"/>
-    <line x1="${sx(0)}" y1="${sy(l.elevasi_bpbd_m)}" x2="${sx(0)}" y2="${sy(z1)}" stroke="#0D47A1" stroke-width="3"/>
-    <line x1="${sx(xMax)}" y1="${sy(l.elevasi_sirine_m)}" x2="${sx(xMax)}" y2="${sy(z2)}" stroke="#1c1c1f" stroke-width="3"/>
+    <line x1="${sx(0)}" y1="${sy(l.elev_a)}" x2="${sx(0)}" y2="${sy(z1)}" stroke="${l.warna_a}" stroke-width="3"/>
+    <line x1="${sx(xMax)}" y1="${sy(l.elev_b)}" x2="${sx(xMax)}" y2="${sy(z2)}" stroke="${l.warna_b}" stroke-width="3"/>
     ${hal}
   </svg>
   <p class="hint">Cokelat: permukaan DSM ditambah lengkung bumi (k = ${angka(a.faktor_k, 2)}). Garis tegas: garis pandang antena ke antena. Garis putus: batas bawah 60% zona Fresnel pertama. Titik merah: penghalang terbesar.</p>`;
@@ -404,8 +638,93 @@ function gambarDetail(l: Link) {
     ["Margin terhadap sensitivitas", `${angka(l.margin_db)} dB`],
     ["Asal titik", l.asal_titik],
   ];
+  baris.push(["Solusi rekomendasi", teksSolusi(l)]);
   if (l.catatan) baris.push(["Catatan data", l.catatan]);
   dl.innerHTML = baris.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join("");
+}
+
+function catatanRepeater(r: Repeater): string {
+  const c: string[] = [];
+  if (r.induk.startsWith("KBPBD") && r.hop_induk.jarak_km <= 2)
+    c.push("Dekat kantor BPBD: bisa diganti menara lebih tinggi di kompleks BPBD.");
+  if (r.elevasi_m >= 1000) c.push("Puncak tinggi: cek akses jalan, listrik, status kawasan hutan.");
+  if (r.peran === "perantara") c.push("Hanya perantara ke repeater kedua.");
+  if (!r.induk.startsWith("KBPBD")) c.push(`Tersambung lewat ${r.induk}.`);
+  return c.join(" ") || "—";
+}
+
+function gambarTabelRepeater() {
+  const isi = el<HTMLElement>("#radio-rpt-isi");
+  if (!isi || !rep) return;
+  const kab = el<HTMLSelectElement>("#radio-kab")?.value ?? "";
+  const baris = rep.kabupaten.filter((k) => !kab || k.kab_kota === kab);
+  isi.innerHTML = baris
+    .flatMap((k) => {
+      const tr = k.repeater.map(
+        (r) => `<tr data-rpt="${r.id}">
+          <td>${escapeHtml(r.id)}</td>
+          <td>${escapeHtml(k.kab_kota)}</td>
+          <td class="num">${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}</td>
+          <td class="num">${angka(r.elevasi_m, 0)}</td>
+          <td>${escapeHtml(r.induk)} · ${angka(r.hop_induk.jarak_km, 1)} km · ${angka(r.hop_induk.margin_db)} dB</td>
+          <td>${Object.keys(r.sirine).length ? escapeHtml(Object.keys(r.sirine).join(", ")) : "—"}</td>
+          <td>${escapeHtml(catatanRepeater(r))}</td>
+        </tr>`,
+      );
+      if (k.belum_terlayani.length)
+        tr.push(`<tr class="radio-sisa"><td colspan="7">${escapeHtml(k.kab_kota)}: belum terlayani dengan ≤ ${rep!.maks_repeater_per_kab} repeater — ${escapeHtml(k.belum_terlayani.join(", "))}</td></tr>`);
+      return tr;
+    })
+    .join("");
+  const naik = rep.naikkan_antena.filter((n) => !kab || n.kab_kota === kab);
+  const nk = el<HTMLElement>("#radio-naik");
+  if (nk)
+    nk.textContent = naik.length
+      ? `Cukup menaikkan antena: ${naik.map((n) => `${n.id} (BPBD ${n.tinggi_bpbd_m} m, sirine ${n.tinggi_sirine_m} m, margin ${angka(n.margin_db)} dB)`).join("; ")}.`
+      : "";
+  const at = el<HTMLElement>("#radio-rpt-aturan");
+  if (at) at.textContent = `Menara repeater ${angka(rep.tinggi_repeater_m, 0)} m, antena omni. ${rep.aturan}`;
+}
+
+function pilihRepeater(id: string, terbang: boolean) {
+  if (!data || !rep) return;
+  const r = semuaRepeater().find((x) => x.id === id);
+  if (!r) return;
+  const induk = data.bpbd.find((b) => b.id === r.induk);
+  const indukR = semuaRepeater().find((x) => x.id === r.induk);
+  const tinggiR = rep.tinggi_repeater_m;
+  gambarProfilUmum({
+    label: r.id,
+    jarak_km: r.hop_induk.jarak_km,
+    profil: r.hop_induk.profil,
+    elev_a: r.hop_induk.elevasi_a_m,
+    elev_b: r.hop_induk.elevasi_b_m,
+    h_a: induk ? data.asumsi.tinggi_bpbd_m : tinggiR,
+    h_b: tinggiR,
+    status: r.hop_induk.status,
+    fresnel_min: r.hop_induk.fresnel_min,
+    warna_a: induk ? "#0D47A1" : "#6A1B9A",
+    warna_b: "#6A1B9A",
+    nama_a: induk ? "BPBD" : r.induk,
+  });
+  const judul = el<HTMLElement>("#radio-profil-judul");
+  const sub = el<HTMLElement>("#radio-profil-sub");
+  const dl = el<HTMLElement>("#radio-detail");
+  if (judul) judul.textContent = `${r.id} · ${induk?.nama ?? indukR?.id ?? r.induk} → repeater`;
+  if (sub) sub.innerHTML = `<span class="pil" style="background:#6A1B9A22;color:#6A1B9A">Repeater</span>`;
+  if (dl) {
+    const baris: [string, string][] = [
+      ["Kab/Kota", kabRepeater(r)],
+      ["Koordinat", `${r.lat.toFixed(6)}, ${r.lon.toFixed(6)}`],
+      ["Elevasi tanah (DSM)", `${angka(r.elevasi_m, 0)} m, menara ${angka(tinggiR, 0)} m`],
+      ["Lompatan ke induk", `${angka(r.hop_induk.jarak_km, 2)} km · Fresnel ${angka(r.hop_induk.fresnel_min, 2)} · margin ${angka(r.hop_induk.margin_db)} dB`],
+      ["Sirine dilayani", Object.entries(r.sirine).map(([k, h]) => `${k} (${angka(h.jarak_km, 1)} km, ${angka(h.margin_db)} dB)`).join("; ") || "—"],
+      ["Catatan", catatanRepeater(r)],
+    ];
+    dl.innerHTML = baris.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join("");
+  }
+  if (peta && petaSiap && terbang) peta.flyTo({ center: [r.lon, r.lat], zoom: Math.max(peta.getZoom(), 10) });
+  el<HTMLElement>(".radio-profil-kartu")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function pilih(id: string, terbang: boolean) {
@@ -435,6 +754,7 @@ function segarkan(paskan: boolean) {
   const list = saringan();
   gambarRingkas(list);
   gambarTabel(list);
+  gambarTabelRepeater();
   perbaruiPeta(list, paskan);
 }
 
@@ -443,6 +763,12 @@ async function muat() {
   const r = await fetch(asset("data/v2/radio/link_radio.json"));
   if (!r.ok) throw new Error(`Gagal memuat analisis radio (${r.status})`);
   data = (await r.json()) as BerkasRadio;
+  try {
+    const rr = await fetch(asset("data/v2/radio/repeater_radio.json"));
+    if (rr.ok) rep = (await rr.json()) as BerkasRepeater;
+  } catch {
+    rep = null;
+  }
   const kab = el<HTMLSelectElement>("#radio-kab");
   if (kab) {
     const nama = [...new Set(data.link.map((l) => l.kab_kota).concat(data.tanpa_koordinat.map((t) => t.kab_kota)))].sort();
@@ -493,6 +819,14 @@ export function pasangRadio() {
 
   el<HTMLSelectElement>("#radio-kab")?.addEventListener("change", () => segarkan(true));
   el<HTMLSelectElement>("#radio-status")?.addEventListener("change", () => segarkan(true));
+  el<HTMLInputElement>("#radio-tog-rpt")?.addEventListener("change", (e) => {
+    tampilRepeater = (e.target as HTMLInputElement).checked;
+    aturLapisRepeater();
+  });
+  el<HTMLElement>("#radio-rpt-isi")?.addEventListener("click", (e) => {
+    const tr = (e.target as HTMLElement).closest<HTMLTableRowElement>("tr[data-rpt]");
+    if (tr?.dataset.rpt) pilihRepeater(tr.dataset.rpt, true);
+  });
   el<HTMLElement>("#radio-tabel-isi")?.addEventListener("click", (e) => {
     const tr = (e.target as HTMLElement).closest<HTMLTableRowElement>("tr[data-id]");
     if (tr?.dataset.id) pilih(tr.dataset.id, true);
