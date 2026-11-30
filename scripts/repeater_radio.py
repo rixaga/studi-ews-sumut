@@ -40,12 +40,13 @@ LINK = ROOT / "data/v2/radio/link_radio.json"
 ADM2 = ROOT / "data/wilayah/adm2_kab.geojson"
 KELUARAN = ROOT / "data/v2/radio/repeater_radio.json"
 
-TINGGI_REPEATER_M = 30.0
+TINGGI_REPEATER_M = 20.0
 MAKS_REPEATER = 2
 PENALTI_ELEV_M = 400.0   # tiap 400 m elevasi "senilai" satu sirine
 MAKS_BPBD_M = 20         # batas wajar menara triangle BPBD bila ditinggikan
 MAKS_SIRINE_M = 25       # batas wajar tiang sirine bila ditinggikan
-PENALTI_JARAK_KM = 25.0  # tiap 25 km lompatan ke induk "senilai" satu sirine
+PENALTI_JARAK_KM = 25.0
+VERIFIKASI_TERATAS = 40   # kombinasi teratas yang diverifikasi ITM  # tiap 25 km lompatan ke induk "senilai" satu sirine
 STEP_CEPAT_M = 60.0
 
 
@@ -182,20 +183,15 @@ def pilih_repeater(dem, bpbd, sirine, poligon):
         # Jumlah sirine terlayani didahulukan; elevasi dan jarak hanya pemecah seri.
         return (len(cov), -(sum(zs) / PENALTI_ELEV_M + km / PENALTI_JARAK_KM))
 
-    terbaik = None  # (skor, rencana)
+    semua = []  # (skor, rencana)
     for a in pelayan:
         if a["ok_b"]:
-            sk = skor(a["cak"], [a["z"]], a["d_b"])
-            if not terbaik or sk > terbaik[0]:
-                terbaik = (sk, [(a, "BPBD")])
-    pool = {id(c): c for c in pelayan + perantara}.values()
-    pool = list(pool)
+            semua.append((skor(a["cak"], [a["z"]], a["d_b"]), [(a, "BPBD")]))
+    pool = list({id(c): c for c in pelayan + perantara}.values())
     for i, a in enumerate(pool):
         for b in pool[i + 1:]:
             cov = a["cak"] | b["cak"]
             if not cov:
-                continue
-            if terbaik and len(cov) < terbaik[0][0]:
                 continue
             ab = None
             for x, y in ((a, b), (b, a)):
@@ -204,39 +200,60 @@ def pilih_repeater(dem, bpbd, sirine, poligon):
                 if y["ok_b"]:
                     rencana, km = [(x, "BPBD"), (y, "BPBD")], x["d_b"] + y["d_b"]
                 else:
-                    d_xy = ar.jarak_m(*x["pos"], *y["pos"]) / 1000
                     if not lolos_cepat(dem, x["pos"], y["pos"], hr, hr)[0]:
                         continue
-                    rencana, km = [(x, "BPBD"), (y, 0)], x["d_b"] + d_xy
+                    rencana, km = [(x, "BPBD"), (y, 0)], x["d_b"] + ar.jarak_m(*x["pos"], *y["pos"]) / 1000
                 sk = skor(cov, [x["z"], y["z"]], km)
                 if not ab or sk > ab[0]:
                     ab = (sk, rencana)
-            if ab and (not terbaik or ab[0] > terbaik[0]):
-                terbaik = ab
+            if ab:
+                semua.append(ab)
+    semua.sort(key=lambda x: x[0], reverse=True)
+
+    def wujudkan(rencana):
+        hasil, sisa = [], {s[0] for s in sirine}
+        for no, (c, induk) in enumerate(rencana, start=1):
+            if induk == "BPBD":
+                hop = verifikasi_itm(dem, bpos, c["pos"], hb, hr)
+                nama_induk = "BPBD"
+            else:
+                hop = verifikasi_itm(dem, rencana[induk][0]["pos"], c["pos"], hr, hr)
+                nama_induk = 1
+                if hasil and hasil[0]["hop_induk"]["status"] != "baik":
+                    hop = dict(hop, status="gagal")
+            dilayani = {}
+            if hop["status"] == "baik":
+                for sid, slat, slon in sirine:
+                    if sid in c["cak"] and sid in sisa:
+                        v = verifikasi_itm(dem, c["pos"], (slat, slon), hr, hs)
+                        if v["status"] == "baik":
+                            dilayani[sid] = v
+            sisa -= set(dilayani)
+            hasil.append({"no": no, "lat": round(c["pos"][0], 6), "lon": round(c["pos"][1], 6),
+                          "elevasi_m": round(c["z"], 1), "induk": nama_induk, "hop_induk": hop,
+                          "sirine": dilayani, "peran": "melayani sirine" if dilayani else "perantara"})
+        # Buang repeater yang tidak berguna (tidak melayani dan bukan induk repeater lain).
+        dipakai = {r["induk"] for r in hasil}
+        if hasil and not hasil[0]["sirine"] and 1 not in dipakai or (len(hasil) == 2 and not hasil[1]["sirine"]):
+            hasil = [r for r in hasil if r["sirine"]]
+            for r in hasil:
+                r["no"] = 1
+        if len(hasil) == 2 and not hasil[1]["sirine"]:
+            hasil = hasil[:1]
+        n = len({s[0] for s in sirine}) - len(sisa)
+        return n, hasil, sisa
+
+    terbaik = None
+    for sk, rencana in semua[:VERIFIKASI_TERATAS]:
+        n, hasil, sisa = wujudkan(rencana)
+        kunci = (n, sk[1])
+        if n and (not terbaik or kunci > terbaik[0]):
+            terbaik = (kunci, hasil, sisa)
+        if terbaik and terbaik[0][0] == len(sirine):
+            break
     if not terbaik:
         return [], {s[0] for s in sirine}
-
-    hasil, sisa = [], {s[0] for s in sirine}
-    for no, (c, induk) in enumerate(terbaik[1], start=1):
-        if induk == "BPBD":
-            hop = verifikasi_itm(dem, bpos, c["pos"], hb, hr)
-            nama_induk = "BPBD"
-        else:
-            p0 = terbaik[1][induk][0]
-            hop = verifikasi_itm(dem, p0["pos"], c["pos"], hr, hr)
-            nama_induk = 1
-        dilayani = {}
-        if hop["status"] == "baik":
-            for sid, slat, slon in sirine:
-                if sid in c["cak"] and sid in sisa:
-                    v = verifikasi_itm(dem, c["pos"], (slat, slon), hr, hs)
-                    if v["status"] == "baik":
-                        dilayani[sid] = v
-        sisa -= set(dilayani)
-        hasil.append({"no": no, "lat": round(c["pos"][0], 6), "lon": round(c["pos"][1], 6),
-                      "elevasi_m": round(c["z"], 1), "induk": nama_induk, "hop_induk": hop,
-                      "sirine": dilayani, "peran": "melayani sirine" if dilayani else "perantara"})
-    return hasil, sisa
+    return terbaik[1], terbaik[2]
 
 
 def main():
