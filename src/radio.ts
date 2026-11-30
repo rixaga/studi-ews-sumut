@@ -760,11 +760,11 @@ function segarkan(paskan: boolean) {
 
 async function muat() {
   if (data) return;
-  const r = await fetch(asset("data/v2/radio/link_radio.json"));
+  const r = await fetch(asset("data/v2/radio/link_radio.json"), { cache: "no-cache" });
   if (!r.ok) throw new Error(`Gagal memuat analisis radio (${r.status})`);
   data = (await r.json()) as BerkasRadio;
   try {
-    const rr = await fetch(asset("data/v2/radio/repeater_radio.json"));
+    const rr = await fetch(asset("data/v2/radio/repeater_radio.json"), { cache: "no-cache" });
     if (rr.ok) rep = (await rr.json()) as BerkasRepeater;
   } catch {
     rep = null;
