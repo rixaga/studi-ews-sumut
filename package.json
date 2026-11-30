@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "appwrite": "^29.2.0",
+    "maplibre-contour": "^0.2.0",
     "maplibre-gl": "^5.15.0"
   },
   "devDependencies": {
