@@ -64,19 +64,6 @@
   },
   "tahap_ii_dilewati": [
     {
-      "baris_excel": 5,
-      "wadmkk": "Kota Padang Sidempuan",
-      "wadmkk_tampil": "Kota Padangsidimpuan",
-      "wadmkc": "Padang Sidempuan Batunadua",
-      "wadmkd": "Ujunggurap",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Kantor Desa Ujunggurap",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
       "baris_excel": 6,
       "wadmkk": "Kota Padang Sidempuan",
       "wadmkk_tampil": "Kota Padangsidimpuan",
@@ -246,19 +233,6 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 35,
-      "wadmkk": "Tapanuli Selatan",
-      "wadmkk_tampil": "Tapanuli Selatan",
-      "wadmkc": "Sayur Matinggi",
-      "wadmkd": "Sayur Matinggi",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Kantor Kelurahan Sayur Matinggi",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
       "baris_excel": 39,
       "wadmkk": "Tapanuli Selatan",
       "wadmkk_tampil": "Tapanuli Selatan",
@@ -337,19 +311,6 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 50,
-      "wadmkk": "Humbang Hasundutan",
-      "wadmkk_tampil": "Humbang Hasundutan",
-      "wadmkc": "Baktiraja",
-      "wadmkd": "Si Unong Unong Julu",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Kantor Desa Sinju",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
       "baris_excel": 51,
       "wadmkk": "Humbang Hasundutan",
       "wadmkk_tampil": "Humbang Hasundutan",
@@ -371,19 +332,6 @@
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 53,
-      "wadmkk": "Humbang Hasundutan",
-      "wadmkk_tampil": "Humbang Hasundutan",
-      "wadmkc": "Dolok Sanggul",
-      "wadmkd": "Silaga Laga",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Kantor Desa Si Laga laga",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -545,19 +493,6 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 77,
-      "wadmkk": "Tapanuli Utara",
-      "wadmkk_tampil": "Tapanuli Utara",
-      "wadmkc": "Tarutung",
-      "wadmkd": "Hutatoruan VI",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Kantor Kepala Desa",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
       "baris_excel": 78,
       "wadmkk": "Tapanuli Utara",
       "wadmkk_tampil": "Tapanuli Utara",
@@ -579,19 +514,6 @@
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 83,
-      "wadmkk": "Tapanuli Utara",
-      "wadmkk_tampil": "Tapanuli Utara",
-      "wadmkc": "Tarutung",
-      "wadmkd": "Aek Siansimun",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Kantor Kepala Desa",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -649,19 +571,6 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 110,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Barus",
-      "wadmkd": "Dusun I Desa Ujung Batu",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Pasar Tarandam",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
       "baris_excel": 111,
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
@@ -683,19 +592,6 @@
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 113,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Kolang",
-      "wadmkd": "Kolang Nauli",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Rumah Dinas Camat Kolang",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -857,8 +753,104 @@
       "di_dalam_poligon_hdx": false,
       "hdx_aktual": "Simangumban/Simangumban Julu",
       "confidence": "tinggi"
+    },
+    {
+      "id": "SRN-T2-078",
+      "baris_excel": 5,
+      "wadmkc": "Padang Sidempuan Batunadua",
+      "wadmkd": "Ujunggurap",
+      "alternatif": "Alternatif 1",
+      "lat": 1.4044875,
+      "lon": 99.2989844,
+      "di_dalam_poligon_hdx": false,
+      "hdx_aktual": null,
+      "confidence": "tinggi"
+    },
+    {
+      "id": "SRN-T2-079",
+      "baris_excel": 35,
+      "wadmkc": "Sayur Matinggi",
+      "wadmkd": "Sayur Matinggi",
+      "alternatif": "Alternatif 1",
+      "lat": 1.1460764,
+      "lon": 99.4284894,
+      "di_dalam_poligon_hdx": true,
+      "hdx_aktual": "Sayur Matinggi/Sayur Matinggi",
+      "confidence": "sedang"
+    },
+    {
+      "id": "SRN-T2-080",
+      "baris_excel": 50,
+      "wadmkc": "Baktiraja",
+      "wadmkd": "Si Unong Unong Julu",
+      "alternatif": "Alternatif 1",
+      "lat": 2.3021622,
+      "lon": 98.8004489,
+      "di_dalam_poligon_hdx": true,
+      "hdx_aktual": "Bakti Raja/Siunong Unong Julu",
+      "confidence": "rendah"
+    },
+    {
+      "id": "SRN-T2-081",
+      "baris_excel": 53,
+      "wadmkc": "Dolok Sanggul",
+      "wadmkd": "Silaga Laga",
+      "alternatif": "Alternatif 1",
+      "lat": 2.2696102,
+      "lon": 98.7143616,
+      "di_dalam_poligon_hdx": true,
+      "hdx_aktual": "Dolok Sanggul/Silaga Laga",
+      "confidence": "sedang"
+    },
+    {
+      "id": "SRN-T2-082",
+      "baris_excel": 77,
+      "wadmkc": "Tarutung",
+      "wadmkd": "Hutatoruan VI",
+      "alternatif": "Alternatif 1",
+      "lat": 2.0248936,
+      "lon": 98.9567794,
+      "di_dalam_poligon_hdx": false,
+      "hdx_aktual": "Tarutung/Hutagalung Siwaluompu",
+      "confidence": "sedang"
+    },
+    {
+      "id": "SRN-T2-083",
+      "baris_excel": 83,
+      "wadmkc": "Tarutung",
+      "wadmkd": "Aek Siansimun",
+      "alternatif": "Alternatif 1",
+      "lat": 2.0080772,
+      "lon": 98.9654609,
+      "di_dalam_poligon_hdx": false,
+      "hdx_aktual": "Tarutung/Huta Toruan V",
+      "confidence": "sedang"
+    },
+    {
+      "id": "SRN-T2-084",
+      "baris_excel": 110,
+      "wadmkc": "Barus",
+      "wadmkd": "Dusun I Desa Ujung Batu",
+      "alternatif": "Alternatif 1",
+      "lat": 2.009248,
+      "lon": 98.3951235,
+      "di_dalam_poligon_hdx": false,
+      "hdx_aktual": "Barus/Pasar Terandam",
+      "confidence": "sedang"
+    },
+    {
+      "id": "SRN-T2-085",
+      "baris_excel": 113,
+      "wadmkc": "Kolang",
+      "wadmkd": "Kolang Nauli",
+      "alternatif": "Alternatif 1",
+      "lat": 1.8925893,
+      "lon": 98.6542119,
+      "di_dalam_poligon_hdx": true,
+      "hdx_aktual": "Kolang/Kolang Nauli",
+      "confidence": "sedang"
     }
   ],
   "buffer_tahap_i_tidak_ketemu": [],
-  "total_v2": 268
+  "total_v2": 276
 }

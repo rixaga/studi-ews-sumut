@@ -809,6 +809,18 @@
   {
    "tahap": "Tahap II",
    "kab_kota": "Kota Padang Sidempuan",
+   "kecamatan": "Padang Sidempuan Batunadua",
+   "desa": "Ujunggurap",
+   "nama": "Kantor Desa Ujunggurap",
+   "lon": 99.2989844,
+   "lat": 1.4044875,
+   "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-078 (Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan))",
+   "catatan": "Google Maps: 'Desa ujunggurap' (Government office), C73X+QHX. Di dalam poligon HDX Ujung Gurap.",
+   "id": "RAD-068"
+  },
+  {
+   "tahap": "Tahap II",
+   "kab_kota": "Kota Padang Sidempuan",
    "kecamatan": "Padang Sidempuan Tenggara",
    "desa": "Huta Lombang",
    "nama": "Kantor Desa Huta Lombang",
@@ -816,7 +828,7 @@
    "lat": 1.32935278,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-004",
    "catatan": "",
-   "id": "RAD-068"
+   "id": "RAD-069"
   },
   {
    "tahap": "Tahap II",
@@ -828,7 +840,7 @@
    "lat": 1.32819139,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-006",
    "catatan": "",
-   "id": "RAD-069"
+   "id": "RAD-070"
   },
   {
    "tahap": "Tahap II",
@@ -840,7 +852,7 @@
    "lat": 1.42687639,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-008",
    "catatan": "",
-   "id": "RAD-070"
+   "id": "RAD-071"
   },
   {
    "tahap": "Tahap II",
@@ -852,7 +864,7 @@
    "lat": 1.29776417,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-010",
    "catatan": "",
-   "id": "RAD-071"
+   "id": "RAD-072"
   },
   {
    "tahap": "Tahap II",
@@ -864,7 +876,7 @@
    "lat": 1.24657694,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-012",
    "catatan": "",
-   "id": "RAD-072"
+   "id": "RAD-073"
   },
   {
    "tahap": "Tahap II",
@@ -876,7 +888,7 @@
    "lat": 1.47631139,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-013",
    "catatan": "",
-   "id": "RAD-073"
+   "id": "RAD-074"
   },
   {
    "tahap": "Tahap II",
@@ -888,7 +900,7 @@
    "lat": 1.42682361,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-015",
    "catatan": "",
-   "id": "RAD-074"
+   "id": "RAD-075"
   },
   {
    "tahap": "Tahap II",
@@ -900,7 +912,7 @@
    "lat": 1.45265361,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-017",
    "catatan": "",
-   "id": "RAD-075"
+   "id": "RAD-076"
   },
   {
    "tahap": "Tahap II",
@@ -912,7 +924,19 @@
    "lat": 1.15409667,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-018",
    "catatan": "",
-   "id": "RAD-076"
+   "id": "RAD-077"
+  },
+  {
+   "tahap": "Tahap II",
+   "kab_kota": "Tapanuli Selatan",
+   "kecamatan": "Sayur Matinggi",
+   "desa": "Sayur Matinggi",
+   "nama": "Kantor Kelurahan Sayur Matinggi (posisi Kantor Camat Sayur Matinggi)",
+   "lon": 99.4284894,
+   "lat": 1.1460764,
+   "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-079 (Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan))",
+   "catatan": "Kantor Kelurahan tidak ada di Google Maps; dipakai Kantor Camat Sayur Matinggi (4CWH+C9Q) di kelurahan yang sama. Di dalam poligon HDX Sayur Matinggi.",
+   "id": "RAD-078"
   },
   {
    "tahap": "Tahap II",
@@ -924,7 +948,7 @@
    "lat": 1.16642861,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-022",
    "catatan": "",
-   "id": "RAD-077"
+   "id": "RAD-079"
   },
   {
    "tahap": "Tahap II",
@@ -936,7 +960,7 @@
    "lat": 1.19547944,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-023",
    "catatan": "",
-   "id": "RAD-078"
+   "id": "RAD-080"
   },
   {
    "tahap": "Tahap II",
@@ -948,7 +972,7 @@
    "lat": 2.32332694,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-024",
    "catatan": "",
-   "id": "RAD-079"
+   "id": "RAD-081"
   },
   {
    "tahap": "Tahap II",
@@ -960,7 +984,31 @@
    "lat": 2.31549278,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-026",
    "catatan": "",
-   "id": "RAD-080"
+   "id": "RAD-082"
+  },
+  {
+   "tahap": "Tahap II",
+   "kab_kota": "Humbang Hasundutan",
+   "kecamatan": "Baktiraja",
+   "desa": "Si Unong Unong Julu",
+   "nama": "Kantor Desa Sinju (posisi pin Desa Siunong Unong Julu)",
+   "lon": 98.8004489,
+   "lat": 2.3021622,
+   "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-080 (Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan))",
+   "catatan": "Kantor desa tidak ada di Google Maps; dipakai pin permukiman Siunong Unong Julu (Poskesdes ±400 m ke selatan). Di dalam poligon HDX Siunong Unong Julu. Perlu konfirmasi lapangan.",
+   "id": "RAD-083"
+  },
+  {
+   "tahap": "Tahap II",
+   "kab_kota": "Humbang Hasundutan",
+   "kecamatan": "Dolok Sanggul",
+   "desa": "Silaga Laga",
+   "nama": "Kantor Desa Silaga Laga",
+   "lon": 98.7143616,
+   "lat": 2.2696102,
+   "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-081 (Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan))",
+   "catatan": "Google Maps: 'Desa Silaga laga' (kategori tercatat salah sebagai Manufacturer). Di dalam poligon HDX Silaga Laga.",
+   "id": "RAD-084"
   },
   {
    "tahap": "Tahap II",
@@ -972,7 +1020,7 @@
    "lat": 2.27307944,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-028",
    "catatan": "",
-   "id": "RAD-081"
+   "id": "RAD-085"
   },
   {
    "tahap": "Tahap II",
@@ -984,7 +1032,7 @@
    "lat": 2.35764417,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-030",
    "catatan": "",
-   "id": "RAD-082"
+   "id": "RAD-086"
   },
   {
    "tahap": "Tahap II",
@@ -996,7 +1044,7 @@
    "lat": 1.7781632,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-076 (Lembar Lokasi Tahap II, koordinat dari Putra)",
    "catatan": "Di luar poligon HDX Setia (jatuh di Parsaoran Nainggolan, Kec. Pahae Jae); koordinat dari Putra tetap dipakai.",
-   "id": "RAD-083"
+   "id": "RAD-087"
   },
   {
    "tahap": "Tahap II",
@@ -1008,7 +1056,7 @@
    "lat": 1.78516639,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-032",
    "catatan": "",
-   "id": "RAD-084"
+   "id": "RAD-088"
   },
   {
    "tahap": "Tahap II",
@@ -1020,7 +1068,7 @@
    "lat": 1.70779056,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-033",
    "catatan": "",
-   "id": "RAD-085"
+   "id": "RAD-089"
   },
   {
    "tahap": "Tahap II",
@@ -1032,7 +1080,7 @@
    "lat": 1.7095473,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-077 (Lembar Lokasi Tahap II, koordinat dari Putra)",
    "catatan": "Di luar poligon HDX Aek Nabara (jatuh di Simangumban Julu, Kec. Simangumban); koordinat dari Putra tetap dipakai.",
-   "id": "RAD-086"
+   "id": "RAD-090"
   },
   {
    "tahap": "Tahap II",
@@ -1044,7 +1092,19 @@
    "lat": 2.06741083,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-034",
    "catatan": "",
-   "id": "RAD-087"
+   "id": "RAD-091"
+  },
+  {
+   "tahap": "Tahap II",
+   "kab_kota": "Tapanuli Utara",
+   "kecamatan": "Tarutung",
+   "desa": "Hutatoruan VI",
+   "nama": "Kantor Kelurahan Hutatoruan VI",
+   "lon": 98.9567794,
+   "lat": 2.0248936,
+   "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-082 (Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan))",
+   "catatan": "Google Maps: 'Kantor Kelurahan Hutatoruan VI' (2XF4+XP2). Jatuh ±0,5 km di luar poligon HDX Huta Toruan VI (di Hutagalung Siwaluompu); batas HDX dianggap kurang presisi.",
+   "id": "RAD-092"
   },
   {
    "tahap": "Tahap II",
@@ -1056,7 +1116,19 @@
    "lat": 2.01928,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-037",
    "catatan": "",
-   "id": "RAD-088"
+   "id": "RAD-093"
+  },
+  {
+   "tahap": "Tahap II",
+   "kab_kota": "Tapanuli Utara",
+   "kecamatan": "Tarutung",
+   "desa": "Aek Siansimun",
+   "nama": "Kantor Desa Aek Siansimun",
+   "lon": 98.9654609,
+   "lat": 2.0080772,
+   "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-083 (Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan))",
+   "catatan": "Google Maps: 'Kantor Desa Aek Siansimun' (2X58+65P). HDX tidak punya poligon Aek Siansimun (desa pemekaran); titik jatuh di poligon Huta Toruan V.",
+   "id": "RAD-094"
   },
   {
    "tahap": "Tahap II",
@@ -1068,7 +1140,7 @@
    "lat": 2.01175444,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-040",
    "catatan": "",
-   "id": "RAD-089"
+   "id": "RAD-095"
   },
   {
    "tahap": "Tahap II",
@@ -1080,7 +1152,7 @@
    "lat": 1.724545,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-041",
    "catatan": "",
-   "id": "RAD-090"
+   "id": "RAD-096"
   },
   {
    "tahap": "Tahap II",
@@ -1092,7 +1164,7 @@
    "lat": 1.74953111,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-044",
    "catatan": "",
-   "id": "RAD-091"
+   "id": "RAD-097"
   },
   {
    "tahap": "Tahap II",
@@ -1104,7 +1176,7 @@
    "lat": 1.72725806,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-047",
    "catatan": "",
-   "id": "RAD-092"
+   "id": "RAD-098"
   },
   {
    "tahap": "Tahap II",
@@ -1116,7 +1188,7 @@
    "lat": 1.74499806,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-050",
    "catatan": "",
-   "id": "RAD-093"
+   "id": "RAD-099"
   },
   {
    "tahap": "Tahap II",
@@ -1128,7 +1200,7 @@
    "lat": 1.692786,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-053",
    "catatan": "",
-   "id": "RAD-094"
+   "id": "RAD-100"
   },
   {
    "tahap": "Tahap II",
@@ -1140,7 +1212,7 @@
    "lat": 1.6675,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-056",
    "catatan": "",
-   "id": "RAD-095"
+   "id": "RAD-101"
   },
   {
    "tahap": "Tahap II",
@@ -1152,7 +1224,31 @@
    "lat": 1.685364,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-059",
    "catatan": "",
-   "id": "RAD-096"
+   "id": "RAD-102"
+  },
+  {
+   "tahap": "Tahap II",
+   "kab_kota": "Tapanuli Tengah",
+   "kecamatan": "Barus",
+   "desa": "Dusun I Desa Ujung Batu",
+   "nama": "Pasar Tarandam (Pasar Terandam), Barus",
+   "lon": 98.3951235,
+   "lat": 2.009248,
+   "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-084 (Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan))",
+   "catatan": "Google Maps: 'Pasar Terandam'. Jatuh di poligon HDX Pasar Terandam, ±0,5 km dari poligon Ujung Batu; perlu konfirmasi Dusun I Ujung Batu.",
+   "id": "RAD-103"
+  },
+  {
+   "tahap": "Tahap II",
+   "kab_kota": "Tapanuli Tengah",
+   "kecamatan": "Kolang",
+   "desa": "Kolang Nauli",
+   "nama": "Rumah Dinas Camat Kolang (posisi Kantor Camat Kolang)",
+   "lon": 98.6542119,
+   "lat": 1.8925893,
+   "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-085 (Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan))",
+   "catatan": "Rumah dinas tidak ada di Google Maps; dipakai Kantor Camat Kolang (VMV3+5G6, Jl. Sibolga-Barus KM 25). Di dalam poligon HDX Kolang Nauli.",
+   "id": "RAD-104"
   },
   {
    "tahap": "Tahap II",
@@ -1164,7 +1260,7 @@
    "lat": 1.713333,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-062",
    "catatan": "",
-   "id": "RAD-097"
+   "id": "RAD-105"
   },
   {
    "tahap": "Tahap II",
@@ -1176,7 +1272,7 @@
    "lat": 1.523333,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-063",
    "catatan": "",
-   "id": "RAD-098"
+   "id": "RAD-106"
   },
   {
    "tahap": "Tahap II",
@@ -1188,7 +1284,7 @@
    "lat": 1.605772,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-066",
    "catatan": "",
-   "id": "RAD-099"
+   "id": "RAD-107"
   },
   {
    "tahap": "Tahap II",
@@ -1200,7 +1296,7 @@
    "lat": 1.602838,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-068",
    "catatan": "",
-   "id": "RAD-100"
+   "id": "RAD-108"
   },
   {
    "tahap": "Tahap II",
@@ -1212,7 +1308,7 @@
    "lat": 1.62621,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-070",
    "catatan": "",
-   "id": "RAD-101"
+   "id": "RAD-109"
   },
   {
    "tahap": "Tahap II",
@@ -1224,7 +1320,7 @@
    "lat": 1.73021389,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-072 (Paparan Rakor 13 calon desa)",
    "catatan": "",
-   "id": "RAD-102"
+   "id": "RAD-110"
   },
   {
    "tahap": "Tahap II",
@@ -1236,7 +1332,7 @@
    "lat": 2.3328625,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-073 (Paparan Rakor 13 calon desa)",
    "catatan": "",
-   "id": "RAD-103"
+   "id": "RAD-111"
   },
   {
    "tahap": "Tahap II",
@@ -1248,7 +1344,7 @@
    "lat": 1.991722,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-074 (Paparan Rakor 13 calon desa)",
    "catatan": "Di luar batas desa HDX (jatuh di Parbubu Pea); disetujui Putra 30 Nov 2026",
-   "id": "RAD-104"
+   "id": "RAD-112"
   },
   {
    "tahap": "Tahap II",
@@ -1260,102 +1356,6 @@
    "lat": 1.6722375,
    "asal_titik": "Tahap II Alternatif 1, peta utama SRN-T2-075 (Paparan Rakor 13 calon desa)",
    "catatan": "Di luar batas desa HDX (jatuh di Sidua Bahal); disetujui Putra 30 Nov 2026",
-   "id": "RAD-105"
-  },
-  {
-   "tahap": "Tahap II",
-   "kab_kota": "Kota Padang Sidempuan",
-   "kecamatan": "Padang Sidempuan Batunadua",
-   "desa": "Ujunggurap",
-   "nama": "Kantor Desa Ujunggurap",
-   "lon": null,
-   "lat": null,
-   "asal_titik": "Tahap II Alternatif 1 baris 5, belum berkoordinat",
-   "catatan": "",
-   "id": "RAD-106"
-  },
-  {
-   "tahap": "Tahap II",
-   "kab_kota": "Tapanuli Selatan",
-   "kecamatan": "Sayur Matinggi",
-   "desa": "Sayur Matinggi",
-   "nama": "Kantor Kelurahan Sayur Matinggi",
-   "lon": null,
-   "lat": null,
-   "asal_titik": "Tahap II Alternatif 1 baris 35, belum berkoordinat",
-   "catatan": "",
-   "id": "RAD-107"
-  },
-  {
-   "tahap": "Tahap II",
-   "kab_kota": "Humbang Hasundutan",
-   "kecamatan": "Baktiraja",
-   "desa": "Si Unong Unong Julu",
-   "nama": "Kantor Desa Sinju",
-   "lon": null,
-   "lat": null,
-   "asal_titik": "Tahap II Alternatif 1 baris 50, belum berkoordinat",
-   "catatan": "",
-   "id": "RAD-108"
-  },
-  {
-   "tahap": "Tahap II",
-   "kab_kota": "Humbang Hasundutan",
-   "kecamatan": "Dolok Sanggul",
-   "desa": "Silaga Laga",
-   "nama": "Kantor Desa Si Laga laga",
-   "lon": null,
-   "lat": null,
-   "asal_titik": "Tahap II Alternatif 1 baris 53, belum berkoordinat",
-   "catatan": "",
-   "id": "RAD-109"
-  },
-  {
-   "tahap": "Tahap II",
-   "kab_kota": "Tapanuli Utara",
-   "kecamatan": "Tarutung",
-   "desa": "Hutatoruan VI",
-   "nama": "Kantor Kepala Desa",
-   "lon": null,
-   "lat": null,
-   "asal_titik": "Tahap II Alternatif 1 baris 77, belum berkoordinat",
-   "catatan": "",
-   "id": "RAD-110"
-  },
-  {
-   "tahap": "Tahap II",
-   "kab_kota": "Tapanuli Utara",
-   "kecamatan": "Tarutung",
-   "desa": "Aek Siansimun",
-   "nama": "Kantor Kepala Desa",
-   "lon": null,
-   "lat": null,
-   "asal_titik": "Tahap II Alternatif 1 baris 83, belum berkoordinat",
-   "catatan": "",
-   "id": "RAD-111"
-  },
-  {
-   "tahap": "Tahap II",
-   "kab_kota": "Tapanuli Tengah",
-   "kecamatan": "Barus",
-   "desa": "Dusun I Desa Ujung Batu",
-   "nama": "Pasar Tarandam",
-   "lon": null,
-   "lat": null,
-   "asal_titik": "Tahap II Alternatif 1 baris 110, belum berkoordinat",
-   "catatan": "",
-   "id": "RAD-112"
-  },
-  {
-   "tahap": "Tahap II",
-   "kab_kota": "Tapanuli Tengah",
-   "kecamatan": "Kolang",
-   "desa": "Kolang Nauli",
-   "nama": "Rumah Dinas Camat Kolang",
-   "lon": null,
-   "lat": null,
-   "asal_titik": "Tahap II Alternatif 1 baris 113, belum berkoordinat",
-   "catatan": "",
    "id": "RAD-113"
   }
  ]
