@@ -35,6 +35,7 @@ from shapely.geometry import Point, mapping, shape
 from shapely.ops import transform
 
 ROOT = Path(__file__).resolve().parents[1]
+TAHAP_FINAL = {"Tahap I"}
 SUMBER = ROOT / "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx"
 ADM4 = ROOT / "data/wilayah/adm4_desa.geojson"
 KELUARAN_TITIK = ROOT / "data/v2/titik_hasil_survei.geojson"
@@ -479,6 +480,7 @@ def muat_lembar(jalur: Path):
             }
             if lat_i is None:
                 rekaman["alasan"] = alasan_i
+                rekaman["_grup"] = grup_kini
                 lewati_ditetapkan.append(rekaman)
                 continue
             if ditukar_i:
@@ -486,7 +488,31 @@ def muat_lembar(jalur: Path):
             rekaman["lat"] = lat_i
             rekaman["lon"] = lon_i
             ditetapkan.append(rekaman)
-    return ditetapkan, lewati_ditetapkan, grup, [ws.title for ws in wb.worksheets]
+    # Tahap I sudah final: titik ditetapkan tanpa koordinat memakai koordinat
+    # alternatif di grup yang sama bila namanya identik (mis. Berngam,
+    # "Bundaran Perumahan" = Alternatif 1). Tahap II tetap tidak ditebak.
+    sisa = []
+    for rek in lewati_ditetapkan:
+        g = rek.pop("_grup", None)
+        cocok = None
+        if rek["tahap"] == "Tahap I" and g and rek.get("nama"):
+            cocok = next((a for a in g["alternatif"] if a.get("lat") is not None
+                          and padat(a.get("nama") or "") == padat(rek["nama"])), None)
+        if cocok:
+            rek.update(lat=cocok["lat"], lon=cocok["lon"], x_dms=cocok["x_dms"], y_dms=cocok["y_dms"],
+                       sumber=f"lembar {rek['lembar']} baris {rek['baris_sumber']}: kolom ditetapkan tanpa koordinat, "
+                              f"koordinat dari {cocok['alternatif']} bernama sama (baris {cocok['baris']})")
+            rek.pop("alasan", None)
+            ditetapkan.append(rek)
+        else:
+            sisa.append(rek)
+    # Hanya Tahap I yang sudah final (keputusan 3 Des 2026). Titik ditetapkan
+    # Tahap II dicatat di daftar lewati sampai dinyatakan final.
+    for rek in [r for r in ditetapkan if r["tahap"] not in TAHAP_FINAL]:
+        ditetapkan.remove(rek)
+        sisa.append(dict(rek, alasan="Tahap II belum dinyatakan final"))
+    ditetapkan.sort(key=lambda r: (r["lembar"], r["baris_sumber"]))
+    return ditetapkan, sisa, grup, [ws.title for ws in wb.worksheets]
 
 
 def kepercayaan_dari_poligon(info: dict, dasar: str) -> str:

@@ -897,6 +897,35 @@
       "id": "THS-031",
       "properties": {
         "id": "THS-031",
+        "nama": "Bundaran Perumahan",
+        "kab_kota": "Kota Binjai",
+        "kecamatan": "Binjai Kota",
+        "desa": "Berngam",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 28' 12.690\" E",
+        "y_dms": "3° 35' 53.970\" N",
+        "baris_sumber": 92,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I baris 92: kolom ditetapkan tanpa koordinat, koordinat dari Alternatif 1 bernama sama (baris 92)",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Binjai/Binjai Kota/Berngam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.4701917,
+          3.598325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-032",
+      "properties": {
+        "id": "THS-032",
         "nama": "Tanah Pemko",
         "kab_kota": "Kota Binjai",
         "kecamatan": "Binjai Kota",
@@ -923,9 +952,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-032",
+      "id": "THS-033",
       "properties": {
-        "id": "THS-032",
+        "id": "THS-033",
         "nama": "Tanah Pemko",
         "kab_kota": "Kota Binjai",
         "kecamatan": "Binjai Barat",
@@ -952,9 +981,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-033",
+      "id": "THS-034",
       "properties": {
-        "id": "THS-033",
+        "id": "THS-034",
         "nama": "Kantor Lurah",
         "kab_kota": "Kota Binjai",
         "kecamatan": "Binjai Selatan",
@@ -981,9 +1010,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-034",
+      "id": "THS-035",
       "properties": {
-        "id": "THS-034",
+        "id": "THS-035",
         "nama": "Kantor Lurah",
         "kab_kota": "Kota Binjai",
         "kecamatan": "Binjai Selatan",
@@ -1010,9 +1039,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-035",
+      "id": "THS-036",
       "properties": {
-        "id": "THS-035",
+        "id": "THS-036",
         "nama": "Kantor Camat Babalan",
         "kab_kota": "Langkat",
         "kecamatan": "Babalan",
@@ -1039,9 +1068,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-036",
+      "id": "THS-037",
       "properties": {
-        "id": "THS-036",
+        "id": "THS-037",
         "nama": "Kantor Desa Securai Utara",
         "kab_kota": "Langkat",
         "kecamatan": "Babalan",
@@ -1068,9 +1097,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-037",
+      "id": "THS-038",
       "properties": {
-        "id": "THS-037",
+        "id": "THS-038",
         "nama": "Kantor Desa Air Hitam",
         "kab_kota": "Langkat",
         "kecamatan": "Gebang",
@@ -1097,9 +1126,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-038",
+      "id": "THS-039",
       "properties": {
-        "id": "THS-038",
+        "id": "THS-039",
         "nama": "Kantor Desa Batu Melenggang",
         "kab_kota": "Langkat",
         "kecamatan": "Hinai",
@@ -1126,9 +1155,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-039",
+      "id": "THS-040",
       "properties": {
-        "id": "THS-039",
+        "id": "THS-040",
         "nama": "SDN 057765",
         "kab_kota": "Langkat",
         "kecamatan": "Sei Lepan",
@@ -1156,9 +1185,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-040",
+      "id": "THS-041",
       "properties": {
-        "id": "THS-040",
+        "id": "THS-041",
         "nama": "Kantor Kepala Desa Harapan Baru",
         "kab_kota": "Langkat",
         "kecamatan": "Sei Lepan",
@@ -1186,9 +1215,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-041",
+      "id": "THS-042",
       "properties": {
-        "id": "THS-041",
+        "id": "THS-042",
         "nama": "Kantor Desa Lama Baru",
         "kab_kota": "Langkat",
         "kecamatan": "Sei Lepan",
@@ -1215,9 +1244,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-042",
+      "id": "THS-043",
       "properties": {
-        "id": "THS-042",
+        "id": "THS-043",
         "nama": "Lapangan Bola Putra Jaya",
         "kab_kota": "Langkat",
         "kecamatan": "Tanjung Pura",
@@ -1244,9 +1273,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-043",
+      "id": "THS-044",
       "properties": {
-        "id": "THS-043",
+        "id": "THS-044",
         "nama": "SMKN 1 Tanjung Pura",
         "kab_kota": "Langkat",
         "kecamatan": "Tanjung Pura",
@@ -1273,9 +1302,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-044",
+      "id": "THS-045",
       "properties": {
-        "id": "THS-044",
+        "id": "THS-045",
         "nama": "Kantor Kepala Desa Sei Bamban",
         "kab_kota": "Langkat",
         "kecamatan": "Batang Serangan",
@@ -1302,9 +1331,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-045",
+      "id": "THS-046",
       "properties": {
-        "id": "THS-045",
+        "id": "THS-046",
         "nama": "Area Masjid (Halaman Masjid / Samping Masjid An-Nur)",
         "kab_kota": "Langkat",
         "kecamatan": "Padang Tualang",
@@ -1332,9 +1361,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-046",
+      "id": "THS-047",
       "properties": {
-        "id": "THS-046",
+        "id": "THS-047",
         "nama": "Samping Kantor Desa Buluh Telang",
         "kab_kota": "Langkat",
         "kecamatan": "Padang Tualang",
@@ -1362,9 +1391,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-047",
+      "id": "THS-048",
       "properties": {
-        "id": "THS-047",
+        "id": "THS-048",
         "nama": "Sekolah (SD Negeri) & Sekitarnya",
         "kab_kota": "Langkat",
         "kecamatan": "Padang Tualang",
@@ -1391,9 +1420,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-048",
+      "id": "THS-049",
       "properties": {
-        "id": "THS-048",
+        "id": "THS-049",
         "nama": "Kantor Desa Mekar Sawit",
         "kab_kota": "Langkat",
         "kecamatan": "Sawit Seberang",
@@ -1420,9 +1449,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-049",
+      "id": "THS-050",
       "properties": {
-        "id": "THS-049",
+        "id": "THS-050",
         "nama": "Area Sekolah (SDN 056624 Alur Gadung)",
         "kab_kota": "Langkat",
         "kecamatan": "Sawit Seberang",
@@ -1449,9 +1478,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-050",
+      "id": "THS-051",
       "properties": {
-        "id": "THS-050",
+        "id": "THS-051",
         "nama": "Masjid (Al-Amin / Titik 3)",
         "kab_kota": "Langkat",
         "kecamatan": "Sawit Seberang",
@@ -1478,9 +1507,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-051",
+      "id": "THS-052",
       "properties": {
-        "id": "THS-051",
+        "id": "THS-052",
         "nama": "SD Negeri 057239",
         "kab_kota": "Langkat",
         "kecamatan": "Besitang",
@@ -1508,9 +1537,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-052",
+      "id": "THS-053",
       "properties": {
-        "id": "THS-052",
+        "id": "THS-053",
         "nama": "Area Fasilitas Umum / Halaman Terbuka",
         "kab_kota": "Langkat",
         "kecamatan": "Besitang",
@@ -1537,9 +1566,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-053",
+      "id": "THS-054",
       "properties": {
-        "id": "THS-053",
+        "id": "THS-054",
         "nama": "Kantor Lurah Pekan Kuala",
         "kab_kota": "Langkat",
         "kecamatan": "Kuala",
@@ -1567,9 +1596,9 @@
     },
     {
       "type": "Feature",
-      "id": "THS-054",
+      "id": "THS-055",
       "properties": {
-        "id": "THS-054",
+        "id": "THS-055",
         "nama": "Kantor Desa (Perk. Bukit Lawang)",
         "kab_kota": "Langkat",
         "kecamatan": "Bahorok",
@@ -1591,6 +1620,326 @@
         "coordinates": [
           98.1248781,
           3.5514431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-056",
+      "properties": {
+        "id": "THS-056",
+        "nama": "Kantor Lurah Mandailing",
+        "kab_kota": "Kota Tebing Tinggi",
+        "kecamatan": "Tebing Tinggi Kota",
+        "desa": "Mandailing",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 9' 28.000\" E",
+        "y_dms": "3° 19' 24.000\" N",
+        "baris_sumber": 167,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 167",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Tebing Tinggi/Tebing Tinggi Kota/Mandailing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1577778,
+          3.3233333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-057",
+      "properties": {
+        "id": "THS-057",
+        "nama": "IPAL Badak Bejuang, Jl. Udang No.37",
+        "kab_kota": "Kota Tebing Tinggi",
+        "kecamatan": "Tebing Tinggi Kota",
+        "desa": "Badak Bejuang",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 9' 53.000\" E",
+        "y_dms": "3° 19' 45.000\" N",
+        "baris_sumber": 170,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 170",
+        "dalam_poligon": false,
+        "poligon_desa": "Kota Tebing Tinggi/Tebing Tinggi Kota/Badak Bejuang",
+        "catatan": "koordinat di luar poligon Kota Tebing Tinggi/Tebing Tinggi Kota/Badak Bejuang; aktual Kota Tebing Tinggi/Tebing Tinggi Kota/Tebing Tinggi Lama"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1647222,
+          3.3291667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-058",
+      "properties": {
+        "id": "THS-058",
+        "nama": "Posko Kesehatan",
+        "kab_kota": "Kota Tebing Tinggi",
+        "kecamatan": "Tebing Tinggi",
+        "desa": "Bandar Utama",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 9' 25.000\" E",
+        "y_dms": "3° 20' 4.000\" N",
+        "baris_sumber": 173,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 173",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Tebing Tinggi/Tebing Tinggi Kota/Bandar Utama"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1569444,
+          3.3344444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-059",
+      "properties": {
+        "id": "THS-059",
+        "nama": "Kantor Lurah Pinang Mancung",
+        "kab_kota": "Kota Tebing Tinggi",
+        "kecamatan": "Bajenis",
+        "desa": "Pinang Mancung",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 8' 3.000\" E",
+        "y_dms": "3° 20' 20.000\" N",
+        "baris_sumber": 176,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 176",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Tebing Tinggi/Bajenis/Pinang Mancung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1341667,
+          3.3388889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-060",
+      "properties": {
+        "id": "THS-060",
+        "nama": "Kantor Desa Tualang",
+        "kab_kota": "Kota Tebing Tinggi",
+        "kecamatan": "Padang Hulu",
+        "desa": "Kelurahan Tualang",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 8' 55.000\" E",
+        "y_dms": "3° 18' 47.000\" N",
+        "baris_sumber": 179,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 179",
+        "dalam_poligon": true,
+        "poligon_desa": "Kota Tebing Tinggi/Padang Hulu/Tualang"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1486111,
+          3.3130556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-061",
+      "properties": {
+        "id": "THS-061",
+        "nama": "Dangau Kelompok Tani",
+        "kab_kota": "Serdang Bedagai",
+        "kecamatan": "Perbaungan",
+        "desa": "Melati II",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "98° 58' 34.572\" E",
+        "y_dms": "3° 30' 32.436\" N",
+        "baris_sumber": 182,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "sedang",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 182",
+        "dalam_poligon": null,
+        "poligon_desa": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.97627,
+          3.50901
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-062",
+      "properties": {
+        "id": "THS-062",
+        "nama": "Kantor Kepala Desa Sei Buluh",
+        "kab_kota": "Serdang Bedagai",
+        "kecamatan": "Teluk Mengkudu",
+        "desa": "Sei Buluh",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 3' 29.016\" E",
+        "y_dms": "3° 32' 58.020\" N",
+        "baris_sumber": 185,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 185",
+        "dalam_poligon": true,
+        "poligon_desa": "Serdang Bedagai/Teluk Mengkudu/Sei Buluh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.05806,
+          3.54945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-063",
+      "properties": {
+        "id": "THS-063",
+        "nama": "Kantor Kepala Desa Sei Rampah",
+        "kab_kota": "Serdang Bedagai",
+        "kecamatan": "Sei Rampah",
+        "desa": "Sei Rampah",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 8' 2.040\" E",
+        "y_dms": "3° 29' 13.344\" N",
+        "baris_sumber": 188,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 188",
+        "dalam_poligon": true,
+        "poligon_desa": "Serdang Bedagai/Sei Rampah/Sei Rampah"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.1339,
+          3.48704
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-064",
+      "properties": {
+        "id": "THS-064",
+        "nama": "Masjid At - Taqwa Desa Tegal Sari",
+        "kab_kota": "Serdang Bedagai",
+        "kecamatan": "Dolok Masihul",
+        "desa": "Tegal Sari",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 2' 1.104\" E",
+        "y_dms": "3° 21' 19.908\" N",
+        "baris_sumber": 191,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 191",
+        "dalam_poligon": true,
+        "poligon_desa": "Serdang Bedagai/Dolok Masihul/Tegal Sari"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.03364,
+          3.35553
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-065",
+      "properties": {
+        "id": "THS-065",
+        "nama": "Kantor Desa Pekan Bandar Khalipah",
+        "kab_kota": "Serdang Bedagai",
+        "kecamatan": "Bandar Khalipah",
+        "desa": "Pekan Bandar Khalipah",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 16' 43.392\" E",
+        "y_dms": "3° 26' 12.912\" N",
+        "baris_sumber": 194,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 194",
+        "dalam_poligon": true,
+        "poligon_desa": "Serdang Bedagai/Bandar Khalipah/Pekan Bandar Khalipah"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.27872,
+          3.43692
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THS-066",
+      "properties": {
+        "id": "THS-066",
+        "nama": "Kantor Camat Tanjung Beringin",
+        "kab_kota": "Serdang Bedagai",
+        "kecamatan": "Tanjung Beringin",
+        "desa": "Pekan Tanjung Beringin",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "tahap": "Tahap I",
+        "lembar": "Lokasi Tahap I",
+        "x_dms": "99° 11' 16.404\" E",
+        "y_dms": "3° 29' 31.128\" N",
+        "baris_sumber": 197,
+        "jenis": "titik_hasil_survei",
+        "kepercayaan": "tinggi",
+        "sumber": "lembar Lokasi Tahap I kolom I/J/K baris 197",
+        "dalam_poligon": true,
+        "poligon_desa": "Serdang Bedagai/Tanjung Beringin/Pekan Tanjung Beringin"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.18789,
+          3.49198
         ]
       }
     }
