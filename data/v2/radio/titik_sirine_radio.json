@@ -1,6 +1,6 @@
 {
  "sumber": "Titik Penempatan Sirine PD Banjir koordinat.xlsx (Google Drive, unduhan 30 Nov 2026 23.23 WIB)",
- "aturan": "Tahap I (66 titik pantai timur): hanya kolom 'Titik yang Ditetapkan untuk Rencana Penempatan Sirine'. Tahap II: belum ada kolom ditetapkan, dipakai alternatif pertama yang berkoordinat.",
+ "aturan": "Tahap I (66 titik pantai timur, final): sama dengan lapisan Hasil survei di peta utama (data/v2/titik_hasil_survei.geojson). Tahap II: belum final, dipakai alternatif pertama yang berkoordinat (data 30 Nov 2026).",
  "titik": [
   {
    "id": "RAD-001",

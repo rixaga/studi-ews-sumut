@@ -47,6 +47,7 @@ from itmlogic.statistics.avar import avar
 ROOT = Path(__file__).resolve().parents[1]
 TITIK = ROOT / "data/v2/radio/titik_sirine_radio.json"
 KANTOR = ROOT / "data/kantor_bpbd.geojson"
+FINAL = ROOT / "data/v2/titik_hasil_survei.geojson"   # Tahap I final, sama dengan peta utama
 KELUARAN = ROOT / "data/v2/radio/link_radio.json"
 
 # Asumsi perangkat. Ganti di sini lalu jalankan ulang.
@@ -173,6 +174,20 @@ def main():
         sys.exit(__doc__)
     dem, inv = muat_dem(sys.argv[1])
     titik = json.loads(TITIK.read_text())
+    # Tahap I memakai titik final peta utama (titik_hasil_survei) supaya selalu sama.
+    final = {
+        (f["properties"]["kab_kota"].strip().lower(), (f["properties"]["desa"] or "").strip().lower()): f
+        for f in json.loads(FINAL.read_text())["features"]
+    }
+    for t in titik["titik"]:
+        if t["tahap"] != "Tahap I":
+            continue
+        f = final.get((t["kab_kota"].strip().lower(), (t["desa"] or "").strip().lower()))
+        if f is None:
+            sys.exit(f"Titik Tahap I {t['id']} {t['kab_kota']}/{t['desa']} tidak ada di {FINAL.name}")
+        t["lon"], t["lat"] = f["geometry"]["coordinates"]
+        t["nama"] = f["properties"]["nama"] or t["nama"]
+        t["asal_titik"] = f"Final Tahap I, peta utama {f['properties']['id']}"
     kantor = {
         f["properties"]["kabkota"]: f for f in json.loads(KANTOR.read_text())["features"]
     }
