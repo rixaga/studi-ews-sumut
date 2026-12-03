@@ -206,7 +206,13 @@ interface Pemancar {
 interface BerkasCakupan {
   metode: string;
   radius_km: number;
-  kalibrasi: { koreksi_los_db: number; koreksi_terhalang_db: number; sebaran_los_db: number };
+  kalibrasi: {
+    koreksi_los_db: number;
+    koreksi_terhalang_db: number;
+    sebaran_los_db: number;
+    link_uji?: number;
+    persen_status_sama?: number;
+  };
   gabungan: { gambar: string; batas: [number, number, number, number] };
   pemancar: Pemancar[];
 }
@@ -276,6 +282,7 @@ function gambarTabel(list: Link[]) {
     .map(
       (l) => `<tr data-id="${l.id}" class="${l.id === terpilih ? "terpilih" : ""}">
         <td>${escapeHtml(l.id)}</td>
+        <td>${l.tahap === "Tahap I" ? "I (final)" : "II (Alt 1)"}</td>
         <td>${escapeHtml(l.kab_kota)}</td>
         <td>${escapeHtml(l.desa ?? "—")}</td>
         <td>${escapeHtml(l.nama)}</td>
@@ -540,7 +547,7 @@ async function muatCakupan() {
   if (met)
     met.textContent =
       `Peta cakupan: ${cakupan.metode} Koreksi ${angka(cakupan.kalibrasi.koreksi_los_db)} dB (LOS) dan ` +
-      `${angka(cakupan.kalibrasi.koreksi_terhalang_db)} dB (terhalang); cocok 92% dengan status ITM pada 142 link nyata. ` +
+      `${angka(cakupan.kalibrasi.koreksi_terhalang_db)} dB (terhalang); status cocok ${cakupan.kalibrasi.persen_status_sama ?? "—"}% dengan ITM pada ${cakupan.kalibrasi.link_uji ?? "—"} link nyata. ` +
       `Sel ±280 m, jadi gunakan untuk penyaringan awal, bukan pengganti profil per titik.`;
 }
 

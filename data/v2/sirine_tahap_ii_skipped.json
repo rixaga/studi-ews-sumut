@@ -25,22 +25,21 @@
     "Tapanuli Tengah": 26,
     "Tapanuli Utara": 27
   },
-  "tahap_ii_baru": 67,
+  "tahap_ii_baru": 71,
   "tahap_ii_baru_per_kabupaten": {
     "Kota Padang Sidempuan": {
-      "Alternatif 1": 2,
+      "Alternatif 1": 3,
       "Alternatif 2": 3,
-      "Alternatif 3": 3
+      "Alternatif 3": 1
     },
     "Tapanuli Selatan": {
-      "Alternatif 1": 10,
-      "Alternatif 2": 7,
-      "Alternatif 3": 4
+      "Alternatif 1": 9,
+      "Alternatif 2": 4,
+      "Alternatif 3": 3
     },
     "Humbang Hasundutan": {
-      "Alternatif 1": 6,
-      "Alternatif 2": 5,
-      "Alternatif 3": 1
+      "Alternatif 1": 4,
+      "Alternatif 2": 4
     },
     "Tapanuli Utara": {
       "Alternatif 1": 5,
@@ -50,53 +49,68 @@
     "Kota Sibolga": {
       "Alternatif 1": 4,
       "Alternatif 2": 5,
-      "Alternatif 3": 2
+      "Alternatif 3": 3
     },
     "Tapanuli Tengah": {
-      "Alternatif 1": 6
+      "Alternatif 1": 8,
+      "Alternatif 2": 7,
+      "Alternatif 3": 4
     }
   },
   "tahap_ii_baru_per_alternatif": {
     "Alternatif 1": 33,
-    "Alternatif 2": 22,
-    "Alternatif 3": 12
+    "Alternatif 2": 25,
+    "Alternatif 3": 13
   },
   "tahap_ii_dilewati": [
     {
-      "baris_excel": 8,
+      "baris_excel": 5,
       "wadmkk": "Kota Padang Sidempuan",
       "wadmkk_tampil": "Kota Padangsidimpuan",
-      "wadmkc": "Padang Sidempuan Tenggara",
-      "wadmkd": "Manunggang Jae",
+      "wadmkc": "Padang Sidempuan Batunadua",
+      "wadmkd": "Ujunggurap",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 1",
-      "remark": "Kantor Camat Padangsidempuan Tenggara",
+      "remark": "Kantor Desa Ujunggurap",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 11,
+      "baris_excel": 6,
       "wadmkk": "Kota Padang Sidempuan",
       "wadmkk_tampil": "Kota Padangsidimpuan",
-      "wadmkc": "Padang Sidempuan Tenggara",
-      "wadmkd": "Goti",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Puskesmas Pembantu Desa Goti",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 12,
-      "wadmkk": "Kota Padang Sidempuan",
-      "wadmkk_tampil": "Kota Padangsidimpuan",
-      "wadmkc": "Padang Sidempuan Tenggara",
-      "wadmkd": "Goti",
+      "wadmkc": "Padang Sidempuan Batunadua",
+      "wadmkd": "Ujunggurap",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 2",
-      "remark": "SDN 200510",
+      "remark": "SMPN 10 Padang Sidempuan",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 7,
+      "wadmkk": "Kota Padang Sidempuan",
+      "wadmkk_tampil": "Kota Padangsidimpuan",
+      "wadmkc": "Padang Sidempuan Batunadua",
+      "wadmkd": "Ujunggurap",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 3",
+      "remark": "SDN 200305 Batunadua",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 10,
+      "wadmkk": "Kota Padang Sidempuan",
+      "wadmkk_tampil": "Kota Padangsidimpuan",
+      "wadmkc": "Padang Sidempuan Tenggara",
+      "wadmkd": "Huta Lombang",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 3",
+      "remark": "Masjid Nurul Iman",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -109,7 +123,7 @@
       "wadmkd": "Goti",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
-      "remark": "Kantor Camat Padangsidempuan Tenggara",
+      "remark": "Masjid Nurul Iman",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -123,6 +137,19 @@
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "KDMP Bandar Tarutung",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 18,
+      "wadmkk": "Tapanuli Selatan",
+      "wadmkk_tampil": "Tapanuli Selatan",
+      "wadmkc": "Angkola Selatan",
+      "wadmkd": "Pardomuan",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 2",
+      "remark": "SDN Saumer",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -154,14 +181,27 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 25,
+      "baris_excel": 24,
       "wadmkk": "Tapanuli Selatan",
       "wadmkk_tampil": "Tapanuli Selatan",
       "wadmkc": "Batang Toru",
       "wadmkd": "Hapesong Baru",
       "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 3",
+      "alternatif": "Alternatif 2",
       "remark": "Kompleks Huntap Hapesongbaru",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 28,
+      "wadmkk": "Tapanuli Selatan",
+      "wadmkk_tampil": "Tapanuli Selatan",
+      "wadmkc": "Muara Batang Toru",
+      "wadmkd": "Muara Huta Raja",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 3",
+      "remark": "Masjid Dusun Mabang I",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -180,6 +220,19 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
+      "baris_excel": 31,
+      "wadmkk": "Tapanuli Selatan",
+      "wadmkk_tampil": "Tapanuli Selatan",
+      "wadmkc": "Muara Batang Toru",
+      "wadmkd": "Hutaraja",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 3",
+      "remark": "Masjid Al Hidayah",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
       "baris_excel": 34,
       "wadmkk": "Tapanuli Selatan",
       "wadmkk_tampil": "Tapanuli Selatan",
@@ -187,7 +240,20 @@
       "wadmkd": "Aek Libung",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
-      "remark": "SDN 101107 Aek Libung",
+      "remark": "Bendung Sungai Batang Angkola",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 35,
+      "wadmkk": "Tapanuli Selatan",
+      "wadmkk_tampil": "Tapanuli Selatan",
+      "wadmkc": "Sayur Matinggi",
+      "wadmkd": "Sayur Matinggi",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 1",
+      "remark": "Kantor Kelurahan Sayur Matinggi",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -219,6 +285,19 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
+      "baris_excel": 42,
+      "wadmkk": "Tapanuli Selatan",
+      "wadmkk_tampil": "Tapanuli Selatan",
+      "wadmkc": "Sayur Matinggi",
+      "wadmkd": "Tolang Jae",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 2",
+      "remark": "SDN 101103 Tapanuli Selatan",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
       "baris_excel": 43,
       "wadmkk": "Tapanuli Selatan",
       "wadmkk_tampil": "Tapanuli Selatan",
@@ -226,7 +305,7 @@
       "wadmkd": "Tolang Jae",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
-      "remark": "SDN 101103 Tapanuli Selatan",
+      "remark": "Sekolah Madrasah Nurul Iman",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -239,7 +318,7 @@
       "wadmkd": "Marbun Toruan",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
-      "remark": "",
+      "remark": "Pasar Kecamatan",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -258,11 +337,24 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
+      "baris_excel": 50,
+      "wadmkk": "Humbang Hasundutan",
+      "wadmkk_tampil": "Humbang Hasundutan",
+      "wadmkc": "Baktiraja",
+      "wadmkd": "Si Unong Unong Julu",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 1",
+      "remark": "Kantor Desa Sinju",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
       "baris_excel": 51,
       "wadmkk": "Humbang Hasundutan",
       "wadmkk_tampil": "Humbang Hasundutan",
-      "wadmkc": "Lintong Nihuta",
-      "wadmkd": "Pargaulan",
+      "wadmkc": "Baktiraja",
+      "wadmkd": "Si Unong Unong Julu",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 2",
       "remark": "",
@@ -274,8 +366,47 @@
       "baris_excel": 52,
       "wadmkk": "Humbang Hasundutan",
       "wadmkk_tampil": "Humbang Hasundutan",
-      "wadmkc": "Lintong Nihuta",
-      "wadmkd": "Pargaulan",
+      "wadmkc": "Baktiraja",
+      "wadmkd": "Si Unong Unong Julu",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 3",
+      "remark": "",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 53,
+      "wadmkk": "Humbang Hasundutan",
+      "wadmkk_tampil": "Humbang Hasundutan",
+      "wadmkc": "Dolok Sanggul",
+      "wadmkd": "Silaga Laga",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 1",
+      "remark": "Kantor Desa Si Laga laga",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 54,
+      "wadmkk": "Humbang Hasundutan",
+      "wadmkk_tampil": "Humbang Hasundutan",
+      "wadmkc": "Dolok Sanggul",
+      "wadmkd": "Silaga Laga",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 2",
+      "remark": "",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 55,
+      "wadmkk": "Humbang Hasundutan",
+      "wadmkk_tampil": "Humbang Hasundutan",
+      "wadmkc": "Dolok Sanggul",
+      "wadmkd": "Silaga Laga",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
@@ -421,7 +552,7 @@
       "wadmkd": "Hutatoruan VI",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 1",
-      "remark": "",
+      "remark": "Kantor Kepala Desa",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -460,7 +591,7 @@
       "wadmkd": "Aek Siansimun",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 1",
-      "remark": "",
+      "remark": "Kantor Kepala Desa",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -518,118 +649,14 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 101,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Tukka",
-      "wadmkd": "Bonalumban",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 102,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Tukka",
-      "wadmkd": "Bonalumban",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 3",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 104,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Tukka",
-      "wadmkd": "Sipange",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 105,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Tukka",
-      "wadmkd": "Sipange",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 3",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 106,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Tukka",
-      "wadmkd": "Hutanabolon",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "SD Hutanabolon",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 107,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Tukka",
-      "wadmkd": "Hutanabolon",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 108,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Tukka",
-      "wadmkd": "Hutanabolon",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 3",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 109,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Pandan",
-      "wadmkd": "Sibuluan Nauli",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Kantor Kelurahan Sibuluan Nauli",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
       "baris_excel": 110,
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Pandan",
-      "wadmkd": "Sibuluan Nauli",
+      "wadmkc": "Barus",
+      "wadmkd": "Dusun I Desa Ujung Batu",
       "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
+      "alternatif": "Alternatif 1",
+      "remark": "Pasar Tarandam",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -638,8 +665,21 @@
       "baris_excel": 111,
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Pandan",
-      "wadmkd": "Sibuluan Nauli",
+      "wadmkc": "Barus",
+      "wadmkd": "Dusun I Desa Ujung Batu",
+      "keterangan": "Titik Penempatan Sirine Peringatan",
+      "alternatif": "Alternatif 2",
+      "remark": "Dusun I Desa Ujung Batu",
+      "x_dms": null,
+      "y_dms": null,
+      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
+    },
+    {
+      "baris_excel": 112,
+      "wadmkk": "Tapanuli Tengah",
+      "wadmkk_tampil": "Tapanuli Tengah",
+      "wadmkc": "Barus",
+      "wadmkd": "Dusun I Desa Ujung Batu",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
@@ -654,8 +694,8 @@
       "wadmkc": "Kolang",
       "wadmkd": "Kolang Nauli",
       "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
+      "alternatif": "Alternatif 1",
+      "remark": "Rumah Dinas Camat Kolang",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -667,8 +707,8 @@
       "wadmkc": "Kolang",
       "wadmkd": "Kolang Nauli",
       "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 3",
-      "remark": "",
+      "alternatif": "Alternatif 2",
+      "remark": "Kelurahan Kolang Nauli",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -677,24 +717,11 @@
       "baris_excel": 115,
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Sarudik",
-      "wadmkd": "",
+      "wadmkc": "Kolang",
+      "wadmkd": "Kolang Nauli",
       "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Perbatasan Sarudik - Sibolga",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 116,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Sarudik",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
+      "alternatif": "Alternatif 3",
+      "remark": "Kantor Camat Kolang",
       "x_dms": null,
       "y_dms": null,
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
@@ -704,20 +731,7 @@
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
       "wadmkc": "Sarudik",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 3",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 119,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Sibabangun",
-      "wadmkd": "",
+      "wadmkd": "Sibuluan Nalambok",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 2",
       "remark": "",
@@ -726,37 +740,11 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 120,
+      "baris_excel": 118,
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Sibabangun",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 3",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 122,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Badiri",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 123,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Badiri",
-      "wadmkd": "",
+      "wadmkc": "Sarudik",
+      "wadmkd": "Sibuluan Nalambok",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
@@ -769,33 +757,7 @@
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
       "wadmkc": "Badiri",
-      "wadmkd": "Hutabalang",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "Puskesmas Hutabalang",
-      "x_dms": null,
-      "y_dms": "1° 36' 9.727\" N",
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: dms)"
-    },
-    {
-      "baris_excel": 125,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Badiri",
-      "wadmkd": "Hutabalang",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 126,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Badiri",
-      "wadmkd": "Hutabalang",
+      "wadmkd": "Lopian",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
@@ -804,24 +766,11 @@
       "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
     },
     {
-      "baris_excel": 128,
+      "baris_excel": 127,
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
       "wadmkc": "Badiri",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 129,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Badiri",
-      "wadmkd": "",
+      "wadmkd": "Gunung Kelambu",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
@@ -833,73 +782,8 @@
       "baris_excel": 130,
       "wadmkk": "Tapanuli Tengah",
       "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Barus",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 131,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Barus",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 132,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Barus",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 3",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 133,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Barus",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 1",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 134,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Barus",
-      "wadmkd": "",
-      "keterangan": "Titik Penempatan Sirine Peringatan",
-      "alternatif": "Alternatif 2",
-      "remark": "",
-      "x_dms": null,
-      "y_dms": null,
-      "alasan": "koordinat tidak lengkap (X: kosong, Y: kosong)"
-    },
-    {
-      "baris_excel": 135,
-      "wadmkk": "Tapanuli Tengah",
-      "wadmkk_tampil": "Tapanuli Tengah",
-      "wadmkc": "Barus",
-      "wadmkd": "",
+      "wadmkc": "Badiri",
+      "wadmkd": "Lubuk Ampolu",
       "keterangan": "Titik Penempatan Sirine Peringatan",
       "alternatif": "Alternatif 3",
       "remark": "",
@@ -911,7 +795,7 @@
   "rakor_sumber": "data/v2/sumber/rakor_tapanuli_utara_13_calon_desa.json",
   "rakor_ditambahkan": [
     {
-      "id": "SRN-T2-068",
+      "id": "SRN-T2-072",
       "wadmkc": "Simangumban",
       "wadmkd": "Simangumban Julu",
       "lat": 1.73021389,
@@ -919,7 +803,7 @@
       "confidence": "tinggi"
     },
     {
-      "id": "SRN-T2-069",
+      "id": "SRN-T2-073",
       "wadmkc": "Muara",
       "wadmkd": "Hutanagodang",
       "lat": 2.3328625,
@@ -927,7 +811,7 @@
       "confidence": "sedang"
     },
     {
-      "id": "SRN-T2-070",
+      "id": "SRN-T2-074",
       "wadmkc": "Siatas Barita",
       "wadmkd": "Sitompul",
       "lat": 1.991722,
@@ -935,7 +819,7 @@
       "confidence": "tinggi"
     },
     {
-      "id": "SRN-T2-071",
+      "id": "SRN-T2-075",
       "wadmkc": "Purbatua",
       "wadmkd": "Sibulan-bulan",
       "lat": 1.6722375,
@@ -951,7 +835,7 @@
   "koordinat_pengguna_sumber": "data/v2/sumber/koordinat_dari_pengguna.json",
   "koordinat_pengguna_ditambahkan": [
     {
-      "id": "SRN-T2-072",
+      "id": "SRN-T2-076",
       "baris_excel": 62,
       "wadmkc": "Pahae Jae",
       "wadmkd": "Setia",
@@ -963,7 +847,7 @@
       "confidence": "tinggi"
     },
     {
-      "id": "SRN-T2-073",
+      "id": "SRN-T2-077",
       "baris_excel": 71,
       "wadmkc": "Simangumban",
       "wadmkd": "Aek Nabara",
@@ -976,5 +860,5 @@
     }
   ],
   "buffer_tahap_i_tidak_ketemu": [],
-  "total_v2": 264
+  "total_v2": 268
 }
