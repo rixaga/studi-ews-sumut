@@ -123,12 +123,22 @@ def kalibrasi(dem, data, rep):
                 l = next(x for x in data["link"] if x["id"] == sid)
                 pasangan.append(((r["lat"], r["lon"]), rep["tinggi_repeater_m"], l["lat"], l["lon"],
                                  a["tinggi_sirine_m"], h["redaman_andal_db"], h["lintasan"]))
-    selisih_los, selisih_nlos = [], []
+    selisih_los, selisih_nlos, cepat_list = [], [], []
     for tx, htx, lat, lon, hrx, itm, lint in pasangan:
-        cepat, _, _ = model_cepat(dem, tx, htx, [lat], [lon], hrx)
+        cepat, rasio, _ = model_cepat(dem, tx, htx, [lat], [lon], hrx)
+        cepat_list.append((float(cepat[0]), float(rasio[0]), itm))
         (selisih_nlos if lint == "terhalang" else selisih_los).append(itm - float(cepat[0]))
     los, nlos = np.array(selisih_los), np.array(selisih_nlos)
+    k_los, k_nlos = float(np.median(los)), float(np.median(nlos)) if len(nlos) else 0.0
+    budget = anggaran() - ar.ASUMSI["sensitivitas_dbm"]
+    sama = 0
+    for c, r, itm in cepat_list:
+        s_cepat = status_dari(np.array([budget - c - (k_los if r >= 0 else k_nlos)]), np.array([r]))[0]
+        s_itm = status_dari(np.array([budget - itm]), np.array([r]))[0]
+        sama += int(s_cepat == s_itm)
     return {
+        "link_uji": len(cepat_list),
+        "persen_status_sama": round(100 * sama / max(1, len(cepat_list))),
         "koreksi_los_db": round(float(np.median(los)), 1),
         "koreksi_terhalang_db": round(float(np.median(nlos)), 1) if len(nlos) else 0.0,
         "n_los": int(len(los)), "n_terhalang": int(len(nlos)),

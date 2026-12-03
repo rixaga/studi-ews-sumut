@@ -5450,7 +5450,7 @@
         "remark": "Kantor Desa Huta Lombang",
         "x_dms": "99° 19' 23.372\" E",
         "y_dms": "1° 19' 45.670\" N",
-        "baris_excel": 5,
+        "baris_excel": 8,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5478,7 +5478,7 @@
         "remark": "Kantor SDA DI Paya Sordang",
         "x_dms": "99° 19' 27.566\" E",
         "y_dms": "1° 19' 47.233\" N",
-        "baris_excel": 6,
+        "baris_excel": 9,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5500,13 +5500,13 @@
         "wadmkk": "Kota Padang Sidempuan",
         "wadmkk_tampil": "Kota Padangsidimpuan",
         "wadmkc": "Padang Sidempuan Tenggara",
-        "wadmkd": "Huta Lombang",
+        "wadmkd": "Goti",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 3",
-        "remark": "Bendungan Paya Sordang",
-        "x_dms": "99° 19' 27.566\" E",
-        "y_dms": "1° 19' 47.233\" N",
-        "baris_excel": 7,
+        "alternatif": "Alternatif 1",
+        "remark": "SDN 200510",
+        "x_dms": "99° 18' 38.127\" E",
+        "y_dms": "1° 19' 41.489\" N",
+        "baris_excel": 11,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5514,8 +5514,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          99.32432389,
-          1.32978694
+          99.31059083,
+          1.32819139
         ]
       }
     },
@@ -5528,13 +5528,13 @@
         "wadmkk": "Kota Padang Sidempuan",
         "wadmkk_tampil": "Kota Padangsidimpuan",
         "wadmkc": "Padang Sidempuan Tenggara",
-        "wadmkd": "Manunggang Jae",
+        "wadmkd": "Goti",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 2",
-        "remark": "SDN 200506 Padang Sidempuan",
-        "x_dms": "99° 19' 56.464\" E",
-        "y_dms": "1° 19' 32.256\" N",
-        "baris_excel": 9,
+        "remark": "Puskesmas Pembantu Desa Goti",
+        "x_dms": "99° 19' 12.656\" E",
+        "y_dms": "1° 19' 37.396\" N",
+        "baris_excel": 12,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5542,8 +5542,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          99.33235111,
-          1.32562667
+          99.32018222,
+          1.32705444
         ]
       }
     },
@@ -5552,34 +5552,6 @@
       "id": "SRN-T2-008",
       "properties": {
         "id": "SRN-T2-008",
-        "jenis": "sirine",
-        "wadmkk": "Kota Padang Sidempuan",
-        "wadmkk_tampil": "Kota Padangsidimpuan",
-        "wadmkc": "Padang Sidempuan Tenggara",
-        "wadmkd": "Manunggang Jae",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 3",
-        "remark": "Kantor SDA DI Paya Sordang",
-        "x_dms": "99° 19' 27.566\" E",
-        "y_dms": "1° 19' 47.233\" N",
-        "baris_excel": 10,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.32432389,
-          1.32978694
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-009",
-      "properties": {
-        "id": "SRN-T2-009",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5605,9 +5577,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-010",
+      "id": "SRN-T2-009",
       "properties": {
-        "id": "SRN-T2-010",
+        "id": "SRN-T2-009",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5633,9 +5605,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-011",
+      "id": "SRN-T2-010",
       "properties": {
-        "id": "SRN-T2-011",
+        "id": "SRN-T2-010",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5643,38 +5615,10 @@
         "wadmkd": "Pardomuan",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
-        "remark": "SDN Sirancitan Perdamaian",
-        "x_dms": "99° 7' 30.129\" E",
-        "y_dms": "1° 17' 17.150\" N",
-        "baris_excel": 17,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.12503583,
-          1.28809722
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-012",
-      "properties": {
-        "id": "SRN-T2-012",
-        "jenis": "sirine",
-        "wadmkk": "Tapanuli Selatan",
-        "wadmkk_tampil": "Tapanuli Selatan",
-        "wadmkc": "Angkola Selatan",
-        "wadmkd": "Pardomuan",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
         "remark": "Kantor Kelurahan Pardomuan",
         "x_dms": "99° 10' 26.972\" E",
         "y_dms": "1° 17' 51.951\" N",
-        "baris_excel": 18,
+        "baris_excel": 17,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5689,9 +5633,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-013",
+      "id": "SRN-T2-011",
       "properties": {
-        "id": "SRN-T2-013",
+        "id": "SRN-T2-011",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5717,9 +5661,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-014",
+      "id": "SRN-T2-012",
       "properties": {
-        "id": "SRN-T2-014",
+        "id": "SRN-T2-012",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5745,9 +5689,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-015",
+      "id": "SRN-T2-013",
       "properties": {
-        "id": "SRN-T2-015",
+        "id": "SRN-T2-013",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5755,38 +5699,10 @@
         "wadmkd": "Hapesong Baru",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
-        "remark": "Kantor Desa Hapesong Baru",
-        "x_dms": "99° 4' 3.111\" E",
-        "y_dms": "1° 28' 32.939\" N",
-        "baris_excel": 23,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.06753083,
-          1.47581639
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-016",
-      "properties": {
-        "id": "SRN-T2-016",
-        "jenis": "sirine",
-        "wadmkk": "Tapanuli Selatan",
-        "wadmkk_tampil": "Tapanuli Selatan",
-        "wadmkc": "Batang Toru",
-        "wadmkd": "Hapesong Baru",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
         "remark": "SDN 101220 Hapesongbaru",
         "x_dms": "99° 3' 41.164\" E",
         "y_dms": "1° 28' 34.721\" N",
-        "baris_excel": 24,
+        "baris_excel": 23,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5801,20 +5717,20 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-017",
+      "id": "SRN-T2-014",
       "properties": {
-        "id": "SRN-T2-017",
+        "id": "SRN-T2-014",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
-        "wadmkc": "Muara Batang Toru",
-        "wadmkd": "Muara Huta Raja",
+        "wadmkc": "Batang Toru",
+        "wadmkd": "Hapesong Baru",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 1",
-        "remark": "SDN 100904",
-        "x_dms": "98° 59' 37.863\" E",
-        "y_dms": "1° 26' 4.416\" N",
-        "baris_excel": 26,
+        "alternatif": "Alternatif 3",
+        "remark": "Kantor Desa Hapesong Baru",
+        "x_dms": "99° 4' 3.111\" E",
+        "y_dms": "1° 28' 32.939\" N",
+        "baris_excel": 25,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5822,27 +5738,27 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.99385083,
-          1.43456
+          99.06753083,
+          1.47581639
         ]
       }
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-018",
+      "id": "SRN-T2-015",
       "properties": {
-        "id": "SRN-T2-018",
+        "id": "SRN-T2-015",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
         "wadmkc": "Muara Batang Toru",
         "wadmkd": "Muara Huta Raja",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
-        "remark": "Kantor Desa Muara Huta Raja",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Desa Muara Huta Raja (Dusun Mabangpasir)",
         "x_dms": "98° 56' 31.885\" E",
         "y_dms": "1° 25' 36.565\" N",
-        "baris_excel": 27,
+        "baris_excel": 26,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5857,20 +5773,20 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-019",
+      "id": "SRN-T2-016",
       "properties": {
-        "id": "SRN-T2-019",
+        "id": "SRN-T2-016",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
         "wadmkc": "Muara Batang Toru",
         "wadmkd": "Muara Huta Raja",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 3",
-        "remark": "Kantor Desa Mabangpasir",
-        "x_dms": "98° 59' 35.620\" E",
-        "y_dms": "1° 25' 8.830\" N",
-        "baris_excel": 28,
+        "alternatif": "Alternatif 2",
+        "remark": "SDN 100904",
+        "x_dms": "98° 59' 37.863\" E",
+        "y_dms": "1° 26' 4.416\" N",
+        "baris_excel": 27,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -5878,16 +5794,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.99322778,
-          1.41911944
+          98.99385083,
+          1.43456
         ]
       }
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-020",
+      "id": "SRN-T2-017",
       "properties": {
-        "id": "SRN-T2-020",
+        "id": "SRN-T2-017",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5913,37 +5829,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-021",
+      "id": "SRN-T2-018",
       "properties": {
-        "id": "SRN-T2-021",
-        "jenis": "sirine",
-        "wadmkk": "Tapanuli Selatan",
-        "wadmkk_tampil": "Tapanuli Selatan",
-        "wadmkc": "Muara Batang Toru",
-        "wadmkd": "Hutaraja",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 3",
-        "remark": "SDN 100903 Hutaraja",
-        "x_dms": "98° 59' 28.417\" E",
-        "y_dms": "1° 27' 22.147\" N",
-        "baris_excel": 31,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.99122694,
-          1.45615194
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-022",
-      "properties": {
-        "id": "SRN-T2-022",
+        "id": "SRN-T2-018",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5951,7 +5839,7 @@
         "wadmkd": "Aek Libung",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
-        "remark": "SDN 10196 Aek Libung",
+        "remark": "SDN 101107 Aek Libung",
         "x_dms": "99° 25' 20.673\" E",
         "y_dms": "1° 9' 14.748\" N",
         "baris_excel": 32,
@@ -5969,9 +5857,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-023",
+      "id": "SRN-T2-019",
       "properties": {
-        "id": "SRN-T2-023",
+        "id": "SRN-T2-019",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -5997,20 +5885,20 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-024",
+      "id": "SRN-T2-020",
       "properties": {
-        "id": "SRN-T2-024",
+        "id": "SRN-T2-020",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
         "wadmkc": "Sayur Matinggi",
         "wadmkd": "Sayur Matinggi",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 1",
+        "alternatif": "Alternatif 2",
         "remark": "Puskesmas Sayur Matinggi",
         "x_dms": "99° 25' 46.750\" E",
         "y_dms": "1° 8' 49.773\" N",
-        "baris_excel": 35,
+        "baris_excel": 36,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6025,20 +5913,20 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-025",
+      "id": "SRN-T2-021",
       "properties": {
-        "id": "SRN-T2-025",
+        "id": "SRN-T2-021",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
         "wadmkc": "Sayur Matinggi",
         "wadmkd": "Sayur Matinggi",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
+        "alternatif": "Alternatif 3",
         "remark": "SDN 101118 Sayur Matinggi",
         "x_dms": "99° 25' 52.429\" E",
         "y_dms": "1° 8' 32.202\" N",
-        "baris_excel": 36,
+        "baris_excel": 37,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6053,37 +5941,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-026",
+      "id": "SRN-T2-022",
       "properties": {
-        "id": "SRN-T2-026",
-        "jenis": "sirine",
-        "wadmkk": "Tapanuli Selatan",
-        "wadmkk_tampil": "Tapanuli Selatan",
-        "wadmkc": "Sayur Matinggi",
-        "wadmkd": "Sayur Matinggi",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 3",
-        "remark": "SDN 101105 Sayur Matinggi",
-        "x_dms": "99° 25' 34.539\" E",
-        "y_dms": "1° 8' 58.126\" N",
-        "baris_excel": 37,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.42626083,
-          1.14947944
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-027",
-      "properties": {
-        "id": "SRN-T2-027",
+        "id": "SRN-T2-022",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -6109,9 +5969,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-028",
+      "id": "SRN-T2-023",
       "properties": {
-        "id": "SRN-T2-028",
+        "id": "SRN-T2-023",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Selatan",
         "wadmkk_tampil": "Tapanuli Selatan",
@@ -6137,37 +5997,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-029",
+      "id": "SRN-T2-024",
       "properties": {
-        "id": "SRN-T2-029",
-        "jenis": "sirine",
-        "wadmkk": "Tapanuli Selatan",
-        "wadmkk_tampil": "Tapanuli Selatan",
-        "wadmkc": "Sayur Matinggi",
-        "wadmkd": "Tolang Jae",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
-        "remark": "Kantor Kecamatan Sayur Matinggi",
-        "x_dms": "99° 25' 42.678\" E",
-        "y_dms": "1° 8' 46.705\" N",
-        "baris_excel": 42,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.42852167,
-          1.14630694
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-030",
-      "properties": {
-        "id": "SRN-T2-030",
+        "id": "SRN-T2-024",
         "jenis": "sirine",
         "wadmkk": "Humbang Hasundutan",
         "wadmkk_tampil": "Humbang Hasundutan",
@@ -6193,9 +6025,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-031",
+      "id": "SRN-T2-025",
       "properties": {
-        "id": "SRN-T2-031",
+        "id": "SRN-T2-025",
         "jenis": "sirine",
         "wadmkk": "Humbang Hasundutan",
         "wadmkk_tampil": "Humbang Hasundutan",
@@ -6221,9 +6053,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-032",
+      "id": "SRN-T2-026",
       "properties": {
-        "id": "SRN-T2-032",
+        "id": "SRN-T2-026",
         "jenis": "sirine",
         "wadmkk": "Humbang Hasundutan",
         "wadmkk_tampil": "Humbang Hasundutan",
@@ -6249,9 +6081,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-033",
+      "id": "SRN-T2-027",
       "properties": {
-        "id": "SRN-T2-033",
+        "id": "SRN-T2-027",
         "jenis": "sirine",
         "wadmkk": "Humbang Hasundutan",
         "wadmkk_tampil": "Humbang Hasundutan",
@@ -6277,121 +6109,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-034",
+      "id": "SRN-T2-028",
       "properties": {
-        "id": "SRN-T2-034",
-        "jenis": "sirine",
-        "wadmkk": "Humbang Hasundutan",
-        "wadmkk_tampil": "Humbang Hasundutan",
-        "wadmkc": "Lintong Nihuta",
-        "wadmkd": "Pargaulan",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 1",
-        "remark": "SDN 173333",
-        "x_dms": "98° 51' 41.534\" E",
-        "y_dms": "2° 15' 42.702\" N",
-        "baris_excel": 50,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.86153722,
-          2.26186167
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-035",
-      "properties": {
-        "id": "SRN-T2-035",
-        "jenis": "sirine",
-        "wadmkk": "Humbang Hasundutan",
-        "wadmkk_tampil": "Humbang Hasundutan",
-        "wadmkc": "Baktiraja",
-        "wadmkd": "Sinambela",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 1",
-        "remark": "SDN 176356 Simanulang Baktiraja",
-        "x_dms": "98° 49' 13.437\" E",
-        "y_dms": "2° 18' 48.386\" N",
-        "baris_excel": 53,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.82039917,
-          2.31344056
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-036",
-      "properties": {
-        "id": "SRN-T2-036",
-        "jenis": "sirine",
-        "wadmkk": "Humbang Hasundutan",
-        "wadmkk_tampil": "Humbang Hasundutan",
-        "wadmkc": "Baktiraja",
-        "wadmkd": "Sinambela",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
-        "remark": "SDN 173360 Baktiraja",
-        "x_dms": "98° 49' 21.917\" E",
-        "y_dms": "2° 19' 17.235\" N",
-        "baris_excel": 54,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.82275472,
-          2.32145417
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-037",
-      "properties": {
-        "id": "SRN-T2-037",
-        "jenis": "sirine",
-        "wadmkk": "Humbang Hasundutan",
-        "wadmkk_tampil": "Humbang Hasundutan",
-        "wadmkc": "Baktiraja",
-        "wadmkd": "Sinambela",
-        "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 3",
-        "remark": "SMAN 1 Baktiraja",
-        "x_dms": "98° 49' 24.051\" E",
-        "y_dms": "2° 19' 23.831\" N",
-        "baris_excel": 55,
-        "status": "usulan_studi",
-        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
-        "tahap": "Tahap II"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.8233475,
-          2.32328639
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "SRN-T2-038",
-      "properties": {
-        "id": "SRN-T2-038",
+        "id": "SRN-T2-028",
         "jenis": "sirine",
         "wadmkk": "Humbang Hasundutan",
         "wadmkk_tampil": "Humbang Hasundutan",
@@ -6417,9 +6137,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-039",
+      "id": "SRN-T2-029",
       "properties": {
-        "id": "SRN-T2-039",
+        "id": "SRN-T2-029",
         "jenis": "sirine",
         "wadmkk": "Humbang Hasundutan",
         "wadmkk_tampil": "Humbang Hasundutan",
@@ -6445,9 +6165,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-040",
+      "id": "SRN-T2-030",
       "properties": {
-        "id": "SRN-T2-040",
+        "id": "SRN-T2-030",
         "jenis": "sirine",
         "wadmkk": "Humbang Hasundutan",
         "wadmkk_tampil": "Humbang Hasundutan",
@@ -6473,9 +6193,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-041",
+      "id": "SRN-T2-031",
       "properties": {
-        "id": "SRN-T2-041",
+        "id": "SRN-T2-031",
         "jenis": "sirine",
         "wadmkk": "Humbang Hasundutan",
         "wadmkk_tampil": "Humbang Hasundutan",
@@ -6501,9 +6221,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-042",
+      "id": "SRN-T2-032",
       "properties": {
-        "id": "SRN-T2-042",
+        "id": "SRN-T2-032",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6529,9 +6249,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-043",
+      "id": "SRN-T2-033",
       "properties": {
-        "id": "SRN-T2-043",
+        "id": "SRN-T2-033",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6557,9 +6277,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-044",
+      "id": "SRN-T2-034",
       "properties": {
-        "id": "SRN-T2-044",
+        "id": "SRN-T2-034",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6585,9 +6305,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-045",
+      "id": "SRN-T2-035",
       "properties": {
-        "id": "SRN-T2-045",
+        "id": "SRN-T2-035",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6613,9 +6333,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-046",
+      "id": "SRN-T2-036",
       "properties": {
-        "id": "SRN-T2-046",
+        "id": "SRN-T2-036",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6641,9 +6361,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-047",
+      "id": "SRN-T2-037",
       "properties": {
-        "id": "SRN-T2-047",
+        "id": "SRN-T2-037",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6669,9 +6389,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-048",
+      "id": "SRN-T2-038",
       "properties": {
-        "id": "SRN-T2-048",
+        "id": "SRN-T2-038",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6697,9 +6417,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-049",
+      "id": "SRN-T2-039",
       "properties": {
-        "id": "SRN-T2-049",
+        "id": "SRN-T2-039",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6725,9 +6445,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-050",
+      "id": "SRN-T2-040",
       "properties": {
-        "id": "SRN-T2-050",
+        "id": "SRN-T2-040",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -6753,9 +6473,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-051",
+      "id": "SRN-T2-041",
       "properties": {
-        "id": "SRN-T2-051",
+        "id": "SRN-T2-041",
         "jenis": "sirine",
         "wadmkk": "Kota Sibolga",
         "wadmkk_tampil": "Kota Sibolga",
@@ -6763,9 +6483,9 @@
         "wadmkd": "Aek Muara Pinang",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
-        "remark": "SDN 081236",
-        "x_dms": "98° 47' 57.802\" E",
-        "y_dms": "1° 43' 29.005\" N",
+        "remark": "Kantor Kelurahan Aek Muara Pinang",
+        "x_dms": "98° 48' 3.064\" E",
+        "y_dms": "1° 43' 28.362\" N",
         "baris_excel": 89,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
@@ -6774,8 +6494,288 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.79938944,
-          1.72472361
+          98.80085111,
+          1.724545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-042",
+      "properties": {
+        "id": "SRN-T2-042",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Selatan",
+        "wadmkd": "Aek Muara Pinang",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 2",
+        "remark": "Dinas Kesehatan Puskesmas Aek Muara Pinang",
+        "x_dms": "98° 48' 1.663\" E",
+        "y_dms": "1° 43' 30.558\" N",
+        "baris_excel": 90,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.80046194,
+          1.725155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-043",
+      "properties": {
+        "id": "SRN-T2-043",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Selatan",
+        "wadmkd": "Aek Muara Pinang",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 2",
+        "remark": "Gedung Sekolah TK/PAUD",
+        "x_dms": "98° 48' 1.498\" E",
+        "y_dms": "1° 43' 30.688\" N",
+        "baris_excel": 91,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.80041611,
+          1.72519111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-044",
+      "properties": {
+        "id": "SRN-T2-044",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Utara",
+        "wadmkd": "Hutabarangan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Kelurahan Hutabarangan",
+        "x_dms": "98° 47' 6.173\" E",
+        "y_dms": "1° 44' 58.312\" N",
+        "baris_excel": 92,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.78504806,
+          1.74953111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-045",
+      "properties": {
+        "id": "SRN-T2-045",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Utara",
+        "wadmkd": "Hutabarangan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 2",
+        "remark": "Halaman Posyandu Terpadu (Postu)",
+        "x_dms": "98° 47' 25.242\" E",
+        "y_dms": "1° 44' 57.689\" N",
+        "baris_excel": 93,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.790345,
+          1.74935806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-046",
+      "properties": {
+        "id": "SRN-T2-046",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Utara",
+        "wadmkd": "Hutabarangan",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 3",
+        "remark": "Halaman Bekas SD",
+        "x_dms": "98° 47' 25.102\" E",
+        "y_dms": "1° 44' 57.678\" N",
+        "baris_excel": 94,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.79030611,
+          1.749355
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-047",
+      "properties": {
+        "id": "SRN-T2-047",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Selatan",
+        "wadmkd": "Aek Habil",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Kelurahan Aek Habil dan Dinas Sosial",
+        "x_dms": "98° 47' 56.440\" E",
+        "y_dms": "1° 43' 38.129\" N",
+        "baris_excel": 95,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.79901111,
+          1.72725806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-048",
+      "properties": {
+        "id": "SRN-T2-048",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Selatan",
+        "wadmkd": "Aek Habil",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 2",
+        "remark": "Kantor Kecamatan Sibolga Selatan",
+        "x_dms": "98° 47' 22.351\" E",
+        "y_dms": "1° 44' 59.813\" N",
+        "baris_excel": 96,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.78954194,
+          1.74994806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-049",
+      "properties": {
+        "id": "SRN-T2-049",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Selatan",
+        "wadmkd": "Aek Habil",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 3",
+        "remark": "Sd Negeri 084080 Sibolga",
+        "x_dms": "98° 47' 48.674\" E",
+        "y_dms": "1° 43' 36.595\" N",
+        "baris_excel": 97,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.79685389,
+          1.72683194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-050",
+      "properties": {
+        "id": "SRN-T2-050",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Utara",
+        "wadmkd": "Kota Baringin",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Sanggar Kegiatan Belajar",
+        "x_dms": "98° 46' 40.069\" E",
+        "y_dms": "1° 44' 41.993\" N",
+        "baris_excel": 98,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.77779694,
+          1.74499806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-051",
+      "properties": {
+        "id": "SRN-T2-051",
+        "jenis": "sirine",
+        "wadmkk": "Kota Sibolga",
+        "wadmkk_tampil": "Kota Sibolga",
+        "wadmkc": "Sibolga Utara",
+        "wadmkd": "Kota Baringin",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 2",
+        "remark": "Dinas Pendidikan",
+        "x_dms": "98° 46' 58.037\" E",
+        "y_dms": "1° 44' 47.555\" N",
+        "baris_excel": 99,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.78278806,
+          1.74654306
         ]
       }
     },
@@ -6787,14 +6787,14 @@
         "jenis": "sirine",
         "wadmkk": "Kota Sibolga",
         "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Selatan",
-        "wadmkd": "Aek Muara Pinang",
+        "wadmkc": "Sibolga Utara",
+        "wadmkd": "Kota Baringin",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
-        "remark": "Kodim 0211 Tapanuli Tengah",
-        "x_dms": "98° 48' 2.068\" E",
-        "y_dms": "1° 43' 37.668\" N",
-        "baris_excel": 90,
+        "alternatif": "Alternatif 3",
+        "remark": "Kantor Kelurahan Kota Baringin",
+        "x_dms": "98° 46' 57.122\" E",
+        "y_dms": "1° 44' 46.860\" N",
+        "baris_excel": 100,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6802,8 +6802,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.80057444,
-          1.72713
+          98.78253389,
+          1.74635
         ]
       }
     },
@@ -6813,16 +6813,16 @@
       "properties": {
         "id": "SRN-T2-053",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Selatan",
-        "wadmkd": "Aek Muara Pinang",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Bona Lumban",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
-        "remark": "SDN 200509 Pulobauk",
-        "x_dms": "99° 19' 40.385\" E",
-        "y_dms": "1° 20' 5.736\" N",
-        "baris_excel": 91,
+        "alternatif": "Alternatif 1",
+        "remark": "SD Negeri 155680 Bona lumban",
+        "x_dms": "98.861987°E",
+        "y_dms": "1.692786°N",
+        "baris_excel": 101,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6830,8 +6830,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          99.32788472,
-          1.33492667
+          98.861987,
+          1.692786
         ]
       }
     },
@@ -6841,16 +6841,16 @@
       "properties": {
         "id": "SRN-T2-054",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Utara",
-        "wadmkd": "Sibolga Ilir",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Bona Lumban",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 1",
-        "remark": "SDN 081235 Sibolga",
-        "x_dms": "98° 46' 14.632\" E",
-        "y_dms": "1° 44' 57.542\" N",
-        "baris_excel": 92,
+        "alternatif": "Alternatif 2",
+        "remark": "Kantor Lurah Bonalumban",
+        "x_dms": "98.863468°E",
+        "y_dms": "1.693070°N",
+        "baris_excel": 102,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6858,8 +6858,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.77073111,
-          1.74931722
+          98.863468,
+          1.69307
         ]
       }
     },
@@ -6869,16 +6869,16 @@
       "properties": {
         "id": "SRN-T2-055",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Utara",
-        "wadmkd": "Sibolga Ilir",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Bona Lumban",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 2",
-        "remark": "SMPN 4 Sibolga",
-        "x_dms": "98° 46' 13.622\" E",
-        "y_dms": "1° 44' 47.589\" N",
-        "baris_excel": 93,
+        "alternatif": "Alternatif 3",
+        "remark": "Gereja GKLI",
+        "x_dms": "98.862220°E",
+        "y_dms": "1.695710°N",
+        "baris_excel": 103,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6886,8 +6886,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.77045056,
-          1.7465525
+          98.86222,
+          1.69571
         ]
       }
     },
@@ -6897,16 +6897,16 @@
       "properties": {
         "id": "SRN-T2-056",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Selatan",
-        "wadmkd": "Aek Habil",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Sipange",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
-        "remark": "Kantor Kecamatan Sibolga Selatan",
-        "x_dms": "98° 47' 53.824\" E",
-        "y_dms": "1° 43' 41.593\" N",
-        "baris_excel": 94,
+        "remark": "Sd Negeri Sipange",
+        "x_dms": "98.869167°E",
+        "y_dms": "1.667500°N",
+        "baris_excel": 104,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6914,8 +6914,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.79828444,
-          1.72822028
+          98.869167,
+          1.6675
         ]
       }
     },
@@ -6925,16 +6925,16 @@
       "properties": {
         "id": "SRN-T2-057",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Selatan",
-        "wadmkd": "Aek Habil",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Sipange",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 2",
-        "remark": "Dinas Sosial Kota Sibolga",
-        "x_dms": "98° 47' 56.473\" E",
-        "y_dms": "1° 43' 38.144\" N",
-        "baris_excel": 95,
+        "remark": "Kantor Lurah Sipange",
+        "x_dms": "98.870278°E",
+        "y_dms": "1.666389°N",
+        "baris_excel": 105,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6942,8 +6942,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.79902028,
-          1.72726222
+          98.870278,
+          1.666389
         ]
       }
     },
@@ -6953,16 +6953,16 @@
       "properties": {
         "id": "SRN-T2-058",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Selatan",
-        "wadmkd": "Aek Habil",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Sipange",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 3",
-        "remark": "SDN 084080",
-        "x_dms": "98° 47' 49.689\" E",
-        "y_dms": "1° 43' 37.055\" N",
-        "baris_excel": 96,
+        "remark": "Gereja HKBP Sipange",
+        "x_dms": "98.866667°E",
+        "y_dms": "1.668333°N",
+        "baris_excel": 106,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6970,8 +6970,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.79713583,
-          1.72695972
+          98.866667,
+          1.668333
         ]
       }
     },
@@ -6981,16 +6981,16 @@
       "properties": {
         "id": "SRN-T2-059",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Utara",
-        "wadmkd": "Simare-Mare",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Hutanabolon",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
-        "remark": "Kantor Wali Kota Sibolga",
-        "x_dms": "98° 46' 31.883\" E",
-        "y_dms": "1° 44' 45.755\" N",
-        "baris_excel": 97,
+        "remark": "SD negri 155678 Hutanabolon",
+        "x_dms": "98.879330° E",
+        "y_dms": "1.685364° N",
+        "baris_excel": 107,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -6998,8 +6998,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.77552306,
-          1.74604306
+          98.87933,
+          1.685364
         ]
       }
     },
@@ -7009,16 +7009,16 @@
       "properties": {
         "id": "SRN-T2-060",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Utara",
-        "wadmkd": "Simare-Mare",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Hutanabolon",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 2",
-        "remark": "Taman Makam Pahlawan",
-        "x_dms": "98° 46' 33.717\" E",
-        "y_dms": "1° 44' 55.631\" N",
-        "baris_excel": 98,
+        "remark": "Masjid Al Huda Hutanabolon",
+        "x_dms": "98.879516° E",
+        "y_dms": "1.684421° N",
+        "baris_excel": 108,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -7026,8 +7026,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.7760325,
-          1.74878639
+          98.879516,
+          1.684421
         ]
       }
     },
@@ -7037,16 +7037,16 @@
       "properties": {
         "id": "SRN-T2-061",
         "jenis": "sirine",
-        "wadmkk": "Kota Sibolga",
-        "wadmkk_tampil": "Kota Sibolga",
-        "wadmkc": "Sibolga Utara",
-        "wadmkd": "Simare-Mare",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Tukka",
+        "wadmkd": "Hutanabolon",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 3",
-        "remark": "SDN Sibolga",
-        "x_dms": "98° 46' 27.029\" E",
-        "y_dms": "1° 44' 41.576\" N",
-        "baris_excel": 99,
+        "remark": "Kantor Kelurahan Baru Hutanabolon",
+        "x_dms": "98.872669° E",
+        "y_dms": "1.682833° N",
+        "baris_excel": 109,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -7054,8 +7054,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.77417472,
-          1.74488222
+          98.872669,
+          1.682833
         ]
       }
     },
@@ -7067,14 +7067,14 @@
         "jenis": "sirine",
         "wadmkk": "Tapanuli Tengah",
         "wadmkk_tampil": "Tapanuli Tengah",
-        "wadmkc": "Tukka",
-        "wadmkd": "Bonalumban",
+        "wadmkc": "Sarudik",
+        "wadmkd": "Sibuluan Nalambok",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
-        "remark": "Kantor Kelurahan Bonalumban",
-        "x_dms": "98° 51' 48.457\" E",
-        "y_dms": "1° 41' 34.573\" N",
-        "baris_excel": 100,
+        "remark": "Kantor Kelurahan Sibuluan Nalambok",
+        "x_dms": "98.820833°E",
+        "y_dms": "1.713333°N",
+        "baris_excel": 116,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -7082,8 +7082,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.86346028,
-          1.69293694
+          98.820833,
+          1.713333
         ]
       }
     },
@@ -7095,14 +7095,14 @@
         "jenis": "sirine",
         "wadmkk": "Tapanuli Tengah",
         "wadmkk_tampil": "Tapanuli Tengah",
-        "wadmkc": "Tukka",
-        "wadmkd": "Sipange",
+        "wadmkc": "Sibabangun",
+        "wadmkd": "Muara Sibuntuoon",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
-        "remark": "Kantor Kelurahan Sipange",
-        "x_dms": "98° 51' 7.250\" E",
-        "y_dms": "1° 36' 20.779\" N",
-        "baris_excel": 103,
+        "remark": "Kantor Camat Sibabangun",
+        "x_dms": "98.977500° E",
+        "y_dms": "1.523333° N",
+        "baris_excel": 119,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -7110,8 +7110,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.85201389,
-          1.60577194
+          98.9775,
+          1.523333
         ]
       }
     },
@@ -7123,14 +7123,14 @@
         "jenis": "sirine",
         "wadmkk": "Tapanuli Tengah",
         "wadmkk_tampil": "Tapanuli Tengah",
-        "wadmkc": "Kolang",
-        "wadmkd": "Kolang Nauli",
+        "wadmkc": "Sibabangun",
+        "wadmkd": "Muara Sibuntuoon",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 1",
-        "remark": "Rumah Dinas Camat Kolang",
-        "x_dms": "98° 39' 23.148\" E",
-        "y_dms": "1° 53' 27.377\" N",
-        "baris_excel": 112,
+        "alternatif": "Alternatif 2",
+        "remark": "SD Negeri 155688 Muara Sibuntuon",
+        "x_dms": "99.003333° E",
+        "y_dms": "1.545833° N",
+        "baris_excel": 120,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -7138,8 +7138,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.65643,
-          1.89093806
+          99.003333,
+          1.545833
         ]
       }
     },
@@ -7152,13 +7152,13 @@
         "wadmkk": "Tapanuli Tengah",
         "wadmkk_tampil": "Tapanuli Tengah",
         "wadmkc": "Sibabangun",
-        "wadmkd": "",
+        "wadmkd": "Muara Sibuntuoon",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 1",
-        "remark": "Kantor Camat Sibabangun",
-        "x_dms": "98° 58' 33.114\" E",
-        "y_dms": "1° 31' 26.166\" N",
-        "baris_excel": 118,
+        "alternatif": "Alternatif 3",
+        "remark": "PUSTU Muara Sibuntuon",
+        "x_dms": "99.002778° E",
+        "y_dms": "1.545000° N",
+        "baris_excel": 121,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -7166,8 +7166,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.975865,
-          1.523935
+          99.002778,
+          1.545
         ]
       }
     },
@@ -7180,13 +7180,13 @@
         "wadmkk": "Tapanuli Tengah",
         "wadmkk_tampil": "Tapanuli Tengah",
         "wadmkc": "Badiri",
-        "wadmkd": "",
+        "wadmkd": "Lopian",
         "keterangan": "Titik Penempatan Sirine Peringatan",
         "alternatif": "Alternatif 1",
         "remark": "Kantor Camat Badiri",
-        "x_dms": "98° 51' 7.250\" E",
-        "y_dms": "1° 36' 20.779\" N",
-        "baris_excel": 121,
+        "x_dms": "98.852014° E",
+        "y_dms": "1.605772° N",
+        "baris_excel": 122,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -7194,8 +7194,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.85201389,
-          1.60577194
+          98.852014,
+          1.605772
         ]
       }
     },
@@ -7208,13 +7208,13 @@
         "wadmkk": "Tapanuli Tengah",
         "wadmkk_tampil": "Tapanuli Tengah",
         "wadmkc": "Badiri",
-        "wadmkd": "",
+        "wadmkd": "Lopian",
         "keterangan": "Titik Penempatan Sirine Peringatan",
-        "alternatif": "Alternatif 1",
-        "remark": "SMP 3 Badiri",
-        "x_dms": "98° 50' 46.900\" E",
-        "y_dms": "1° 36' 31.900\" N",
-        "baris_excel": 127,
+        "alternatif": "Alternatif 2",
+        "remark": "Kantor Lurah Lopian",
+        "x_dms": "98.854264° E",
+        "y_dms": "1.606051° N",
+        "baris_excel": 123,
         "status": "usulan_studi",
         "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
         "tahap": "Tahap II"
@@ -7222,8 +7222,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          98.84636111,
-          1.60886111
+          98.854264,
+          1.606051
         ]
       }
     },
@@ -7232,6 +7232,118 @@
       "id": "SRN-T2-068",
       "properties": {
         "id": "SRN-T2-068",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Badiri",
+        "wadmkd": "Gunung Kelambu",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Desa Gunung Kelambu",
+        "x_dms": "98.872144° E",
+        "y_dms": "1.602838° N",
+        "baris_excel": 125,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.872144,
+          1.602838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-069",
+      "properties": {
+        "id": "SRN-T2-069",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Badiri",
+        "wadmkd": "Gunung Kelambu",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 2",
+        "remark": "Masjid Al Huda Hutanabolon",
+        "x_dms": "98.871080° E",
+        "y_dms": "1.602291° N",
+        "baris_excel": 126,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.87108,
+          1.602291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-070",
+      "properties": {
+        "id": "SRN-T2-070",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Badiri",
+        "wadmkd": "Lubuk Ampolu",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "SDN 157016",
+        "x_dms": "98.887316° E",
+        "y_dms": "1.626210° N",
+        "baris_excel": 128,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.887316,
+          1.62621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-071",
+      "properties": {
+        "id": "SRN-T2-071",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Badiri",
+        "wadmkd": "Lubuk Ampolu",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 2",
+        "remark": "Kantor Desa Lubuk Ampolu",
+        "x_dms": "98.887422° E",
+        "y_dms": "1.627398° N",
+        "baris_excel": 129,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "tahap": "Tahap II"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.887422,
+          1.627398
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-072",
+      "properties": {
+        "id": "SRN-T2-072",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -7260,9 +7372,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-069",
+      "id": "SRN-T2-073",
       "properties": {
-        "id": "SRN-T2-069",
+        "id": "SRN-T2-073",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -7291,9 +7403,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-070",
+      "id": "SRN-T2-074",
       "properties": {
-        "id": "SRN-T2-070",
+        "id": "SRN-T2-074",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -7324,9 +7436,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-071",
+      "id": "SRN-T2-075",
       "properties": {
-        "id": "SRN-T2-071",
+        "id": "SRN-T2-075",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -7357,9 +7469,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-072",
+      "id": "SRN-T2-076",
       "properties": {
-        "id": "SRN-T2-072",
+        "id": "SRN-T2-076",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
@@ -7395,9 +7507,9 @@
     },
     {
       "type": "Feature",
-      "id": "SRN-T2-073",
+      "id": "SRN-T2-077",
       "properties": {
-        "id": "SRN-T2-073",
+        "id": "SRN-T2-077",
         "jenis": "sirine",
         "wadmkk": "Tapanuli Utara",
         "wadmkk_tampil": "Tapanuli Utara",
