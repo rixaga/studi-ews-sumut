@@ -4,6 +4,16 @@
 // Data dihitung luring oleh scripts/analisis_ptmp.py; peramban hanya menampilkan.
 import maplibregl from "maplibre-gl";
 import { asset, escapeHtml } from "./model";
+import {
+  aturLapisRepeater,
+  gambarBandingRepeater,
+  gambarTabelRepeater,
+  geojsonRepeater,
+  muatRepeater,
+  pasangLapisRepeater,
+  teksSolusi,
+  type BerkasRepeater,
+} from "./repeater-tek";
 
 type Status = "baik" | "marginal" | "lemah" | "gagal" | "satu_lokasi";
 
@@ -119,12 +129,15 @@ let data: BerkasPtmp | null = null;
 let peta: maplibregl.Map | null = null;
 let petaSiap = false;
 let terpilih: string | null = null;
+let rep: BerkasRepeater | null = null;
+let tampilRpt = true;
 
 async function muat() {
   if (data) return;
   const res = await fetch(asset("data/v2/radio/link_ptmp.json"), { cache: "no-cache" });
   if (!res.ok) throw new Error(`Gagal memuat data PtMP (${res.status})`);
   data = (await res.json()) as BerkasPtmp;
+  rep = await muatRepeater("ptmp").catch(() => null);
   const kab = el<HTMLSelectElement>("#ptmp-kab");
   if (kab) {
     const nama = [...new Set(data.link.map((l) => l.kab_kota))].sort((a, b) => a.localeCompare(b, "id"));
@@ -233,6 +246,7 @@ function gambarTabel(list: LinkPtmp[]) {
         <td class="num">${angka(l.margin_db, 1)}</td>
         <td>${l.lintasan ? LABEL_LINTASAN_PENDEK[l.lintasan] : "—"}</td>
         <td class="num">${l.modulasi ? `${escapeHtml(l.modulasi)} · ${l.laju_mbps}` : "—"}</td>
+        <td>${escapeHtml(teksSolusi(rep, l, data!.asumsi.tinggi_bpbd_m))}</td>
       </tr>`,
     )
     .join("");
@@ -316,6 +330,7 @@ function buatPeta() {
       filter: ["==", ["get", "gagal"], 1],
       paint: { "line-color": ["get", "warna"], "line-width": 2.4, "line-dasharray": [2, 1.5] },
     });
+    pasangLapisRepeater(m, "ptmp");
     m.addLayer({
       id: "ptmp-titik",
       type: "circle",
@@ -365,6 +380,7 @@ function perbaruiPeta(list: LinkPtmp[], paskan: boolean) {
   (peta.getSource("ptmp-garis") as maplibregl.GeoJSONSource).setData(gj.garis);
   (peta.getSource("ptmp-titik") as maplibregl.GeoJSONSource).setData(gj.titik);
   peta.setFilter("ptmp-terpilih", ["==", ["get", "id"], terpilih ?? ""]);
+  if (rep) aturLapisRepeater(peta, "ptmp", tampilRpt, geojsonRepeater(rep, data.bpbd, data.link, kabTerpilih()));
   if (paskan && list.length) {
     const bmap = new Map(data.bpbd.map((b) => [b.id, b]));
     const b = new maplibregl.LngLatBounds();
@@ -458,6 +474,7 @@ function gambarProfil(l: LinkPtmp) {
       ["Modulasi tercepat (margin ≥ 10 dB)", l.modulasi ? `${l.modulasi}, ±${l.laju_mbps} Mbps PHY` : "Tidak ada"],
       ["Margin VHF / LoRa (pembanding)", `${angka(l.vhf_margin_db)} / ${angka(l.lora_margin_db)} dB`],
     ];
+    baris.push(["Solusi rekomendasi", teksSolusi(rep, l, a.tinggi_bpbd_m)]);
     dl.innerHTML = baris.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join("");
   }
 }
@@ -481,10 +498,16 @@ function pilih(id: string, terbang: boolean) {
   }
 }
 
+function kabTerpilih() {
+  return el<HTMLSelectElement>("#ptmp-kab")?.value ?? "";
+}
+
 function segarkan(paskan: boolean) {
   const list = saringan();
   gambarRingkas(list);
   gambarTabel(list);
+  if (rep) gambarTabelRepeater("ptmp", rep, kabTerpilih());
+  void gambarBandingRepeater("#ptmp-banding-rpt", kabTerpilih());
   perbaruiPeta(list, paskan);
 }
 
@@ -518,6 +541,10 @@ export function pasangPtmp() {
 
   el<HTMLSelectElement>("#ptmp-kab")?.addEventListener("change", () => segarkan(true));
   el<HTMLSelectElement>("#ptmp-status")?.addEventListener("change", () => segarkan(true));
+  el<HTMLInputElement>("#ptmp-tog-rpt")?.addEventListener("change", (e) => {
+    tampilRpt = (e.target as HTMLInputElement).checked;
+    perbaruiPeta(saringan(), false);
+  });
   el<HTMLElement>("#ptmp-tabel-isi")?.addEventListener("click", (e) => {
     const tr = (e.target as HTMLElement).closest<HTMLTableRowElement>("tr[data-id]");
     if (tr?.dataset.id) pilih(tr.dataset.id, true);
