@@ -645,4 +645,13 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
 #lora-tabel tbody tr { cursor: pointer; }
 #lora-tabel tbody tr:hover { background: #f6f7fb; }
 #lora-tabel tbody tr.terpilih { background: #eef2ff; }
+#ptmp-map { height: 100%; border-radius: 16px; overflow: hidden; }
+#ptmp-tabel td.num { text-align: right; font-variant-numeric: tabular-nums; }
+#ptmp-tabel tbody tr { cursor: pointer; }
+#ptmp-tabel tbody tr:hover { background: #f6f7fb; }
+#ptmp-tabel tbody tr.terpilih { background: #eef2ff; }
+.ptmp-sektor { margin-top: 12px; }
+#ptmp-ringkas { grid-template-columns: minmax(320px, 540px) 1fr; }
+@media (max-width: 760px) { #ptmp-ringkas { grid-template-columns: 1fr; } }
+.ptmp-sektor tfoot td { font-weight: 600; border-top: 1px solid #e3e6ee; }
 @media (max-width: 760px) { .lora-ringkas { grid-template-columns: 1fr; } }
