@@ -2,41 +2,7 @@
  "catatan": "Koordinat dilengkapi pengguna untuk baris lembar Lokasi Tahap II yang X/Y-nya kosong. Titik tetap dianggap baris Excel (Alternatif 1/2/3), bukan calon rakor yang absen dari Excel. ID titik Excel dan rakor yang sudah terbit tidak digeser; titik ini dilampirkan setelah rakor. Jika Excel kelak sudah berisi X/Y untuk baris yang sama, koordinat Excel yang dipakai dan entri ini diabaikan. Cek poligon HDX dilaporkan, tetapi koordinat dari pengguna tetap dipakai. Entri dengan sumber_koordinat 'Pencarian Google Maps oleh Claude' dicari dari Google Maps, bukan dari pengguna; confidence dan catatan menjelaskan dasarnya.",
  "ditambahkan": [
   {
-   "baris_excel": 62,
-   "wadmkk": "Tapanuli Utara",
-   "wadmkc": "Pahae Jae",
-   "wadmkd": "Setia",
-   "alternatif": "Alternatif 1",
-   "lat": 1.7781632,
-   "lon": 99.1258641,
-   "remark": "MTs Al-Ikhlas Aek Botik (lokasi dari Putra)",
-   "lokasi": "MTs Al-Ikhlas Aek Botik (lokasi dari Putra)",
-   "sumber": "Lembar Lokasi Tahap II, koordinat dari Putra",
-   "sumber_koordinat": "Google Maps link dari Putra 30 Nov 2026",
-   "confidence": "tinggi",
-   "hdx_adm3": "Pahae Jae",
-   "hdx_adm4": "Setia",
-   "tetap_jika_luar_poligon": true
-  },
-  {
-   "baris_excel": 71,
-   "wadmkk": "Tapanuli Utara",
-   "wadmkc": "Simangumban",
-   "wadmkd": "Aek Nabara",
-   "alternatif": "Alternatif 1",
-   "lat": 1.7095473,
-   "lon": 99.1611183,
-   "remark": "GKPA Simangumban (GKPA Aek Nabara), lokasi dari Putra",
-   "lokasi": "GKPA Simangumban (GKPA Aek Nabara), lokasi dari Putra",
-   "sumber": "Lembar Lokasi Tahap II, koordinat dari Putra",
-   "sumber_koordinat": "Google Maps link dari Putra 30 Nov 2026",
-   "confidence": "tinggi",
-   "hdx_adm3": "Simangumban",
-   "hdx_adm4": "Aek Nabara",
-   "tetap_jika_luar_poligon": true
-  },
-  {
-   "baris_excel": 5,
+   "baris_excel": 6,
    "alternatif": "Alternatif 1",
    "lat": 1.4044875,
    "lon": 99.2989844,
@@ -51,7 +17,7 @@
    "tetap_jika_luar_poligon": true
   },
   {
-   "baris_excel": 35,
+   "baris_excel": 37,
    "alternatif": "Alternatif 1",
    "lat": 1.1460764,
    "lon": 99.4284894,
@@ -66,7 +32,7 @@
    "tetap_jika_luar_poligon": true
   },
   {
-   "baris_excel": 50,
+   "baris_excel": 53,
    "alternatif": "Alternatif 1",
    "lat": 2.3021622,
    "lon": 98.8004489,
@@ -81,22 +47,7 @@
    "tetap_jika_luar_poligon": true
   },
   {
-   "baris_excel": 53,
-   "alternatif": "Alternatif 1",
-   "lat": 2.2696102,
-   "lon": 98.7143616,
-   "remark": "Kantor Desa Silaga Laga",
-   "lokasi": "Kantor Desa Silaga Laga",
-   "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
-   "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
-   "confidence": "sedang",
-   "hdx_adm3": "Dolok Sanggul",
-   "hdx_adm4": "Silaga Laga",
-   "catatan": "Google Maps: 'Desa Silaga laga' (kategori tercatat salah sebagai Manufacturer). Di dalam poligon HDX Silaga Laga.",
-   "tetap_jika_luar_poligon": true
-  },
-  {
-   "baris_excel": 77,
+   "baris_excel": 82,
    "alternatif": "Alternatif 1",
    "lat": 2.0248936,
    "lon": 98.9567794,
@@ -111,7 +62,7 @@
    "tetap_jika_luar_poligon": true
   },
   {
-   "baris_excel": 83,
+   "baris_excel": 88,
    "alternatif": "Alternatif 1",
    "lat": 2.0080772,
    "lon": 98.9654609,
@@ -123,36 +74,6 @@
    "hdx_adm3": "Tarutung",
    "hdx_adm4": "Aek Siansimun",
    "catatan": "Google Maps: 'Kantor Desa Aek Siansimun' (2X58+65P). HDX tidak punya poligon Aek Siansimun (desa pemekaran); titik jatuh di poligon Huta Toruan V.",
-   "tetap_jika_luar_poligon": true
-  },
-  {
-   "baris_excel": 110,
-   "alternatif": "Alternatif 1",
-   "lat": 2.009248,
-   "lon": 98.3951235,
-   "remark": "Pasar Tarandam (Pasar Terandam), Barus",
-   "lokasi": "Pasar Tarandam (Pasar Terandam), Barus",
-   "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
-   "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
-   "confidence": "sedang",
-   "hdx_adm3": "Barus",
-   "hdx_adm4": "Ujung Batu",
-   "catatan": "Google Maps: 'Pasar Terandam'. Jatuh di poligon HDX Pasar Terandam, ±0,5 km dari poligon Ujung Batu; perlu konfirmasi Dusun I Ujung Batu.",
-   "tetap_jika_luar_poligon": true
-  },
-  {
-   "baris_excel": 113,
-   "alternatif": "Alternatif 1",
-   "lat": 1.8925893,
-   "lon": 98.6542119,
-   "remark": "Rumah Dinas Camat Kolang (posisi Kantor Camat Kolang)",
-   "lokasi": "Rumah Dinas Camat Kolang (posisi Kantor Camat Kolang)",
-   "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
-   "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
-   "confidence": "sedang",
-   "hdx_adm3": "Kolang",
-   "hdx_adm4": "Kolang Nauli",
-   "catatan": "Rumah dinas tidak ada di Google Maps; dipakai Kantor Camat Kolang (VMV3+5G6, Jl. Sibolga-Barus KM 25). Di dalam poligon HDX Kolang Nauli.",
    "tetap_jika_luar_poligon": true
   }
  ]

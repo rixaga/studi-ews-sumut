@@ -79,12 +79,26 @@ def teks(nilai) -> str:
     return str(nilai).strip()
 
 
+def rapikan_koordinat(mentah: str) -> str:
+    """Seragamkan penulisan koordinat dari lembar: LU/LS/BT/BB, koma desimal,
+    tanda baca sisa di ujung, dan salah ketik seperti 03. 0. "N."""
+    s = mentah.replace("\u2032", "'").replace("\u2033", '"').replace("\u2019", "'").replace("\u201d", '"')
+    s = re.sub(r"(\d+)\.\s*0\.\s*", r"\1.0", s)
+    s = re.sub(r"\bLU\b", "N", s, flags=re.I)
+    s = re.sub(r"\bLS\b", "S", s, flags=re.I)
+    s = re.sub(r"\bBT\b", "E", s, flags=re.I)
+    s = re.sub(r"\bBB\b", "W", s, flags=re.I)
+    s = re.sub(r'(\d),(\d)', r"\1.\2", s)
+    s = re.sub(r'"\s*([NSEW])', r'" \1', s)
+    return s.strip().rstrip(";,. ").strip()
+
+
 def dms_ke_dd(nilai):
     if nilai is None:
         return None, "kosong"
     if isinstance(nilai, (int, float)):
         return float(nilai), "angka"
-    mentah = teks(nilai)
+    mentah = rapikan_koordinat(teks(nilai))
     if not mentah:
         return None, "kosong"
     try:
@@ -531,6 +545,14 @@ def main() -> int:
         default=0,
     ) + 1
     rakor, data_rakor = muat_rakor(SUMBER_RAKOR, adm4, id_awal_rakor)
+    # Desa rakor yang kini sudah tercantum di lembar Excel tidak ditambahkan lagi.
+    def _n(x):
+        return re.sub(r"[^a-z0-9]", "", (x or "").lower())
+    di_excel = {(_n(r["wadmkc"]), _n(r["wadmkd"])) for r in sah + lewati}
+    rakor_dobel = [f for f in rakor if (_n(f["properties"]["wadmkc"]), _n(f["properties"]["wadmkd"])) in di_excel]
+    for f in rakor_dobel:
+        print(f"  rakor dilewati, sudah ada di Excel: {f['properties']['wadmkc']}/{f['properties']['wadmkd']}")
+    rakor = [f for f in rakor if f not in rakor_dobel]
     if not SUMBER_PENGGUNA.exists():
         print(f"Berkas koordinat pengguna hilang: {SUMBER_PENGGUNA}", file=sys.stderr)
         return 1

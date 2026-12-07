@@ -158,7 +158,7 @@ Menu **Radio** di /v2/ menampilkan prakiraan link VHF dari kantor BPBD kabupaten
 
 | Berkas | Isi |
 | --- | --- |
-| `data/v2/radio/titik_sirine_radio.json`, `scripts/titik_radio.py` | Titik sirine untuk menu Radio, disusun dari peta utama: Tahap I = 66 titik Hasil survei (final), Tahap II = Alternatif 1 tiap desa di `data/v2/sirine.geojson` (termasuk tambahan Rakor Tapanuli Utara); Alternatif 1 tanpa koordinat dicatat tanpa analisis. |
+| `data/v2/radio/titik_sirine_radio.json`, `scripts/titik_radio.py` | Titik sirine untuk menu Radio, disusun dari peta utama: Tahap I (66) dan Tahap II (43) = titik Hasil survei, yaitu kolom "Titik yang Ditetapkan" di lembar. Tahap II final per lembar 7 Des 2026. |
 | `data/v2/radio/link_radio.json` | Hasil analisis: jarak, elevasi, rasio Fresnel, redaman ITM, daya terima, margin, status, dan profil medan ringkas per link. |
 | `scripts/analisis_radio.py` | Skrip penghitung. Butuh `numpy`, `rasterio`, `itmlogic` dan folder DEM. |
 | `data/v2/radio/repeater_radio.json`, `scripts/repeater_radio.py` | Rekomendasi repeater: paling banyak 2 per kabupaten/kota di dalam poligon wilayahnya, menara 20 m. Kandidat puncak lokal dan grid 1,5 km (DSM ≥ 5 m). Dipilih kombinasi yang melayani sirine bermasalah terbanyak, lalu elevasi dan jarak terkecil; repeater kedua boleh tersambung lewat repeater pertama. Link hampir LOS dicoba dulu dengan menaikkan antena (BPBD sampai 20 m, sirine sampai 25 m). Semua lompatan diverifikasi ITM. Butuh juga `scipy` dan `shapely`. |

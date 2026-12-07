@@ -282,7 +282,7 @@ function gambarTabel(list: Link[]) {
     .map(
       (l) => `<tr data-id="${l.id}" class="${l.id === terpilih ? "terpilih" : ""}">
         <td>${escapeHtml(l.id)}</td>
-        <td>${l.tahap === "Tahap I" ? "I (final)" : "II (Alt 1)"}</td>
+        <td>${l.tahap === "Tahap I" ? "I" : "II"}</td>
         <td>${escapeHtml(l.kab_kota)}</td>
         <td>${escapeHtml(l.desa ?? "—")}</td>
         <td>${escapeHtml(l.nama)}</td>
