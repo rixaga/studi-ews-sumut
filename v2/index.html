@@ -146,6 +146,7 @@
             <button type="button" id="tab-peta" role="tab" aria-selected="true" aria-controls="panel-peta">Peta</button>
             <button type="button" id="tab-radio" role="tab" aria-selected="false" aria-controls="panel-radio">Radio</button>
             <button type="button" id="tab-lora" role="tab" aria-selected="false" aria-controls="panel-lora">LoRa 920</button>
+            <button type="button" id="tab-ptmp" role="tab" aria-selected="false" aria-controls="panel-ptmp">PtMP 5,8 GHz</button>
             <button type="button" id="tab-info" role="tab" aria-selected="false" aria-controls="panel-info">Info</button>
           </div>
         </header>
@@ -528,6 +529,68 @@
               </table>
             </div>
             <p class="hint" id="lora-sumber"></p>
+          </section>
+        </div>
+        <div id="panel-ptmp" class="radio-panel" role="tabpanel" hidden aria-labelledby="tab-ptmp">
+          <section class="v3-kartu radio-kartu">
+            <div class="info-kepala">
+              <div>
+                <h2>Skenario PtMP 5,8 GHz: BPBD → sirine</h2>
+                <p class="hint">Titik, pasangan BPBD–sirine, DEM, dan model sama dengan menu Radio (VHF), hanya perangkatnya diganti broadband nirkabel point-to-multipoint 5,8 GHz (jaringan IP privat, tanpa ISR). AP sektor di kantor BPBD, CPE di tiang sirine, tanpa relay. Status LoRa 920 ikut ditampilkan sebagai pembanding. Ini prakiraan desk study, bukan hasil uji lapangan.</p>
+              </div>
+            </div>
+            <p id="ptmp-asumsi" class="radio-asumsi"></p>
+            <div class="radio-saring">
+              <label class="field">Kabupaten/kota
+                <select id="ptmp-kab"><option value="">Semua kabupaten/kota</option></select>
+              </label>
+              <label class="field">Status PtMP
+                <select id="ptmp-status">
+                  <option value="">Semua status</option>
+                  <option value="baik">Baik</option>
+                  <option value="marginal">Marginal</option>
+                  <option value="lemah">Lemah</option>
+                  <option value="gagal">Gagal</option>
+                  <option value="turun">Turun dibanding VHF</option>
+                </select>
+              </label>
+            </div>
+            <div id="ptmp-ringkas" class="lora-ringkas" aria-live="polite"></div>
+          </section>
+          <section class="v3-kartu radio-peta-kartu">
+            <div id="ptmp-map" role="region" aria-label="Peta link PtMP BPBD ke sirine"></div>
+            <div class="radio-legenda" aria-label="Legenda link PtMP">
+              <span><i class="radio-garis" style="--w:#2E7D32"></i>Baik</span>
+              <span><i class="radio-garis" style="--w:#F9A825"></i>Marginal</span>
+              <span><i class="radio-garis" style="--w:#EF6C00"></i>Lemah</span>
+              <span><i class="radio-garis putus" style="--w:#C62828"></i>Gagal</span>
+              <span><i class="radio-bpbd"></i>AP sektor di kantor BPBD</span>
+            </div>
+          </section>
+          <section class="v3-kartu radio-profil-kartu">
+            <div class="v3-kartu-kepala">
+              <h3 id="ptmp-profil-judul">Profil lintasan</h3>
+              <span class="hint" id="ptmp-profil-sub">Pilih link di peta atau tabel.</span>
+            </div>
+            <div id="ptmp-profil"></div>
+            <dl id="ptmp-detail" class="radio-detail"></dl>
+          </section>
+          <section class="v3-kartu radio-tabel-kartu">
+            <div class="v3-kartu-kepala">
+              <h3>Daftar link: VHF vs LoRa vs PtMP</h3>
+              <span class="hint" id="ptmp-tabel-meta"></span>
+            </div>
+            <div class="tabel-bungkus">
+              <table id="ptmp-tabel" class="info-tabel">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Kab/Kota</th><th>Desa</th><th>Titik sirine</th><th>Jarak (km)</th><th>Status VHF</th><th>Status LoRa</th><th>Status PtMP</th><th>Fade margin PtMP (dB)</th><th>Lintasan 5,8 GHz</th><th>Modulasi · Mbps PHY</th>
+                  </tr>
+                </thead>
+                <tbody id="ptmp-tabel-isi"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="ptmp-sumber"></p>
           </section>
         </div>
         <section id="panel-info" class="v3-kartu info-kartu" role="tabpanel" hidden aria-labelledby="tab-info">

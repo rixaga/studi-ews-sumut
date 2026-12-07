@@ -458,8 +458,8 @@ function segarkan(paskan: boolean) {
 export function pasangLora() {
   const tab = el<HTMLButtonElement>("#tab-lora");
   const panel = el<HTMLElement>("#panel-lora");
-  const lain = ["#tab-peta", "#tab-radio", "#tab-info"].map((s) => el<HTMLButtonElement>(s));
-  const panelLain = ["#panel-peta", "#panel-radio", "#panel-info"].map((s) => el<HTMLElement>(s));
+  const lain = ["#tab-peta", "#tab-radio", "#tab-ptmp", "#tab-info"].map((s) => el<HTMLButtonElement>(s));
+  const panelLain = ["#panel-peta", "#panel-radio", "#panel-ptmp", "#panel-info"].map((s) => el<HTMLElement>(s));
   if (!tab || !panel) return;
 
   const tutup = () => {
