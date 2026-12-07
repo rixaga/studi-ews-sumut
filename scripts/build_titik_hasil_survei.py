@@ -35,8 +35,13 @@ from shapely.geometry import Point, mapping, shape
 from shapely.ops import transform
 
 ROOT = Path(__file__).resolve().parents[1]
-TAHAP_FINAL = {"Tahap I"}
+TAHAP_FINAL = {"Tahap I", "Tahap II"}  # Tahap II final per lembar 7 Des 2026
 SUMBER = ROOT / "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx"
+KOORDINAT_PENGGUNA = ROOT / "data/v2/sumber/koordinat_dari_pengguna.json"
+KOORDINAT_TAMBAHAN = (
+    json.loads(KOORDINAT_PENGGUNA.read_text(encoding="utf-8")).get("ditambahkan", [])
+    if KOORDINAT_PENGGUNA.exists() else []
+)
 ADM4 = ROOT / "data/wilayah/adm4_desa.geojson"
 KELUARAN_TITIK = ROOT / "data/v2/titik_hasil_survei.geojson"
 KELUARAN_RADIUS = ROOT / "data/v2/titik_hasil_survei_buffer_1km.geojson"
@@ -172,12 +177,26 @@ def teks(nilai) -> str:
     return str(nilai).strip()
 
 
+def rapikan_koordinat(mentah: str) -> str:
+    """Seragamkan penulisan koordinat dari lembar: LU/LS/BT/BB, koma desimal,
+    tanda baca sisa di ujung, dan salah ketik seperti 03. 0. "N."""
+    s = mentah.replace("\u2032", "'").replace("\u2033", '"').replace("\u2019", "'").replace("\u201d", '"')
+    s = re.sub(r"(\d+)\.\s*0\.\s*", r"\1.0", s)
+    s = re.sub(r"\bLU\b", "N", s, flags=re.I)
+    s = re.sub(r"\bLS\b", "S", s, flags=re.I)
+    s = re.sub(r"\bBT\b", "E", s, flags=re.I)
+    s = re.sub(r"\bBB\b", "W", s, flags=re.I)
+    s = re.sub(r'(\d),(\d)', r"\1.\2", s)
+    s = re.sub(r'"\s*([NSEW])', r'" \1', s)
+    return s.strip().rstrip(";,. ").strip()
+
+
 def dms_ke_dd(nilai):
     if nilai is None:
         return None, "kosong"
     if isinstance(nilai, (int, float)):
         return float(nilai), "angka"
-    mentah = teks(nilai)
+    mentah = rapikan_koordinat(teks(nilai))
     if not mentah:
         return None, "kosong"
     try:
@@ -495,9 +514,23 @@ def muat_lembar(jalur: Path):
     for rek in lewati_ditetapkan:
         g = rek.pop("_grup", None)
         cocok = None
-        if rek["tahap"] == "Tahap I" and g and rek.get("nama"):
+        if g and rek.get("nama"):
             cocok = next((a for a in g["alternatif"] if a.get("lat") is not None
                           and padat(a.get("nama") or "") == padat(rek["nama"])), None)
+        tambahan = None
+        if not cocok:
+            tambahan = next((e for e in KOORDINAT_TAMBAHAN if e.get("baris_excel") == rek["baris_sumber"]
+                             and rek["lembar"] == "Lokasi Tahap II"), None)
+        if tambahan:
+            rek.update(lat=float(tambahan["lat"]), lon=float(tambahan["lon"]), x_dms=None, y_dms=None,
+                       sumber=f"lembar {rek['lembar']} baris {rek['baris_sumber']}: kolom ditetapkan tanpa koordinat, "
+                              f"koordinat dari {KOORDINAT_PENGGUNA.relative_to(ROOT)} ({tambahan.get('sumber_koordinat', '')})",
+                       kepercayaan=tambahan.get("confidence") or "sedang")
+            if tambahan.get("catatan"):
+                rek["catatan"] = tambahan["catatan"]
+            rek.pop("alasan", None)
+            ditetapkan.append(rek)
+            continue
         if cocok:
             rek.update(lat=cocok["lat"], lon=cocok["lon"], x_dms=cocok["x_dms"], y_dms=cocok["y_dms"],
                        sumber=f"lembar {rek['lembar']} baris {rek['baris_sumber']}: kolom ditetapkan tanpa koordinat, "
@@ -506,11 +539,18 @@ def muat_lembar(jalur: Path):
             ditetapkan.append(rek)
         else:
             sisa.append(rek)
-    # Hanya Tahap I yang sudah final (keputusan 3 Des 2026). Titik ditetapkan
-    # Tahap II dicatat di daftar lewati sampai dinyatakan final.
+    # Tahap I final sejak 3 Des 2026, Tahap II sejak lembar 7 Des 2026.
     for rek in [r for r in ditetapkan if r["tahap"] not in TAHAP_FINAL]:
         ditetapkan.remove(rek)
         sisa.append(dict(rek, alasan="Tahap II belum dinyatakan final"))
+    # Baris ditetapkan tanpa nama di desa yang juga punya baris ditetapkan bernama
+    # adalah pecahan baris yang sama (mis. Huta Lombang: koordinat di baris
+    # Alternatif 1, nama di baris Alternatif 2). Yang tanpa nama dibuang.
+    bernama = {(r["lembar"], r["kab_kota"], r["kecamatan"], r["desa"]) for r in ditetapkan if r.get("nama")}
+    for rek in [r for r in ditetapkan if not r.get("nama")
+                and (r["lembar"], r["kab_kota"], r["kecamatan"], r["desa"]) in bernama]:
+        ditetapkan.remove(rek)
+        sisa.append(dict(rek, alasan="baris ditetapkan tanpa nama; desa ini sudah punya titik ditetapkan bernama"))
     ditetapkan.sort(key=lambda r: (r["lembar"], r["baris_sumber"]))
     return ditetapkan, sisa, grup, [ws.title for ws in wb.worksheets]
 
@@ -539,11 +579,14 @@ def feature_point(identitas: str, lon: float, lat: float, properti: dict) -> dic
     }
 
 
-def feature_buffer(identitas: str, lon: float, lat: float) -> dict:
+def feature_buffer(identitas: str, lon: float, lat: float, tahap: str | None = None) -> dict:
+    properti = {"id": identitas, "radius_m": 1000}
+    if tahap:
+        properti["tahap"] = tahap
     return {
         "type": "Feature",
         "id": identitas,
-        "properties": {"id": identitas, "radius_m": 1000},
+        "properties": properti,
         "geometry": mapping(lingkaran(lon, lat)),
     }
 
@@ -627,7 +670,7 @@ def bangun_hasil_survei(sah_mentah: list, lewati: list, grup: list, adm: list):
             properti["lat_lembar"] = item.get("lat_lembar")
             properti["lon_lembar"] = item.get("lon_lembar")
         fitur.append(feature_point(identitas, item["lon"], item["lat"], properti))
-        radius.append(feature_buffer(identitas, item["lon"], item["lat"]))
+        radius.append(feature_buffer(identitas, item["lon"], item["lat"], item.get("tahap")))
 
     tanpa = [g for g in grup if not g["punya_ditetapkan"]]
     laporan = {

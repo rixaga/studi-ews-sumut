@@ -66,6 +66,8 @@ const togKantorBpbd = wajib(document.querySelector<HTMLInputElement>("#tog-kanto
 const togHasilSurvei = document.querySelector<HTMLInputElement>("#tog-hasil-survei");
 const togRadiusHasilSurvei = document.querySelector<HTMLInputElement>("#tog-radius-hasil-survei");
 const hasilSurveiDetail = document.querySelector<HTMLElement>("#hasil-survei-detail");
+const togHasilT1 = document.querySelector<HTMLInputElement>("#tog-hasil-t1");
+const togHasilT2 = document.querySelector<HTMLInputElement>("#tog-hasil-t2");
 const batasDasDetail = wajib(document.querySelector<HTMLElement>("#batas-das-detail"), "detail batas das");
 const batasKecDetail = wajib(document.querySelector<HTMLElement>("#batas-kec-detail"), "detail batas kecamatan");
 const batasDesaDetail = wajib(document.querySelector<HTMLElement>("#batas-desa-detail"), "detail batas desa");
@@ -327,6 +329,11 @@ function terapkan(geserPeta: boolean) {
     const titikNyala = togHasilSurvei.checked;
     const radiusNyala = titikNyala && (togRadiusHasilSurvei?.checked ?? false);
     if (hasilSurveiDetail) hasilSurveiDetail.hidden = !titikNyala;
+    const tahapHasil = [
+      ...(togHasilT1?.checked ?? true ? ["Tahap I"] : []),
+      ...(togHasilT2?.checked ?? true ? ["Tahap II"] : []),
+    ];
+    peta?.setTahapHasilSurvei(tahapHasil);
     if (titikNyala !== hasilSurveiNyala) {
       hasilSurveiNyala = titikNyala;
       void peta?.setTitikHasilSurvei(titikNyala);
@@ -486,6 +493,8 @@ function pasangMenu() {
   if (togRadiusBpbd) tombolLapisan.push(togRadiusBpbd);
   if (togHasilSurvei) tombolLapisan.push(togHasilSurvei);
   if (togRadiusHasilSurvei) tombolLapisan.push(togRadiusHasilSurvei);
+  if (togHasilT1) tombolLapisan.push(togHasilT1);
+  if (togHasilT2) tombolLapisan.push(togHasilT2);
   for (const elemen of tombolLapisan) {
     elemen.addEventListener("change", () => {
       const geser = elemen === kabSelect || elemen === statusSelect;

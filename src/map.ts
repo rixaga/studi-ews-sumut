@@ -72,6 +72,7 @@ export type StudyMap = {
   setKantorBpbd(nyala: boolean): Promise<void>;
   setTitikHasilSurvei(nyala: boolean): Promise<void>;
   setRadiusHasilSurvei(nyala: boolean): Promise<void>;
+  setTahapHasilSurvei(tahap: string[]): void;
   setLabelEsri(nyala: boolean): void;
   setPoi(nyala: boolean): void;
   setUsulan(fitur: GeoJSON.Feature[], tampil: boolean): void;
@@ -1498,6 +1499,13 @@ export async function createStudyMap(
     }
   };
 
+  let tahapHasil: string[] = ["Tahap I", "Tahap II"];
+  const filterTahapHasil = (): maplibregl.FilterSpecification =>
+    ["in", ["get", "tahap"], ["literal", tahapHasil]] as maplibregl.FilterSpecification;
+  const terapkanTahapHasil = () => {
+    if (map.getLayer("titik-hasil-survei")) map.setFilter("titik-hasil-survei", filterTahapHasil());
+    if (map.getLayer("buffer-hasil-survei-garis")) map.setFilter("buffer-hasil-survei-garis", filterTahapHasil());
+  };
   let genHasil = 0;
   let genRadiusHasil = 0;
   let klikHasil = false;
@@ -1525,9 +1533,9 @@ export async function createStudyMap(
         id: "titik-hasil-survei",
         type: "symbol",
         source: "titik-hasil-survei",
+        filter: filterTahapHasil(),
         layout: {
           "icon-size": UKURAN_IKON,
-
           "icon-image": "sirene-hasil-survei",
           "icon-anchor": "bottom",
           "icon-allow-overlap": true,
@@ -1598,6 +1606,7 @@ export async function createStudyMap(
         id: "buffer-hasil-survei-garis",
         type: "line",
         source: "buffer-hasil-survei",
+        filter: filterTahapHasil(),
         layout: { "line-cap": "round", "line-join": "round" },
         paint: {
           "line-color": "#2E7D32",
@@ -1846,6 +1855,10 @@ export async function createStudyMap(
     setKantorBpbd: pasangKantorBpbd,
     setTitikHasilSurvei: pasangTitikHasilSurvei,
     setRadiusHasilSurvei: pasangRadiusHasilSurvei,
+    setTahapHasilSurvei: (tahap: string[]) => {
+      tahapHasil = tahap;
+      terapkanTahapHasil();
+    },
     setLabelEsri(nyala) {
       lihatLabelEsri = nyala;
       segarLabelEsri();
