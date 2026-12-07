@@ -3,6 +3,16 @@
 // Data dihitung luring oleh scripts/analisis_lora.py; peramban hanya menampilkan.
 import maplibregl from "maplibre-gl";
 import { asset, escapeHtml } from "./model";
+import {
+  aturLapisRepeater,
+  gambarBandingRepeater,
+  gambarTabelRepeater,
+  geojsonRepeater,
+  muatRepeater,
+  pasangLapisRepeater,
+  teksSolusi,
+  type BerkasRepeater,
+} from "./repeater-tek";
 
 type Status = "baik" | "marginal" | "lemah" | "gagal" | "satu_lokasi";
 
@@ -107,12 +117,15 @@ let data: BerkasLora | null = null;
 let peta: maplibregl.Map | null = null;
 let petaSiap = false;
 let terpilih: string | null = null;
+let rep: BerkasRepeater | null = null;
+let tampilRpt = true;
 
 async function muat() {
   if (data) return;
   const res = await fetch(asset("data/v2/radio/link_lora.json"), { cache: "no-cache" });
   if (!res.ok) throw new Error(`Gagal memuat data LoRa (${res.status})`);
   data = (await res.json()) as BerkasLora;
+  rep = await muatRepeater("lora").catch(() => null);
   const kab = el<HTMLSelectElement>("#lora-kab");
   if (kab) {
     const nama = [...new Set(data.link.map((l) => l.kab_kota))].sort((a, b) => a.localeCompare(b, "id"));
@@ -201,6 +214,7 @@ function gambarTabel(list: LinkLora[]) {
         <td>${pil(l.status)}</td>
         <td class="num">${angka(l.margin_db, 1)}</td>
         <td class="num">${l.sf_tercepat ? `SF${l.sf_tercepat} · ${angka(l.laju_kbps, 2)}` : "—"}</td>
+        <td>${escapeHtml(teksSolusi(rep, l, data!.asumsi.tinggi_bpbd_m))}</td>
       </tr>`,
     )
     .join("");
@@ -284,6 +298,7 @@ function buatPeta() {
       filter: ["==", ["get", "gagal"], 1],
       paint: { "line-color": ["get", "warna"], "line-width": 2.4, "line-dasharray": [2, 1.5] },
     });
+    pasangLapisRepeater(m, "lora");
     m.addLayer({
       id: "lora-titik",
       type: "circle",
@@ -333,6 +348,7 @@ function perbaruiPeta(list: LinkLora[], paskan: boolean) {
   (peta.getSource("lora-garis") as maplibregl.GeoJSONSource).setData(gj.garis);
   (peta.getSource("lora-titik") as maplibregl.GeoJSONSource).setData(gj.titik);
   peta.setFilter("lora-terpilih", ["==", ["get", "id"], terpilih ?? ""]);
+  if (rep) aturLapisRepeater(peta, "lora", tampilRpt, geojsonRepeater(rep, data.bpbd, data.link, kabTerpilih()));
   if (paskan && list.length) {
     const bmap = new Map(data.bpbd.map((b) => [b.id, b]));
     const b = new maplibregl.LngLatBounds();
@@ -425,6 +441,7 @@ function gambarProfil(l: LinkLora) {
       ["SF tercepat (margin ≥ 10 dB)", l.sf_tercepat ? `SF${l.sf_tercepat}, ±${angka(l.laju_kbps, 2)} kbps` : "Tidak ada"],
       ["Margin VHF (pembanding)", `${angka(l.vhf_margin_db)} dB`],
     ];
+    baris.push(["Solusi rekomendasi", teksSolusi(rep, l, a.tinggi_bpbd_m)]);
     dl.innerHTML = baris.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join("");
   }
 }
@@ -448,10 +465,16 @@ function pilih(id: string, terbang: boolean) {
   }
 }
 
+function kabTerpilih() {
+  return el<HTMLSelectElement>("#lora-kab")?.value ?? "";
+}
+
 function segarkan(paskan: boolean) {
   const list = saringan();
   gambarRingkas(list);
   gambarTabel(list);
+  if (rep) gambarTabelRepeater("lora", rep, kabTerpilih());
+  void gambarBandingRepeater("#lora-banding-rpt", kabTerpilih());
   perbaruiPeta(list, paskan);
 }
 
@@ -485,6 +508,10 @@ export function pasangLora() {
 
   el<HTMLSelectElement>("#lora-kab")?.addEventListener("change", () => segarkan(true));
   el<HTMLSelectElement>("#lora-status")?.addEventListener("change", () => segarkan(true));
+  el<HTMLInputElement>("#lora-tog-rpt")?.addEventListener("change", (e) => {
+    tampilRpt = (e.target as HTMLInputElement).checked;
+    perbaruiPeta(saringan(), false);
+  });
   el<HTMLElement>("#lora-tabel-isi")?.addEventListener("click", (e) => {
     const tr = (e.target as HTMLElement).closest<HTMLTableRowElement>("tr[data-id]");
     if (tr?.dataset.id) pilih(tr.dataset.id, true);

@@ -30,6 +30,8 @@ const files = [
   "v2/radio/repeater_radio.json",
   "v2/radio/link_lora.json",
   "v2/radio/link_ptmp.json",
+  "v2/radio/repeater_lora.json",
+  "v2/radio/repeater_ptmp.json",
   "v2/dem",
   "v2/radio/cakupan",
 ];

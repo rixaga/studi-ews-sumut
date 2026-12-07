@@ -449,6 +449,7 @@
             </div>
             <p class="hint" id="radio-naik"></p>
           </section>
+          <section class="v3-kartu" id="radio-banding-rpt"></section>
           <section class="v3-kartu radio-tabel-kartu">
             <div class="v3-kartu-kepala">
               <h3>Daftar link</h3>
@@ -503,6 +504,8 @@
               <span><i class="radio-garis" style="--w:#EF6C00"></i>Lemah</span>
               <span><i class="radio-garis putus" style="--w:#C62828"></i>Gagal</span>
               <span><i class="radio-bpbd"></i>Gateway di kantor BPBD</span>
+              <span><i class="radio-bpbd radio-rpt-ikon"></i>Repeater</span>
+              <label class="radio-tog"><input type="checkbox" id="lora-tog-rpt" checked> Tampilkan repeater</label>
             </div>
           </section>
           <section class="v3-kartu radio-profil-kartu">
@@ -512,6 +515,21 @@
             </div>
             <div id="lora-profil"></div>
             <dl id="lora-detail" class="radio-detail"></dl>
+          </section>
+          <section class="v3-kartu" id="lora-banding-rpt"></section>
+          <section class="v3-kartu radio-tabel-kartu">
+            <div class="v3-kartu-kepala">
+              <h3>Rekomendasi repeater LoRa 920</h3>
+              <span class="hint">Untuk link yang belum Baik langsung ke BPBD.</span>
+            </div>
+            <p class="hint" id="lora-rpt-aturan"></p>
+            <div class="tabel-bungkus">
+              <table class="info-tabel">
+                <thead><tr><th>ID</th><th>Kab/Kota</th><th>Koordinat</th><th>Elevasi (m)</th><th>Induk · jarak · margin</th><th>Sirine dilayani</th><th>Catatan</th></tr></thead>
+                <tbody id="lora-rpt-isi"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="lora-naik"></p>
           </section>
           <section class="v3-kartu radio-tabel-kartu">
             <div class="v3-kartu-kepala">
@@ -523,7 +541,7 @@
                 <thead>
                   <tr>
                     <th>ID</th><th>Kab/Kota</th><th>Desa</th><th>Titik sirine</th><th>Jarak (km)</th><th>Status VHF</th><th>Margin VHF (dB)</th><th>Status LoRa</th><th>Margin LoRa SF12 (dB)</th><th>SF tercepat · kbps</th>
-                  </tr>
+                  <th>Solusi</th></tr>
                 </thead>
                 <tbody id="lora-tabel-isi"></tbody>
               </table>
@@ -565,6 +583,8 @@
               <span><i class="radio-garis" style="--w:#EF6C00"></i>Lemah</span>
               <span><i class="radio-garis putus" style="--w:#C62828"></i>Gagal</span>
               <span><i class="radio-bpbd"></i>AP sektor di kantor BPBD</span>
+              <span><i class="radio-bpbd radio-rpt-ikon"></i>Repeater</span>
+              <label class="radio-tog"><input type="checkbox" id="ptmp-tog-rpt" checked> Tampilkan repeater</label>
             </div>
           </section>
           <section class="v3-kartu radio-profil-kartu">
@@ -574,6 +594,21 @@
             </div>
             <div id="ptmp-profil"></div>
             <dl id="ptmp-detail" class="radio-detail"></dl>
+          </section>
+          <section class="v3-kartu" id="ptmp-banding-rpt"></section>
+          <section class="v3-kartu radio-tabel-kartu">
+            <div class="v3-kartu-kepala">
+              <h3>Rekomendasi repeater PtMP 5,8 GHz</h3>
+              <span class="hint">Untuk link yang belum Baik langsung ke BPBD.</span>
+            </div>
+            <p class="hint" id="ptmp-rpt-aturan"></p>
+            <div class="tabel-bungkus">
+              <table class="info-tabel">
+                <thead><tr><th>ID</th><th>Kab/Kota</th><th>Koordinat</th><th>Elevasi (m)</th><th>Induk · jarak · margin</th><th>Sirine dilayani</th><th>Catatan</th></tr></thead>
+                <tbody id="ptmp-rpt-isi"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="ptmp-naik"></p>
           </section>
           <section class="v3-kartu radio-tabel-kartu">
             <div class="v3-kartu-kepala">
@@ -585,7 +620,7 @@
                 <thead>
                   <tr>
                     <th>ID</th><th>Kab/Kota</th><th>Desa</th><th>Titik sirine</th><th>Jarak (km)</th><th>Status VHF</th><th>Status LoRa</th><th>Status PtMP</th><th>Fade margin PtMP (dB)</th><th>Lintasan 5,8 GHz</th><th>Modulasi · Mbps PHY</th>
-                  </tr>
+                  <th>Solusi</th></tr>
                 </thead>
                 <tbody id="ptmp-tabel-isi"></tbody>
               </table>

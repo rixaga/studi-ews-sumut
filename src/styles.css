@@ -655,3 +655,9 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
 @media (max-width: 760px) { #ptmp-ringkas { grid-template-columns: 1fr; } }
 .ptmp-sektor tfoot td { font-weight: 600; border-top: 1px solid #e3e6ee; }
 @media (max-width: 760px) { .lora-ringkas { grid-template-columns: 1fr; } }
+
+.rpt-banding th.rpt-grup { text-align: center; border-bottom: 1px solid #e3e6ee; }
+.rpt-banding td.num, .rpt-banding th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.rpt-banding tfoot td { font-weight: 600; border-top: 1px solid #e3e6ee; }
+.rpt-banding td.rpt-belum { color: #C62828; font-weight: 600; }
+.rpt-poin { margin: 8px 0 12px; }
