@@ -29,6 +29,9 @@ export type OpsiPetaUsulan = {
   ikonSensor: string;
 };
 
+// Ikon titik di peta: kecil saat zoom jauh agar tidak menutupi nama tempat.
+const UKURAN_IKON: maplibregl.ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 7, 0.32, 10, 0.42, 13, 0.6, 16, 0.8];
+
 const BAHAYA_URL =
   "https://gis.bnpb.go.id/server/rest/services/inarisk/INDEKS_BAHAYA_BANJIR/ImageServer/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&f=image";
 
@@ -616,6 +619,7 @@ export async function createStudyMap(
   });
   tambahKlaster(map, usulan);
   const tataIkon = {
+    "icon-size": UKURAN_IKON,
     "icon-anchor": "bottom" as const,
     "icon-allow-overlap": true,
     "icon-ignore-placement": true,
@@ -641,6 +645,8 @@ export async function createStudyMap(
     type: "symbol",
     source: "usulan",
     layout: {
+      "icon-size": UKURAN_IKON,
+
       "icon-image": [
         "match",
         ["get", "jenis"],
@@ -668,6 +674,8 @@ export async function createStudyMap(
     },
   });
   const tataSilang = {
+    "icon-size": UKURAN_IKON,
+
     "icon-image": "tanda-hapus" as const,
     "icon-anchor": "bottom" as const,
     "icon-allow-overlap": true,
@@ -1357,6 +1365,8 @@ export async function createStudyMap(
           type: "symbol",
           source: "pos-hidro",
           layout: {
+            "icon-size": UKURAN_IKON,
+
             "icon-image": ["match", ["get", "jenis"], "Klimatologi", "pos-pkl", "Curah Hujan", "pos-pch", "Duga Air", "pos-pda", "pos-pda"],
             "icon-allow-overlap": true,
             "icon-ignore-placement": true,
@@ -1449,6 +1459,8 @@ export async function createStudyMap(
         type: "symbol",
         source: "kantor-bpbd",
         layout: {
+          "icon-size": UKURAN_IKON,
+
           "icon-image": "kantor-bpbd-ikon",
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
@@ -1514,6 +1526,8 @@ export async function createStudyMap(
         type: "symbol",
         source: "titik-hasil-survei",
         layout: {
+          "icon-size": UKURAN_IKON,
+
           "icon-image": "sirene-hasil-survei",
           "icon-anchor": "bottom",
           "icon-allow-overlap": true,
