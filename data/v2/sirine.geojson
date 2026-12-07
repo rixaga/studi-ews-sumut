@@ -7542,6 +7542,291 @@
           1.7095473
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-078",
+      "properties": {
+        "id": "SRN-T2-078",
+        "jenis": "sirine",
+        "wadmkk": "Kota Padang Sidempuan",
+        "wadmkk_tampil": "Kota Padangsidimpuan",
+        "wadmkc": "Padang Sidempuan Batunadua",
+        "wadmkd": "Ujunggurap",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Desa Ujunggurap",
+        "lokasi": "Kantor Desa Ujunggurap",
+        "x_dms": "99° 17' 56.344\" E",
+        "y_dms": "1° 24' 16.155\" N",
+        "baris_excel": 5,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
+        "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
+        "confidence": "tinggi",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Google Maps: 'Desa ujunggurap' (Government office), C73X+QHX. Di dalam poligon HDX Ujung Gurap.",
+        "override_hdx": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.2989844,
+          1.4044875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-079",
+      "properties": {
+        "id": "SRN-T2-079",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Selatan",
+        "wadmkk_tampil": "Tapanuli Selatan",
+        "wadmkc": "Sayur Matinggi",
+        "wadmkd": "Sayur Matinggi",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Kelurahan Sayur Matinggi (posisi Kantor Camat Sayur Matinggi)",
+        "lokasi": "Kantor Kelurahan Sayur Matinggi (posisi Kantor Camat Sayur Matinggi)",
+        "x_dms": "99° 25' 42.562\" E",
+        "y_dms": "1° 8' 45.875\" N",
+        "baris_excel": 35,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
+        "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
+        "confidence": "sedang",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Kantor Kelurahan tidak ada di Google Maps; dipakai Kantor Camat Sayur Matinggi (4CWH+C9Q) di kelurahan yang sama. Di dalam poligon HDX Sayur Matinggi."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.4284894,
+          1.1460764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-080",
+      "properties": {
+        "id": "SRN-T2-080",
+        "jenis": "sirine",
+        "wadmkk": "Humbang Hasundutan",
+        "wadmkk_tampil": "Humbang Hasundutan",
+        "wadmkc": "Baktiraja",
+        "wadmkd": "Si Unong Unong Julu",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Desa Sinju (posisi pin Desa Siunong Unong Julu)",
+        "lokasi": "Kantor Desa Sinju (posisi pin Desa Siunong Unong Julu)",
+        "x_dms": "98° 48' 1.616\" E",
+        "y_dms": "2° 18' 7.784\" N",
+        "baris_excel": 50,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
+        "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
+        "confidence": "rendah",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Kantor desa tidak ada di Google Maps; dipakai pin permukiman Siunong Unong Julu (Poskesdes ±400 m ke selatan). Di dalam poligon HDX Siunong Unong Julu. Perlu konfirmasi lapangan."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.8004489,
+          2.3021622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-081",
+      "properties": {
+        "id": "SRN-T2-081",
+        "jenis": "sirine",
+        "wadmkk": "Humbang Hasundutan",
+        "wadmkk_tampil": "Humbang Hasundutan",
+        "wadmkc": "Dolok Sanggul",
+        "wadmkd": "Silaga Laga",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Desa Silaga Laga",
+        "lokasi": "Kantor Desa Silaga Laga",
+        "x_dms": "98° 42' 51.702\" E",
+        "y_dms": "2° 16' 10.597\" N",
+        "baris_excel": 53,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
+        "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
+        "confidence": "sedang",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Google Maps: 'Desa Silaga laga' (kategori tercatat salah sebagai Manufacturer). Di dalam poligon HDX Silaga Laga."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.7143616,
+          2.2696102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-082",
+      "properties": {
+        "id": "SRN-T2-082",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Utara",
+        "wadmkk_tampil": "Tapanuli Utara",
+        "wadmkc": "Tarutung",
+        "wadmkd": "Hutatoruan VI",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Kelurahan Hutatoruan VI",
+        "lokasi": "Kantor Kelurahan Hutatoruan VI",
+        "x_dms": "98° 57' 24.406\" E",
+        "y_dms": "2° 1' 29.617\" N",
+        "baris_excel": 77,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
+        "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
+        "confidence": "sedang",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Google Maps: 'Kantor Kelurahan Hutatoruan VI' (2XF4+XP2). Jatuh ±0,5 km di luar poligon HDX Huta Toruan VI (di Hutagalung Siwaluompu); batas HDX dianggap kurang presisi.",
+        "override_hdx": true,
+        "cek_adm3_name": "Tarutung",
+        "cek_adm4_name": "Hutagalung Siwaluompu",
+        "cek_adm4_pcode": "ID1205060035"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.9567794,
+          2.0248936
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-083",
+      "properties": {
+        "id": "SRN-T2-083",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Utara",
+        "wadmkk_tampil": "Tapanuli Utara",
+        "wadmkc": "Tarutung",
+        "wadmkd": "Aek Siansimun",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Kantor Desa Aek Siansimun",
+        "lokasi": "Kantor Desa Aek Siansimun",
+        "x_dms": "98° 57' 55.659\" E",
+        "y_dms": "2° 0' 29.078\" N",
+        "baris_excel": 83,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
+        "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
+        "confidence": "sedang",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Google Maps: 'Kantor Desa Aek Siansimun' (2X58+65P). HDX tidak punya poligon Aek Siansimun (desa pemekaran); titik jatuh di poligon Huta Toruan V.",
+        "override_hdx": true,
+        "cek_adm3_name": "Tarutung",
+        "cek_adm4_name": "Huta Toruan V",
+        "cek_adm4_pcode": "ID1205060024"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.9654609,
+          2.0080772
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-084",
+      "properties": {
+        "id": "SRN-T2-084",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Barus",
+        "wadmkd": "Dusun I Desa Ujung Batu",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Pasar Tarandam (Pasar Terandam), Barus",
+        "lokasi": "Pasar Tarandam (Pasar Terandam), Barus",
+        "x_dms": "98° 23' 42.445\" E",
+        "y_dms": "2° 0' 33.293\" N",
+        "baris_excel": 110,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
+        "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
+        "confidence": "sedang",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Google Maps: 'Pasar Terandam'. Jatuh di poligon HDX Pasar Terandam, ±0,5 km dari poligon Ujung Batu; perlu konfirmasi Dusun I Ujung Batu.",
+        "override_hdx": true,
+        "cek_adm3_name": "Barus",
+        "cek_adm4_name": "Pasar Terandam",
+        "cek_adm4_pcode": "ID1204070016"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.3951235,
+          2.009248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRN-T2-085",
+      "properties": {
+        "id": "SRN-T2-085",
+        "jenis": "sirine",
+        "wadmkk": "Tapanuli Tengah",
+        "wadmkk_tampil": "Tapanuli Tengah",
+        "wadmkc": "Kolang",
+        "wadmkd": "Kolang Nauli",
+        "keterangan": "Titik Penempatan Sirine Peringatan",
+        "alternatif": "Alternatif 1",
+        "remark": "Rumah Dinas Camat Kolang (posisi Kantor Camat Kolang)",
+        "lokasi": "Rumah Dinas Camat Kolang (posisi Kantor Camat Kolang)",
+        "x_dms": "98° 39' 15.163\" E",
+        "y_dms": "1° 53' 33.321\" N",
+        "baris_excel": 113,
+        "status": "usulan_studi",
+        "status_sumber": "data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx",
+        "sumber": "Lembar Lokasi Tahap II, koordinat dicari Claude (belum diverifikasi lapangan)",
+        "sumber_koordinat": "Pencarian Google Maps oleh Claude, 3 Des 2026",
+        "confidence": "sedang",
+        "tahap": "Tahap II",
+        "koordinat_dari_pengguna": true,
+        "catatan": "Rumah dinas tidak ada di Google Maps; dipakai Kantor Camat Kolang (VMV3+5G6, Jl. Sibolga-Barus KM 25). Di dalam poligon HDX Kolang Nauli."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6542119,
+          1.8925893
+        ]
+      }
     }
   ]
 }
