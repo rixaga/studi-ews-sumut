@@ -145,6 +145,7 @@
           <div class="tab-peta" role="tablist" aria-label="Tampilan utama">
             <button type="button" id="tab-peta" role="tab" aria-selected="true" aria-controls="panel-peta">Peta</button>
             <button type="button" id="tab-radio" role="tab" aria-selected="false" aria-controls="panel-radio">Radio</button>
+            <button type="button" id="tab-lora" role="tab" aria-selected="false" aria-controls="panel-lora">LoRa 920</button>
             <button type="button" id="tab-info" role="tab" aria-selected="false" aria-controls="panel-info">Info</button>
           </div>
         </header>
@@ -465,6 +466,68 @@
             <p id="radio-tanpa" class="hint"></p>
             <p class="hint" id="radio-cakupan-metode"></p>
             <p class="hint" id="radio-sumber"></p>
+          </section>
+        </div>
+        <div id="panel-lora" class="radio-panel" role="tabpanel" hidden aria-labelledby="tab-lora">
+          <section class="v3-kartu radio-kartu">
+            <div class="info-kepala">
+              <div>
+                <h2>Skenario LoRa 920 MHz: BPBD → sirine</h2>
+                <p class="hint">Titik, pasangan BPBD–sirine, DEM, dan model sama dengan menu Radio (VHF), hanya perangkatnya diganti LoRa 920–923 MHz (izin kelas, tanpa ISR). Gateway di kantor BPBD, node di tiang sirine, tanpa repeater. Ini prakiraan desk study, bukan hasil uji lapangan.</p>
+              </div>
+            </div>
+            <p id="lora-asumsi" class="radio-asumsi"></p>
+            <div class="radio-saring">
+              <label class="field">Kabupaten/kota
+                <select id="lora-kab"><option value="">Semua kabupaten/kota</option></select>
+              </label>
+              <label class="field">Status LoRa
+                <select id="lora-status">
+                  <option value="">Semua status</option>
+                  <option value="baik">Baik</option>
+                  <option value="marginal">Marginal</option>
+                  <option value="lemah">Lemah</option>
+                  <option value="gagal">Gagal</option>
+                  <option value="turun">Turun dibanding VHF</option>
+                </select>
+              </label>
+            </div>
+            <div id="lora-ringkas" class="lora-ringkas" aria-live="polite"></div>
+          </section>
+          <section class="v3-kartu radio-peta-kartu">
+            <div id="lora-map" role="region" aria-label="Peta link LoRa BPBD ke sirine"></div>
+            <div class="radio-legenda" aria-label="Legenda link LoRa">
+              <span><i class="radio-garis" style="--w:#2E7D32"></i>Baik</span>
+              <span><i class="radio-garis" style="--w:#F9A825"></i>Marginal</span>
+              <span><i class="radio-garis" style="--w:#EF6C00"></i>Lemah</span>
+              <span><i class="radio-garis putus" style="--w:#C62828"></i>Gagal</span>
+              <span><i class="radio-bpbd"></i>Gateway di kantor BPBD</span>
+            </div>
+          </section>
+          <section class="v3-kartu radio-profil-kartu">
+            <div class="v3-kartu-kepala">
+              <h3 id="lora-profil-judul">Profil lintasan</h3>
+              <span class="hint" id="lora-profil-sub">Pilih link di peta atau tabel.</span>
+            </div>
+            <div id="lora-profil"></div>
+            <dl id="lora-detail" class="radio-detail"></dl>
+          </section>
+          <section class="v3-kartu radio-tabel-kartu">
+            <div class="v3-kartu-kepala">
+              <h3>Daftar link: VHF vs LoRa</h3>
+              <span class="hint" id="lora-tabel-meta"></span>
+            </div>
+            <div class="tabel-bungkus">
+              <table id="lora-tabel" class="info-tabel">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Kab/Kota</th><th>Desa</th><th>Titik sirine</th><th>Jarak (km)</th><th>Status VHF</th><th>Margin VHF (dB)</th><th>Status LoRa</th><th>Margin LoRa SF12 (dB)</th><th>SF tercepat · kbps</th>
+                  </tr>
+                </thead>
+                <tbody id="lora-tabel-isi"></tbody>
+              </table>
+            </div>
+            <p class="hint" id="lora-sumber"></p>
           </section>
         </div>
         <section id="panel-info" class="v3-kartu info-kartu" role="tabpanel" hidden aria-labelledby="tab-info">
