@@ -28,6 +28,7 @@ const files = [
   "v2/sirine_buffer_1km.geojson",
   "v2/radio/link_radio.json",
   "v2/radio/repeater_radio.json",
+  "v2/radio/link_lora.json",
   "v2/dem",
   "v2/radio/cakupan",
 ];

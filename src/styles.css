@@ -637,3 +637,12 @@ input[type="range"] { width: 100%; accent-color: #1c1c1f; }
 .radio-sisa td { color: #b45309; font-size: 12px; }
 .radio-kotak { display: inline-block; width: 14px; height: 10px; border-radius: 2px; background: var(--w); }
 .lapisan-isi .switch.sub { padding-left: 22px; font-size: 12.5px; }
+
+.lora-ringkas { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 16px; margin-top: 12px; align-items: start; }
+.lora-banding td.num, .lora-banding th.num, #lora-tabel td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.lora-poin { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+#lora-map { height: 100%; border-radius: 16px; overflow: hidden; }
+#lora-tabel tbody tr { cursor: pointer; }
+#lora-tabel tbody tr:hover { background: #f6f7fb; }
+#lora-tabel tbody tr.terpilih { background: #eef2ff; }
+@media (max-width: 760px) { .lora-ringkas { grid-template-columns: 1fr; } }
