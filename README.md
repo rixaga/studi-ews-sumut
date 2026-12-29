@@ -32,6 +32,9 @@ Tampilan mengikuti bahasa visual [Pantau Bencana v0.3](https://pantau-bencana.gi
 | `data/v2/titik_hasil_survei.geojson` | Titik hasil survei (kolom ditetapkan) untuk dasbor v2. Dibangun ulang dengan `python scripts/build_titik_hasil_survei.py`. |
 | `data/v2/titik_hasil_survei_buffer_1km.geojson` | Lingkaran radius 1 km tiap titik hasil survei. |
 | `data/v2/sumber/` | Salinan spreadsheet sumber koordinat v2. Tidak diubah oleh skrip. |
+| `data/v2/sumber/Titik_Penempatan_Sirine_PD_Banjir_koordinat.xlsx` | Diperbarui dari versi Drive 28 Des 2026 (Lokasi Tahap I 66 desa, Lokasi Tahap II 46 desa). Hasil bangun: 109 titik berkoordinat (66 + 43); 3 titik Tahap II Tapanuli Utara (Hutanagodang, Sibulan Bulan, Sitompul) belum punya koordinat dan tercatat di `titik_hasil_survei_skipped.json`. |
+| `data/v2/sumber/LOKASI_SIRINE_DAN_SENSOR.xlsx` | Salinan lembar Rakor 11 Des (versi Drive 17 Des 2026), lembar SENSOR dan SIRINE. Tidak diubah. |
+| `data/v2/sensor_usulan_kajian.json`, `scripts/build_sensor_usulan_kajian.py` | Sensor usulan kajian: 10 "Rencana Sensor yang Diusulkan" cocok dengan sensor Rencana di `data/sensor.geojson` (berkoordinat, sudah tampil di peta); 19 PDA usulan 2027 dan 3 ruas sensor baru Buku Studi Kelayakan Serdang Bedagai R3 belum berkoordinat. Koordinat tidak ditebak. |
 
 ### Asal koordinat titik
 
@@ -158,7 +161,7 @@ Menu **Radio** di /v2/ menampilkan prakiraan link VHF dari kantor BPBD kabupaten
 
 | Berkas | Isi |
 | --- | --- |
-| `data/v2/radio/titik_sirine_radio.json`, `scripts/titik_radio.py` | Titik sirine untuk menu Radio, disusun dari peta utama: Tahap I (66) dan Tahap II (43) = titik Hasil survei, yaitu kolom "Titik yang Ditetapkan" di lembar. Tahap II final per lembar 7 Des 2026. |
+| `data/v2/radio/titik_sirine_radio.json`, `scripts/titik_radio.py` | Titik sirine untuk menu Radio, disusun dari peta utama: Tahap I (66) dan Tahap II (43) = titik Hasil survei, yaitu kolom "Titik yang Ditetapkan" di lembar. Tahap II final per lembar 7 Des 2026. Belum dijalankan ulang untuk lembar 28 Des 2026 (butuh DEM); pergeseran titik Berngam (625 m), Bandar Utama (118 m), Tualang (76 m), dan Kota Baringin (16 m) belum masuk analisis radio. |
 | `data/v2/radio/link_radio.json` | Hasil analisis: jarak, elevasi, rasio Fresnel, redaman ITM, daya terima, margin, status, dan profil medan ringkas per link. |
 | `scripts/analisis_radio.py` | Skrip penghitung. Butuh `numpy`, `rasterio`, `itmlogic` dan folder DEM. |
 | `data/v2/radio/repeater_radio.json`, `scripts/repeater_radio.py` | Rekomendasi repeater: paling banyak 2 per kabupaten/kota di dalam poligon wilayahnya, menara 20 m. Kandidat puncak lokal dan grid 1,5 km (DSM ≥ 5 m). Dipilih kombinasi yang melayani sirine bermasalah terbanyak, lalu elevasi dan jarak terkecil; repeater kedua boleh tersambung lewat repeater pertama. Link hampir LOS dicoba dulu dengan menaikkan antena (BPBD sampai 20 m, sirine sampai 25 m). Semua lompatan diverifikasi ITM. Butuh juga `scipy` dan `shapely`. |

@@ -1,0 +1,309 @@
+{
+ "sumber": "LOKASI SIRINE DAN SENSOR.xlsx lembar SENSOR (folder 20261211_Rakor Pembahasan Titik Sirine & Sensor Eksisting, versi Drive 17 Des 2026); Buku Studi Kelayakan EWS Serdang Bedagai R3 23 Des 2026",
+ "jumlah_berkoordinat": 10,
+ "jumlah_tanpa_koordinat": 22,
+ "berkoordinat": [
+  {
+   "baris_sumber": 97,
+   "kab_kota": "Humbang Hasundutan",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "Jembatan",
+   "id_peta": "SNS-DS-100",
+   "kecamatan": "Baktiraja",
+   "desa": "Marbun Tonga Marbun Dolok",
+   "lat": 2.30295556,
+   "lon": 98.7987425,
+   "x_dms": "98° 47' 55.473\" E",
+   "y_dms": "2° 18' 10.640\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 98,
+   "kab_kota": "Humbang Hasundutan",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "SMPN 1 Baktiraja",
+   "id_peta": "SNS-DS-101",
+   "kecamatan": "Baktiraja",
+   "desa": "Sinambela",
+   "lat": 2.3236075,
+   "lon": 98.82609778,
+   "x_dms": "98° 49' 33.952\" E",
+   "y_dms": "2° 19' 24.987\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 136,
+   "kab_kota": "Kota Padangsidimpuan",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "Jembatan Batang Angkola Palopat PK",
+   "id_peta": "SNS-DS-102",
+   "kecamatan": "Padangsidimpuan Tenggara",
+   "desa": "Palopat Pijor Koling",
+   "lat": 1.34319861,
+   "lon": 99.30439444,
+   "x_dms": "99° 18' 15.820\" E",
+   "y_dms": "1° 20' 35.515\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 142,
+   "kab_kota": "Kota Sibolga",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "Jembatan",
+   "id_peta": "SNS-DS-103",
+   "kecamatan": "Sibolga Utara",
+   "desa": "Angin Nauli",
+   "lat": 1.75006611,
+   "lon": 98.78818167,
+   "x_dms": "98° 47' 17.454\" E",
+   "y_dms": "1° 45' 0.238\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 231,
+   "kab_kota": "Langkat",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "Jembatan Mangga",
+   "id_peta": "SNS-DS-085",
+   "kecamatan": "Batang Serangan",
+   "desa": "Namo Sialang",
+   "lat": 3.69712611,
+   "lon": 98.155625,
+   "x_dms": "98° 9' 20.250\" E",
+   "y_dms": "3° 41' 49.654\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 232,
+   "kab_kota": "Langkat",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "Jembatan Sei Babalan",
+   "id_peta": "SNS-DS-088",
+   "kecamatan": "Sei Lepan",
+   "desa": "Alur Dua Baru",
+   "lat": 4.0016125,
+   "lon": 98.25217528,
+   "x_dms": "98° 15' 7.831\" E",
+   "y_dms": "4° 0' 5.805\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 233,
+   "kab_kota": "Langkat",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "Jembatan Skoci",
+   "id_peta": "SNS-DS-086",
+   "kecamatan": "Besitang",
+   "desa": "Sekoci",
+   "lat": 3.98456583,
+   "lon": 98.16599944,
+   "x_dms": "98° 9' 57.598\" E",
+   "y_dms": "3° 59' 4.437\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 234,
+   "kab_kota": "Langkat",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "PLTA Batu Gajah",
+   "id_peta": "SNS-DS-087",
+   "kecamatan": "Kutambaru",
+   "desa": "Namotogan",
+   "lat": 3.45009333,
+   "lon": 98.1974175,
+   "x_dms": "98° 11' 50.703\" E",
+   "y_dms": "3° 27' 0.336\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 339,
+   "kab_kota": "Tapanuli Selatan",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "Jembatan",
+   "id_peta": "SNS-DS-059",
+   "kecamatan": "Angkola Selatan",
+   "desa": "Pardomuan",
+   "lat": 1.26867861,
+   "lon": 99.09432,
+   "x_dms": "99° 5' 39.552\" E",
+   "y_dms": "1° 16' 7.243\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  },
+  {
+   "baris_sumber": 350,
+   "kab_kota": "Tapanuli Tengah",
+   "jenis": "Rencana Sensor yang Diusulkan",
+   "nama": "PLTA Sipansihaporas",
+   "id_peta": "SNS-DS-099",
+   "kecamatan": "Pandan",
+   "desa": "Sihaporas Nauli",
+   "lat": 1.74693167,
+   "lon": 98.87973333,
+   "x_dms": "98° 52' 47.040\" E",
+   "y_dms": "1° 44' 48.954\" N",
+   "asal_koordinat": "data/sensor.geojson (desk study, SEBARAN_SENSOR_DAN_SIREN.xlsx)"
+  }
+ ],
+ "tanpa_koordinat": [
+  {
+   "baris_sumber": 58,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PCH X1 Klumpang Kampung",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 59,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PCH X3 Kutalimbaru",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 60,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PCH X4 Kuta Jurung",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 61,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X10 Kuala Dekah",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 62,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X2 Sarilaba Jahe",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 63,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X3 Pematang Johar",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 64,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X4 Karang Gading",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 65,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X7 Sunggal Kanan",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 66,
+   "kab_kota": "Deli Serdang",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X8 Hamparan Perak",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 121,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X1 Harjosari II",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 122,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X11 Suka Maju",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 123,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X12 Asam Kumbang",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 124,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X13 Sunggal",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 125,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X14 Sei Agul",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 126,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X15 Mangga",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 127,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X5 Terjun",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 128,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X6 Asam Kumbang",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 129,
+   "kab_kota": "Kota Medan",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PDA X9 Tanjung Selamat",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "baris_sumber": 200,
+   "kab_kota": "Langkat",
+   "jenis": "PDA usulan 2027",
+   "nama": "Usulan PCH X2 Karang Gading",
+   "alasan": "lembar tidak memuat koordinat; tidak ada sumber koordinat lain"
+  },
+  {
+   "kab_kota": "Serdang Bedagai",
+   "jenis": "Usulan sensor baru (Buku Studi Kelayakan R3)",
+   "nama": "S-1 Sungai Belutu di hulu Desa Tegal Sari, Kecamatan Dolok Masihul",
+   "perangkat": "AWLR radar dan ARR",
+   "ruas": "Sungai Belutu di hulu Desa Tegal Sari, Kecamatan Dolok Masihul",
+   "desa_terlindungi": "Tegal Sari, Sei Rampah, Pekan Tanjung Beringin",
+   "alasan": "baru berupa ruas; lokasi definitif menunggu survei sensor (Tabel 3.20)"
+  },
+  {
+   "kab_kota": "Serdang Bedagai",
+   "jenis": "Usulan sensor baru (Buku Studi Kelayakan R3)",
+   "nama": "S-2 Saluran irigasi sekunder PTPN II Kebun Melati menuju Sungai Tontong",
+   "perangkat": "AWLR radar",
+   "ruas": "Saluran irigasi sekunder PTPN II Kebun Melati menuju Sungai Tontong",
+   "desa_terlindungi": "Melati II",
+   "alasan": "baru berupa ruas; lokasi definitif menunggu survei sensor (Tabel 3.20)"
+  },
+  {
+   "kab_kota": "Serdang Bedagai",
+   "jenis": "Usulan sensor baru (Buku Studi Kelayakan R3)",
+   "nama": "S-3 Saluran irigasi sekunder PTPN II Tanah Raja",
+   "perangkat": "AWLR radar",
+   "ruas": "Saluran irigasi sekunder PTPN II Tanah Raja",
+   "desa_terlindungi": "Sei Buluh",
+   "alasan": "baru berupa ruas; lokasi definitif menunggu survei sensor (Tabel 3.20)"
+  }
+ ]
+}
