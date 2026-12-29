@@ -29,6 +29,8 @@ const kabSelect = wajib(document.querySelector<HTMLSelectElement>("#kab-select")
 const statusSelect = wajib(document.querySelector<HTMLSelectElement>("#status-select"), "status");
 const togStudi = wajib(document.querySelector<HTMLInputElement>("#tog-studi"), "usulan studi");
 const togRadiusStudi = wajib(document.querySelector<HTMLInputElement>("#tog-radius-studi"), "radius usulan studi");
+const togAlternatif = document.querySelector<HTMLInputElement>("#tog-alternatif");
+const togRadiusAlternatif = document.querySelector<HTMLInputElement>("#tog-radius-alternatif");
 const togBpbd = document.querySelector<HTMLInputElement>("#tog-bpbd");
 const togRadiusBpbd = document.querySelector<HTMLInputElement>("#tog-radius-bpbd");
 const togLabelEsri = wajib(document.querySelector<HTMLInputElement>("#tog-label-esri"), "label esri");
@@ -266,21 +268,32 @@ function perbaruiStatus() {
   mapStatus.textContent = aktif.join(" · ");
 }
 
+function titikAlternatif(titik: Titik): boolean {
+  const alt = titik.properties.alternatif;
+  return alt === "Alternatif 2" || alt === "Alternatif 3";
+}
+
 function terapkan(geserPeta: boolean) {
   const sirineSaring = saringTitik(sirine);
   const sensorSaring = saringTitik(sensor);
   for (const titik of [...sirineSaring, ...sensorSaring]) tempelProperti(titik.properties, "asli");
   peta?.setTitik(sirineSaring, sensorSaring);
   peta?.setVisible("studi", togStudi.checked);
+  peta?.setVisible("alternatif", togAlternatif?.checked ?? togStudi.checked);
   peta?.setVisible("bpbd", togBpbd?.checked ?? false);
   peta?.setVisible("sensor", togSensor.checked);
   const idRadius = sirineSaring
     .filter((titik) => {
       const bpbd = Boolean(opsiUsulan && titik.properties.status_sumber === opsiUsulan.sumberTitik);
-      return bpbd ? Boolean(togBpbd?.checked && togRadiusBpbd?.checked) : togStudi.checked && togRadiusStudi.checked;
+      if (bpbd) return Boolean(togBpbd?.checked && togRadiusBpbd?.checked);
+      if (titikAlternatif(titik)) {
+        if (!togAlternatif) return togStudi.checked && togRadiusStudi.checked;
+        return togAlternatif.checked && Boolean(togRadiusAlternatif?.checked);
+      }
+      return togStudi.checked && togRadiusStudi.checked;
     })
     .map((titik) => titik.properties.id);
-  peta?.setRadius(togRadiusStudi.checked || Boolean(togRadiusBpbd?.checked), idRadius);
+  peta?.setRadius(togRadiusStudi.checked || Boolean(togRadiusAlternatif?.checked) || Boolean(togRadiusBpbd?.checked), idRadius);
   peta?.setLabelEsri(togLabelEsri.checked);
   peta?.setPoi(togPoi.checked);
   bahayaDetail.hidden = !togBahaya.checked;
@@ -489,6 +502,8 @@ function pasangMenu() {
   menuBtn.addEventListener("click", () => menu(!sidebar.classList.contains("terbuka")));
   scrim.addEventListener("click", () => menu(false));
   const tombolLapisan: Array<HTMLInputElement | HTMLSelectElement> = [kabSelect, statusSelect, togStudi, togRadiusStudi, togKantorBpbd, togSensor, togLabelEsri, togPoi, togBahaya, togProxy, bahayaKelas, togBatasDas, togBatasKec, togBatasDesa, togJalanRtrw, togSungaiOsm, togSungaiRtrw, togDanauRtrw, togPosHidro];
+  if (togAlternatif) tombolLapisan.push(togAlternatif);
+  if (togRadiusAlternatif) tombolLapisan.push(togRadiusAlternatif);
   if (togBpbd) tombolLapisan.push(togBpbd);
   if (togRadiusBpbd) tombolLapisan.push(togRadiusBpbd);
   if (togHasilSurvei) tombolLapisan.push(togHasilSurvei);

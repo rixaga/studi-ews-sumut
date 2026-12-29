@@ -59,7 +59,7 @@ type Stop = () => void;
 
 export type StudyMap = {
   setTitik(sirine: Titik[], sensor: Titik[]): void;
-  setVisible(lapisan: "studi" | "bpbd" | "sensor", nyala: boolean): void;
+  setVisible(lapisan: "studi" | "alternatif" | "bpbd" | "sensor", nyala: boolean): void;
   setRadius(nyala: boolean, idSirine: string[]): void;
   setBahaya(nyala: boolean, opasitas: number, klasifikasi: boolean): void;
   setProxy(nyala: boolean, opasitas: number): void;
@@ -799,14 +799,20 @@ export async function createStudyMap(
   let simpanSensor: Titik[] = [];
   let lihatStudi = true;
   let lihatBpbd = true;
+  let lihatAlternatif = true;
   let lihatSensor = true;
   let lihatRadius = true;
   let bufferSemua: GeoJSON.Feature[] = [];
   let idRadius = new Set<string>();
   const titikBpbd = (titik: Titik) => Boolean(usulan && titik.properties.status_sumber === usulan.sumberTitik);
+  const sirineTampak = (titik: Titik) => {
+    if (titikBpbd(titik)) return lihatBpbd;
+    const alt = titik.properties.alternatif;
+    return alt === "Alternatif 2" || alt === "Alternatif 3" ? lihatAlternatif : lihatStudi;
+  };
   const tulisRadius = () => {
     const idTampak = new Set(
-      simpanSirine.filter((titik) => (titikBpbd(titik) ? lihatBpbd : lihatStudi)).map((titik) => titik.properties.id),
+      simpanSirine.filter(sirineTampak).map((titik) => titik.properties.id),
     );
     const fitur = lihatRadius
       ? bufferSemua.filter((item) => {
@@ -844,7 +850,7 @@ export async function createStudyMap(
 
   function tulisTitik() {
     const tampil = [
-      ...simpanSirine.filter((titik) => (titikBpbd(titik) ? lihatBpbd : lihatStudi)),
+      ...simpanSirine.filter(sirineTampak),
       ...(lihatSensor ? simpanSensor : []),
     ];
     (map.getSource("titik") as GeoJSONSource).setData(koleksi(denganSpider(tampil)));
@@ -1803,6 +1809,7 @@ export async function createStudyMap(
     },
     setVisible(lapisan, nyala) {
       if (lapisan === "studi") lihatStudi = nyala;
+      else if (lapisan === "alternatif") lihatAlternatif = nyala;
       else if (lapisan === "bpbd") lihatBpbd = nyala;
       else lihatSensor = nyala;
       tulisTitik();
