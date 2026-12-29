@@ -24,6 +24,7 @@ const files = [
   "kantor_bpbd.geojson",
   "v2/titik_hasil_survei.geojson",
   "v2/titik_hasil_survei_buffer_1km.geojson",
+  "v2/sensor_usulan_kajian.json",
   "v2/sirine.geojson",
   "v2/sirine_buffer_1km.geojson",
   "v2/radio/link_radio.json",
